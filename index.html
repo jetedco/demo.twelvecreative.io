@@ -292,6 +292,20 @@ details.les .body p+p{margin-top:8px}
 .msg.u .fchip svg{color:#fff}
 .att{width:42px;min-height:42px;padding:0;flex:none;cursor:pointer}
 .ask .in{flex:1}
+.tcol{background:color-mix(in srgb,var(--c) 8%,#fff);border-radius:18px;padding:20px}
+.tcol h3{display:flex;align-items:center;gap:8px}
+.tcol h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.tcol p{margin:6px 0 12px;font-size:14px;color:color-mix(in srgb,var(--c) 35%,var(--ink))}
+.tcol .chips span{background:#fff}
+.hub{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr) auto minmax(0,1fr);gap:14px;align-items:center;margin-top:14px}
+.hub .box{border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;line-height:1.7;background:var(--bg)}
+.hub .box small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.hub .mid{background:var(--ink);color:#fff;border-color:var(--ink);text-align:center;padding:22px 14px}
+.hub .mid b{font-size:19px;display:block}
+.hub .mid small{color:rgba(255,255,255,.7)}
+.hub .ar{color:var(--mute);font-size:20px;text-align:center}
+.st.byo{color:var(--warn)}
+@media(max-width:760px){.hub{grid-template-columns:minmax(0,1fr)}.hub .ar{transform:rotate(90deg)}}
 /* toast + modal */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1d1d1f;color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:min(92vw,420px);text-align:center;line-height:1.35}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -381,6 +395,7 @@ const IC={
  seo:'M9 3.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zM13 13l4 4',
  web:'M10 2.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zM2.5 10h15M10 2.5c2.6 2.4 2.6 12.6 0 15M10 2.5c-2.6 2.4-2.6 12.6 0 15',
  clip:'M15 9.5l-5.2 5.2a3.2 3.2 0 0 1-4.5-4.5l6-6a2.1 2.1 0 0 1 3 3l-5.8 5.8a1 1 0 0 1-1.5-1.5L11.5 7',
+ stack:'M10 3l7.5 4L10 11 2.5 7zM2.5 10.5 10 14.5l7.5-4M2.5 14 10 18l7.5-4',
  check:'M4.5 10.5 8 14l7.5-8',
  warn:'M10 3.5 17.5 16h-15zM10 8.5V12M10 14.2v.1',
  chev:'M6 8l4 4 4-4'
@@ -503,7 +518,7 @@ const R={
    brief:['"Give an evening" is drafted for Dec 15 and waiting for your OK.','The winter menu email filled two weeks in 31 hours. Hold the next send until Dec 12.','New Year’s Eve is not yet published on OpenTable.'],
    qa:[['How did we do last month?','November: 41,800 people reached and 412 covers from marketing, up 11%. At a $265 average check that is $109,180. The private list did most of the work: 214 covers from two emails. <a href="#reports">Open the report</a>'],['Who should get the next email?','Only the Private list and Wine pairing guests, 1,152 people, for the chef’s table. Sixteen seats do not need a wide send, and a small send keeps it special.'],['What should we post this week?','Two posts, no more. A still photo of the celeriac course on Wednesday and the chef portrait on Saturday. One line of caption each.'],['Why did you remove contacts?','74 people had not opened an email in 90 days. Mailing people who never open tells Gmail your emails are unwanted, and then even your best guests stop seeing them. You can restore anyone in <a href="#audience">Audience</a>.']],
    log:[['Today, 6:02 AM','Moved 3 contacts to do-not-send'],['Sun, Dec 6','Drafted "Give an evening" from the brand book'],['Fri, Dec 4','Sorted and tagged 18 chef portraits from the upload link'],['Wed, Dec 2','Opened winter menu bookings to the private list'],['Tue, Dec 1','Sent the November report by text and email to 2 people']]},
-  conn:[['OpenTable','Reservations, covers and experiences','Connected'],['POS','Checks and average spend, synced nightly','Connected'],['Meta Business','Ads, Instagram and Facebook','Connected'],['Google Business Profile','Hours, reviews, booking link','Connected'],['Email sending domain','Verified, so emails land in the inbox','Connected'],['SMS number','Monthly report only. Guests are never texted','Connected'],['TikTok','Not part of this restaurant’s plan','Not used']]
+  conn:[['OpenTable','Reservations, covers and experiences','Connected'],['POS','Checks and average spend, synced nightly','Connected'],['Meta Business','Ads, Instagram and Facebook','Connected'],['Google Business Profile','Hours, reviews, booking link','Connected'],['Email sending domain','Verified, so emails land in the inbox','Connected'],['SMS number','Reservation confirmations and the monthly report. No promotions','Connected'],['TikTok','Not part of this restaurant’s plan','Not used']]
  }
 };
 
@@ -527,7 +542,7 @@ const LESSONS=[
 const S={r:'smash'};
 try{S.r=localStorage.getItem('covers-r')||'smash'}catch(err){}
 if(!R[S.r])S.r='smash';
-function reset(){const r=R[S.r];Object.assign(S,{em:{p:0,s:0,ph:r.emails[0].ph,seg:0,dev:0},gx:{f:0,l:0,ph:r.gfx[0][2],head:r.gfx[0][0],sub:r.gfx[0][1]},mn:{fix:false,add:false,dev:0,made:[],cur:-1,log:[],file:null,draft:''},sm:{p:0},seo:{},inv:{},wb:{dev:0,ban:true,nye:false},ap:{},sel:null,fold:'all',aud:0,ads:false,ot:{},dns:{},chat:null,auto:{},rep:{sms:true,mail:true},out:false,rsOpen:false})}
+function reset(){const r=R[S.r];Object.assign(S,{em:{p:0,s:0,ph:r.emails[0].ph,seg:0,dev:0},gx:{f:0,l:0,ph:r.gfx[0][2],head:r.gfx[0][0],sub:r.gfx[0][1]},mn:{fix:false,add:false,dev:0,made:[],cur:-1,log:[],file:null,draft:''},sm:{p:0},seo:{},inv:{},stk:{mail:0},wb:{dev:0,ban:true,nye:false},ap:{},sel:null,fold:'all',aud:0,ads:false,ot:{},dns:{},chat:null,auto:{},rep:{sms:true,mail:true},out:false,rsOpen:false})}
 reset();S.tier=0;S.lesF='All';
 
 /* ================= drawings ================= */
@@ -579,8 +594,8 @@ function nyeModal(){
 
 /* ================= sidebar ================= */
 const NAV=[['',[['home','Home'],['manager','Marketing manager'],['automations','Automations','auto']]],['Create',[['email','Emails'],['sms','Text messages'],['design','Graphics and posts'],['menu','Menus']]],['Grow',[['plan','Campaigns'],['audience','Audience'],['ads','Meta ads'],['seo','SEO'],['web','Website'],['bookings',''],['outreach','PR and influencers']]],['Results',[['reports','Reports']]],['Learn',[['learn','Education']]],['Brand',[['brand','Brand book'],['photos','Photo library']]]];
-const GC={'':'#0071e3',Brand:'#7c5cd6',Create:'#c9366f',Grow:'#1f8a4c',Results:'#b85f00',Learn:'#0a7f90'},SEC={connections:['#6e6e73',''],how:['#6e6e73','']};NAV.forEach(g=>g[1].forEach(i=>SEC[i[0]]=[GC[g[0]],g[0]]));
-const TITLES={sms:'Text messages',seo:'SEO',web:'Website',home:'Home',manager:'Marketing manager',automations:'Automations',brand:'Brand book',photos:'Photo library',email:'Emails',design:'Graphics and posts',menu:'Menus',plan:'Campaigns',audience:'Audience',ads:'Meta ads',bookings:'',outreach:'PR and influencers',reports:'Reports',learn:'Education',connections:'Connections',how:'How we work'};
+const GC={'':'#0071e3',Brand:'#7c5cd6',Create:'#c9366f',Grow:'#1f8a4c',Results:'#b85f00',Learn:'#0a7f90'},SEC={connections:['#6e6e73',''],stack:['#6e6e73',''],how:['#6e6e73','']};NAV.forEach(g=>g[1].forEach(i=>SEC[i[0]]=[GC[g[0]],g[0]]));
+const TITLES={stack:'Tech stack',sms:'Text messages',seo:'SEO',web:'Website',home:'Home',manager:'Marketing manager',automations:'Automations',brand:'Brand book',photos:'Photo library',email:'Emails',design:'Graphics and posts',menu:'Menus',plan:'Campaigns',audience:'Audience',ads:'Meta ads',bookings:'',outreach:'PR and influencers',reports:'Reports',learn:'Education',connections:'Connections',how:'How we work'};
 function avatar(r){return `<span class="av" style="background:${r.c.ink};color:${r.tier===3?r.c.paper:r.c.b};font-family:${r.font}">${r.short}</span>`}
 function renderSide(){
  const r=R[S.r],n=pending(r);
@@ -589,7 +604,7 @@ function renderSide(){
  <button class="rs" data-act="rsmenu" aria-expanded="${S.rsOpen}">${avatar(r)}<span class="rsn"><b>${x(r.name)}</b><small>${r.tierName}</small></span>${ico('chev')}</button>
  ${S.rsOpen?`<div class="rsm">${Object.values(R).map(q=>`<button data-act="pick" data-r="${q.id}">${avatar(q)}<span class="rsn"><b>${x(q.name)}</b><small>${q.tierName}</small></span>${q.id===S.r?`<span class="tick">${ico('check')}</span>`:''}</button>`).join('')}</div>`:''}
  <nav>${NAV.map(g=>(g[0]?`<div class="ng" style="--c:${GC[g[0]]}">${g[0]}</div>`:'<div style="height:10px"></div>')+g[1].map(i=>item(i[0],i[1],i[2])).join('')).join('')}</nav>
- <div class="sfoot">${item('connections','Connections')}${item('how','How we work')}<div class="demo">Demo with sample data. “Covers” is a working name.</div></div>`;
+ <div class="sfoot">${item('connections','Connections')}${item('stack','Tech stack')}${item('how','How we work')}<div class="demo">Demo with sample data. “Covers” is a working name.</div></div>`;
 }
 
 /* ================= screens ================= */
@@ -1073,7 +1088,40 @@ function renderWeb(){
  </div>`;
 }
 
-const ROUTES={sms:renderSms,seo:renderSeo,web:renderWeb,home:renderHome,manager:renderManager,automations:renderAutomations,brand:renderBrand,photos:renderPhotos,email:renderEmail,design:renderDesign,menu:renderMenu,plan:renderPlan,audience:renderAudience,ads:renderAds,bookings:renderBookings,outreach:renderOutreach,reports:renderReports,learn:renderLearn,connections:renderConnections,how:renderHow};
+/* ================= Tech stack ================= */
+const STK={
+ smash:[['Ads','Meta Ads Manager','c','Ads still run inside Meta. We build, launch and report on them from here.'],['Social posting','Instagram, Facebook, TikTok','c','Posts are scheduled from the calendar and publish to their accounts.'],['Online orders and sales','Their POS and order-ahead site','c','Orders and promo codes come in every hour, so we can show what marketing sold.'],['Google listing','Google Business Profile','c','Hours, menu and review replies are pushed from here.'],['Text messages','Our text number','b','Sent from the platform, with opt-outs handled for them.'],['Brand, photos, graphics, menus','The platform','b','Made and stored here. Nothing else to pay for.'],['Reports and marketing manager','The platform','b','Reads every tool above and writes one report.']],
+ maison:[['Reservations','OpenTable','c','Bookings stay in OpenTable. We read covers and run the weekly profile audit from here.'],['Ads','Meta Ads Manager','c','Ads still run inside Meta. We build, launch and report on them from here.'],['Social posting','Instagram, Facebook','c','Posts are scheduled from the calendar and publish to their accounts.'],['Checks and average spend','Their POS','c','Synced nightly, so we can show what marketing brought in.'],['Google listing','Google Business Profile','c','Hours, booking link and review replies are pushed from here.'],['Text messages','Our text number','b','Confirmations and waitlist texts only, sent from the platform.'],['Brand, photos, graphics, menus','The platform','b','Made and stored here. Nothing else to pay for.'],['Reports and marketing manager','The platform','b','Reads every tool above and writes one report.']]
+};
+const STT={b:['Built in','acc'],c:['Connected','good'],y:['Bring your own','byo']};
+function renderStack(){
+ const r=R[S.r],mc=S.stk.mail,rows=[['Email sending',mc?'Mailchimp':'Our email sender',mc?'y':'b',mc?'They keep Mailchimp. We write and design the email here, send it through their Mailchimp, and pull opens and clicks back into the report.':'Sent from the platform. Inactive contacts move to do-not-send automatically.'],...STK[S.r]];
+ const col=(c,t,p,items)=>`<div class="tcol" style="--c:${c}"><h3>${t}</h3><p>${p}</p><div class="chips">${items.map(i=>`<span>${i}</span>`).join('')}</div></div>`;
+ const faq=(q,a)=>`<details class="les"><summary><b>${q}</b></summary><div class="body"><p>${a}</p></div></details>`;
+ return head('Tech stack','We do not have to host everything. The platform is the one place a restaurant works from, and it plugs into the tools that should stay where they are.')+`
+ <div class="grid g3">
+  ${col(PAL[0],'Built in','We host it. The work happens inside the platform.',['Brand book','Photo library','Email and text creators','Graphics','Menus','Campaign calendar','Guest list and do-not-send','Marketing manager','Reports','Education'])}
+  ${col(PAL[1],'Connected','The restaurant keeps its own account. We run it and read the results from here.',['Meta ads','Instagram, Facebook, TikTok','OpenTable','POS','Online ordering','Google Business Profile'])}
+  ${col(PAL[3],'Bring your own','If they already love a tool, we plug it in instead of ours.',['Mailchimp or Klaviyo for email','Their own text provider','Their existing website','Canva files'])}
+ </div>
+ <div class="card out mt"><h3>How it fits together</h3><p class="small">Whatever sits underneath, the restaurant sees one login, one guest list, one calendar and one report.</p>
+  <div class="hub"><div class="box"><small>Tools that stay where they are</small>Meta ads<br>OpenTable<br>POS and online ordering<br>Google<br>Mailchimp, if they prefer it</div><div class="ar">→</div>
+   <div class="box mid"><small>One login</small><b>Covers</b><small>Brand book · AI creators · automations</small></div><div class="ar">→</div>
+   <div class="box"><small>What the restaurant gets</small>One guest list<br>One campaign calendar<br>One approval inbox<br>One month-end report</div></div></div>
+ <div class="card mt"><div class="ch"><h3>The stack for ${x(r.name)}</h3><span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="lbl">Email runs on</span>${seg('stkmail',['Our sender','Mailchimp'],mc,'Email provider')}</span></div>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Job</th><th>Tool</th><th>Type</th><th class="hid">How it works</th></tr></thead>
+  <tbody>${rows.map(w=>`<tr><td><b>${w[0]}</b></td><td>${w[1]}</td><td>${st(STT[w[2]][0],STT[w[2]][1])}</td><td class="mute hid">${w[3]}</td></tr>`).join('')}</tbody></table></div></div>
+ <h2 style="margin:34px 0 12px">Questions a partner will ask</h2>
+ <div class="grid" style="gap:10px">
+  ${faq('Why not build everything ourselves?','Some things cannot be hosted by anyone else. Meta owns the ad network and OpenTable owns the diner network, so ads and reservations have to run there. What we own is the layer on top: the brand book, the AI that makes the work, the guest list, the automations and the report. That is the part restaurants pay an agency for today.')}
+  ${faq('What if a restaurant wants to keep Mailchimp?','They keep it. We still write and design the email from the brand book, then send it through their Mailchimp account and pull the opens and clicks back into the report. Switch “Email runs on” above to see how their stack changes. If they move to our sender later, the list comes with them.')}
+  ${faq('What do we give up when a tool is not ours?','Control and speed. Automatic list clean-up, send-time choices and deliverability work best on our own sender. With an outside tool we sync as much as its connection allows, and we depend on its limits and pricing. So built in is the default, and bring your own is the exception for clients who insist.')}
+  ${faq('Does this change the price?','It does not have to. The $2,000 software plan and the $5,000 done-for-you plan cover the platform. Ad spend and tools like OpenTable or Mailchimp stay on the restaurant’s own bill, as they are today.')}
+ </div>
+ <p class="small mt">In this demo the connections are simulated. Which integrations ship first is still a decision to make.</p>`;
+}
+
+const ROUTES={stack:renderStack,sms:renderSms,seo:renderSeo,web:renderWeb,home:renderHome,manager:renderManager,automations:renderAutomations,brand:renderBrand,photos:renderPhotos,email:renderEmail,design:renderDesign,menu:renderMenu,plan:renderPlan,audience:renderAudience,ads:renderAds,bookings:renderBookings,outreach:renderOutreach,reports:renderReports,learn:renderLearn,connections:renderConnections,how:renderHow};
 function route(keep){
  const h=location.hash.slice(1),v=ROUTES[h]?h:'home',main=$('#main'),top=main.scrollTop;
  S.v=v;document.body.classList.toggle('landing',v==='how');
@@ -1102,6 +1150,7 @@ const ACT={
  copy(){const t=$('#ulink').textContent;try{navigator.clipboard.writeText(t).then(()=>toast('Link copied'),()=>toast('Select the link to copy it'))}catch(err){toast('Select the link to copy it')}},
  close(){closeModal()},
  invite(d){S.inv[d.k]=1;toast('Invitation drafted for your OK',DEMO);re()},
+ stkmail(d){S.stk.mail=+d.i;re()},
  smpick(d){S.sm.p=+d.i;re()},
  smtest(){toast('A test text would go to your phone now',DEMO)},
  smsend(){toast('Sent to the owner for approval',DEMO)},
