@@ -306,6 +306,10 @@ details.les .body p+p{margin-top:8px}
 .hub .ar{color:var(--mute);font-size:20px;text-align:center}
 .st.byo{color:var(--warn)}
 @media(max-width:760px){.hub{grid-template-columns:minmax(0,1fr)}.hub .ar{transform:rotate(90deg)}}
+.tabs{margin:20px 0 0}
+.tabs .seg{border-radius:20px}
+.tabs .seg button{padding:8px 18px;font-size:14px}
+.ph .sub{font-size:15px}
 /* toast + modal */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1d1d1f;color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:min(92vw,420px);text-align:center;line-height:1.35}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -510,7 +514,7 @@ const R={
    srcT:'Where November covers were booked',src:[['OpenTable app and site',576],['Restaurant website',498],['Email links',214],['Google',110],['Press links',88]],auditT:'This week’s OpenTable audit',
    audit:[[1,'Profile photos updated from the Nov 22 shoot'],[1,'Description matches the brand voice'],[1,'Chef’s table is listed as an experience'],[1,'92% of reviews answered within 48 hours'],[0,'The New Year’s Eve tasting is not published yet','Publish'],[0,'No card hold for parties of 6 or more','Turn on']]},
   out:{crT:'Hosted guests',creators:[['Wine writer dinner','Hosted guest, Nov 14','Attended','Column due in January','good'],['Architecture photographer','Hosted guest, Dec 4','Attended','12 photos shared with us','good']],
-   crNote:'Influencer campaigns are not part of this plan. At this level we host a few trusted writers and let the press do the talking.',
+   crNote:'Fewer and better at this level: a few trusted writers, hosted quietly.',
    press:[['Chef profile','4 regional food editors','Pitch goes out Dec 9','Scheduled','acc'],['Winter menu','National food magazine','Drafting','Draft','mute'],['"A quiet room worth the wait"','City food magazine','Published Nov 14','88 covers traced','good']],
    draftT:'Press pitch, written in your voice',draft:'Dear Ms. Okafor, Chef Laurent’s winter menu opened on December 2: nine courses built around preserved summer produce. We would be glad to host you at the kitchen counter on the 18th. With regards, Maison Lumière'},
   autos:[['List cleanup','Moves anyone who has not opened in 90 days to do-not-send, after one last note.','74 moved in November',1],['Monthly report','Texts and emails the numbers to the owner and general manager on the 1st.','Last sent Dec 1 to 2 people',1],['Photo sorting','Sorts and tags every uploaded photo: dishes, dining room, exterior, brigade.','88 photos tagged from the Nov 22 shoot',1],['Discount guard','Stops any draft that contains a discount, a countdown or an emoji.','2 drafts corrected in November',1],['Private list early access','Opens each new menu to the private list 48 hours before the public.','Next: spring menu',1],['Anniversary note','A quiet note two weeks before a guest’s anniversary. No offer.','38 sent in November',1],['OpenTable audit','Checks the profile, photos and experiences every Monday.','4 of 6 checks passed this week',1],['Ad frequency cap','Keeps any one person from seeing an ad too often.','Average 1.3 views per person',1]],
@@ -542,7 +546,7 @@ const LESSONS=[
 const S={r:'smash'};
 try{S.r=localStorage.getItem('covers-r')||'smash'}catch(err){}
 if(!R[S.r])S.r='smash';
-function reset(){const r=R[S.r];Object.assign(S,{em:{p:0,s:0,ph:r.emails[0].ph,seg:0,dev:0},gx:{f:0,l:0,ph:r.gfx[0][2],head:r.gfx[0][0],sub:r.gfx[0][1]},mn:{fix:false,add:false,dev:0,made:[],cur:-1,log:[],file:null,draft:''},sm:{p:0},seo:{},inv:{},stk:{mail:0},wb:{dev:0,ban:true,nye:false},ap:{},sel:null,fold:'all',aud:0,ads:false,ot:{},dns:{},chat:null,auto:{},rep:{sms:true,mail:true},out:false,rsOpen:false})}
+function reset(){const r=R[S.r];Object.assign(S,{em:{p:0,s:0,ph:r.emails[0].ph,seg:0,dev:0},gx:{f:0,l:0,ph:r.gfx[0][2],head:r.gfx[0][0],sub:r.gfx[0][1]},mn:{fix:false,add:false,dev:0,made:[],cur:-1,log:[],file:null,draft:''},sm:{p:0},seo:{},inv:{},stk:{mail:0},tab:{},wb:{dev:0,ban:true,nye:false},ap:{},sel:null,fold:'all',aud:0,ads:false,ot:{},dns:{},chat:null,auto:{},rep:{sms:true,mail:true},out:false,rsOpen:false})}
 reset();S.tier=0;S.lesF='All';
 
 /* ================= drawings ================= */
@@ -568,6 +572,8 @@ const folderName=(r,k)=>r.folders.find(f=>f[0]===k)[1];
 /* ================= helpers ================= */
 const PAL=['#0071e3','#1f8a4c','#7c5cd6','#b85f00','#c9366f','#0a7f90'];
 const head=(t,sub,acts='')=>`<header class="ph"><div><div class="kick"><span class="ic">${ico(S.v==='automations'?'auto':S.v)}</span>${SEC[S.v][1]?SEC[S.v][1]+' · ':''}${S.v==='bookings'?R[S.r].book.nav:TITLES[S.v]}</div><h1>${t}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div>${acts?`<div class="acts">${acts}</div>`:''}</header>`;
+const tabs=l=>`<div class="tabs">${seg('tab',l,S.tab[S.v]||0,'Sections of this page')}</div>`;
+const tabv=(...p)=>p[S.tab[S.v]||0]||p[0];
 const st=(t,k='mute')=>`<span class="st ${k}">${t}</span>`;
 const kpi=(l,v,d,up,i=0)=>`<div class="card kpi" style="--c:${PAL[i%6]}"><div class="lbl">${l}</div><div class="big">${v}</div><div class="${up?'up':'lbl'}">${up?'▲ ':''}${d}</div></div>`;
 const ck=(ok,t,btn='')=>`<li class="ck ${ok?'ok':'no'}">${ico(ok?'check':'warn')}<span>${t}</span>${btn}</li>`;
@@ -610,7 +616,7 @@ function renderSide(){
 /* ================= screens ================= */
 function renderHome(){
  const r=R[S.r],hr=new Date().getHours(),gr=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
- const up=r.plan.cal.filter(c=>c[0]>=7).slice(0,4),n=pending(r),on=r.autos.filter((a,i)=>S.auto[i]??a[3]).length;
+ const up=r.plan.cal.filter(c=>c[0]>=7).slice(0,3),n=pending(r),on=r.autos.filter((a,i)=>S.auto[i]??a[3]).length;
  return head(gr+'.',`Monday, December 7 · Here is where ${x(r.name)} stands.`,`<a class="btn sec" href="#reports">November report</a><a class="btn" href="#email">New email</a>`)+`
  <div class="grid g4">${kpis(r)}</div>
  <div class="hl mt"><h3>November highlights</h3>${[['ads',`For every $1 spent on Meta ads, you made $${(r.rep.adRes*r.rep.avg/r.rep.adSpend).toFixed(2)}`],...r.rep.hi].map((h,i)=>`<div><span class="ic" style="--c:${PAL[[0,2,4][i]]}">${ico(h[0])}</span><span>${h[1]}</span></div>`).join('')}</div>
@@ -626,13 +632,13 @@ function renderHome(){
   <div class="card"><div class="ch"><h3>Coming up</h3><a href="#plan" class="small">Open calendar</a></div>
    ${up.map(c=>`<div class="rowi"><span style="width:44px;text-align:center;line-height:1.1"><b style="font-size:19px">${c[0]}</b><br><span class="small">${dow(c[0])}</span></span><span class="tx"><b>${c[1]}</b><span>${c[2]}</span></span>${st(c[3],evk(c[3]))}</div>`).join('')}</div>
   <div class="card"><div class="ch"><h3>Running on its own</h3><a href="#automations" class="small">${on} automations on</a></div>
-   ${r.autos.slice(0,4).map(a=>`<div class="rowi"><span style="color:var(--good)">${ico('auto')}</span><span class="tx"><b>${a[0]}</b><span>${a[2]}</span></span></div>`).join('')}</div>
+   ${r.autos.slice(0,3).map(a=>`<div class="rowi"><span style="color:var(--good)">${ico('auto')}</span><span class="tx"><b>${a[0]}</b><span>${a[2]}</span></span></div>`).join('')}</div>
  </div>`;
 }
 
 function renderManager(){
  const r=R[S.r];if(!S.chat)S.chat=[{w:'m',t:r.mgr.hello}];
- return head('Marketing manager','An AI manager that watches the numbers and the guest list every day, and tells you what matters.')+`
+ return head('Marketing manager','Watches your numbers every day and tells you what matters.')+`
  <div class="grid gs" style="align-items:start">
   <div class="card"><div class="msgs" id="msgs">${S.chat.map(m=>`<div class="msg ${m.w}">${m.t}</div>`).join('')}</div>
    <div class="chips" style="margin-top:14px">${r.mgr.qa.map((q,i)=>`<button class="chip" data-act="ask" data-i="${i}">${q[0]}</button>`).join('')}</div>
@@ -643,7 +649,7 @@ function renderManager(){
 
 function renderAutomations(){
  const r=R[S.r];
- return head('Automations','The routine agency work that now runs by itself. Switch any of it off at any time.')+`
+ return head('Automations','Routine agency work that now runs by itself.')+`
  <div class="grid g2">${r.autos.map((a,i)=>{const on=S.auto[i]??a[3];return `<div class="card" style="display:flex;gap:14px;align-items:flex-start"><div style="flex:1"><h3>${a[0]}</h3><p class="mute" style="margin:4px 0 10px">${a[1]}</p>${on?st(a[3]?a[2]:'On from today','good'):st('Off')}</div><button class="sw" role="switch" aria-checked="${!!on}" aria-label="${x(a[0])}" data-act="auto" data-i="${i}"></button></div>`}).join('')}</div>`;
 }
 
@@ -675,7 +681,7 @@ function renderPhotos(){
  const r=R[S.r],total=r.folders.reduce((a,f)=>a+f[2],0);
  const tabs=[['all','All',total],...r.folders];
  const list=r.photos.map((p,i)=>[p,i]).filter(v=>S.fold==='all'||v[0][2]===S.fold);
- return head('Photo library','Photographers upload through a link. Every photo is sorted and tagged the moment it arrives.',`<button class="btn" data-act="uplink">Send upload link</button>`)+`
+ return head('Photo library','Photographers upload by link. Every photo is sorted and tagged.',`<button class="btn" data-act="uplink">Send upload link</button>`)+`
  <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="color:var(--good)">${ico('auto')}</span><span style="flex:1;min-width:200px"><b>${r.shoot}: ${r.shootN} photos sorted automatically</b><br><span class="small">No one had to rename or file anything. Emails and graphics pick from here.</span></span>${AI('Tagged by AI')}</div>
  <div class="mt"><div class="seg" role="group" aria-label="Folder">${tabs.map(t=>`<button data-act="fold" data-k="${t[0]}" aria-pressed="${S.fold===t[0]}">${t[1]} <span class="mute">${t[2]}</span></button>`).join('')}</div></div>
  <div class="pgrid">${list.map(v=>`<button class="pt" data-act="photo" data-i="${v[1]}" aria-label="Open photo"><span class="im">${pic(r,v[1])}</span><span class="ptm"><b>${folderName(r,v[0][2])}</b><span class="chips">${v[0][3].map(t=>`<span>${t}</span>`).join('')}</span></span></button>`).join('')}</div>
@@ -694,7 +700,7 @@ function emailHTML(r,pr,ph){
 }
 function renderEmail(){
  const r=R[S.r],e=S.em,pr=r.emails[e.p],to=r.sendTo[e.seg],dns=r.rep.list.total-r.rep.list.active;
- return head('Email creator','Pick an idea. The email is written and designed from the brand book, with a photo from the latest shoot.',`<button class="btn sec" data-act="emtest">Send me a test</button><button class="btn" data-act="emsend">Send for approval</button>`)+`
+ return head('Email creator','Pick an idea. It is written and designed from the brand book.',`<button class="btn sec" data-act="emtest">Send me a test</button><button class="btn" data-act="emsend">Send for approval</button>`)+`
  <div class="grid gc">
   <div class="grid">
    <div class="card"><span class="fl">What is this email about?</span>
@@ -732,7 +738,7 @@ function gfx(r,o){
 }
 function renderDesign(){
  const r=R[S.r],g=S.gx;
- return head('Graphic creator','Posts, stories and flyers in the restaurant’s own look. Type a headline and watch it change.',`<button class="btn sec" data-act="gxsave">Save to library</button><button class="btn" data-act="gxsend">Send for approval</button>`)+`
+ return head('Graphic creator','Posts, stories and flyers in the restaurant’s own look.',`<button class="btn sec" data-act="gxsave">Save to library</button><button class="btn" data-act="gxsend">Send for approval</button>`)+`
  <div class="grid gc">
   <div class="grid">
    <div class="card"><span class="fl">Start from an idea</span><div class="chips">${r.gfx.map((p,i)=>`<button class="chip" data-act="gxpre" data-i="${i}">${x(p[0])}</button>`).join('')}</div>
@@ -764,7 +770,7 @@ function menuHTML(r){
 function renderMenu(){
  const r=R[S.r],m=r.menu,s=S.mn,nw=s.cur>=0?m.news[s.cur]:null,ok=nw||s.fix,left=m.news.map((q,i)=>i).filter(i=>!s.made.includes(i));
  const file=f=>`<span class="fchip">${ico('menu')}<span>${x(f)}</span></span>`;
- return head('Menu creator','Chat with a menu assistant that knows this restaurant’s rules. Describe the menu or attach a PDF, a Word doc or a photo, and it writes and designs it.',`<button class="btn sec" data-act="mnpdf">Get print file</button><button class="btn" data-act="mnsend">Send for approval</button>`)+`
+ return head('Menu creator','Describe a menu or attach a file. The assistant writes and designs it.',`<button class="btn sec" data-act="mnpdf">Get print file</button><button class="btn" data-act="mnsend">Send for approval</button>`)+`
  <div class="mbar"><span class="lbl">Your menus</span>${seg('mnsel',[m.main,...s.made.map(i=>m.news[i].name+' · draft')],s.cur<0?0:s.made.indexOf(s.cur)+1,'Your menus')}<button class="btn sm" data-act="mnnew" style="margin-left:auto">+ New menu</button></div>
  <div class="grid gc">
   <div class="grid">
@@ -801,7 +807,7 @@ function renderPlan(){
  const ev=pl.cal[S.sel],cells=[];
  for(let i=0;i<35;i++){const d=i-1;if(d<1||d>31){cells.push('<div class="dc off"></div>');continue}
   cells.push(`<div class="dc${d===7?' today':''}"><span class="dn">${d}</span>${pl.cal.map((v,j)=>v[0]===d?`<button class="evb ${evk(v[3])}${j===S.sel?' sel':''}" data-act="ev" data-i="${j}"><span>${v[1]}</span></button>`:'').join('')}</div>`)}
- return head('Campaigns','December’s plan, built for this restaurant’s level. Nothing goes out without an OK.',st(r.tierName,'acc'))+`
+ return head('Campaigns','December’s plan. Nothing goes out without an OK.',st(r.tierName,'acc'))+`
  <div class="card"><div class="grid g2" style="align-items:center"><div><h3>The approach for ${x(r.name)}</h3><p class="mute" style="margin-top:6px">${pl.approach}</p></div>
   <div><div class="scale" aria-hidden="true"><b style="left:${8+r.tier*28}%"></b></div><div class="ticks"><span>Promotion led</span><span>Brand led</span></div></div></div></div>
  <div class="grid gs mt" style="align-items:start">
@@ -831,14 +837,14 @@ function renderAudience(){
    <p class="mute" style="margin-top:10px">Inbox providers punish senders who keep mailing people who never open. This keeps your emails landing in the inbox.</p></div></div>`;
  else body=`<div class="card"><h3>Sent in November</h3><div class="scroll"><table class="tbl" style="margin-top:6px"><thead><tr><th>Email</th><th>Date</th><th class="r">Sent</th><th style="width:22%" class="hid"></th><th class="r">Opened</th><th class="r">Clicked</th></tr></thead><tbody>${r.sends.map(s=>`<tr><td><b>${s[0]}</b></td><td class="nowrap">${s[1]}</td><td class="r">${fmt(s[2])}</td><td class="hid"><div class="track"><i style="width:${s[3]}%"></i></div></td><td class="r">${s[3].toFixed(1)}%</td><td class="r">${s[4].toFixed(1)}%</td></tr>`).join('')}</tbody></table></div></div>
   <div class="grid g3 mt">${kpi('Inbox reputation','High','checked daily',0)}${kpi('Bounced','0.4%','well under the 2% limit',0)}${kpi('Marked as spam','0.02%','well under the 0.1% limit',0)}</div>`;
- return head('Audience','Every guest in one list, cleaned and grouped for you. This is also where email is sent from.',`<a class="btn" href="#email">New email</a>`)+`
+ return head('Audience','Every guest in one list, cleaned and grouped for you.',`<a class="btn" href="#email">New email</a>`)+`
  <div class="grid g4">${kpi('Guests on the list',fmt(l.total),'from '+r.sources.length+' systems',0)}${kpi('Active',fmt(l.active),hl+'% of the list',0)}${kpi('Do not send',fmt(dns),fmt(l.moved)+' moved in November',0)}${kpi('Emails opened',r.rep.open+'%',r.rep.openChg+' pts vs Oct',1)}</div>
  <div class="mt" style="margin-bottom:16px">${seg('aud',['Groups','Do not send','Sent emails'],S.aud,'Audience view')}</div>${body}`;
 }
 
 function renderAds(){
  const r=R[S.r],a=r.ads;
- return head('Meta ads','Facebook and Instagram ads, watched every day and tuned for this restaurant’s goal.',st(a.goal,'acc'))+`
+ return head('Meta ads','Facebook and Instagram ads, watched and tuned every day.',st(a.goal,'acc'))+`
  <div class="grid g4">${a.k.map(k=>kpi(k[0],k[1],k[2],0)).join('')}</div>
  <div class="card mt" style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap"><span style="color:${S.ads?'var(--good)':'var(--acc)'}">${ico(S.ads?'check':'manager')}</span><div style="flex:1;min-width:220px"><h3>${S.ads?'Applied':'Suggestion from your marketing manager'}</h3><p class="mute" style="margin-top:4px">${S.ads?a.recDone:a.rec}</p></div>${S.ads?'':`<button class="btn" data-act="adsrec">${a.recBtn}</button>`}</div>
  <div class="card mt"><h3>Campaigns in November</h3><div class="scroll"><table class="tbl" style="margin-top:6px;min-width:620px"><thead><tr><th>Campaign</th><th></th>${a.cols.map(c=>`<th class="r">${c}</th>`).join('')}</tr></thead><tbody>${a.rows.map(w=>`<tr><td><b>${w[0]}</b></td><td>${st(w[1],w[1]==='Active'?'good':'warn')}</td>${w.slice(2).map(v=>`<td class="r">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
@@ -857,22 +863,17 @@ function renderBookings(){
 }
 
 function renderOutreach(){
- const r=R[S.r],o=r.out,row=v=>`<div class="rowi"><span class="tx"><b>${v[0]}</b><span>${v[1]} · ${v[2]}</span></span>${st(v[3],v[4])}</div>`;
- return head('PR and influencers','Press pitches and creator visits in one place, each written in the restaurant’s voice.',st(r.tierName,'acc'))+`
- <div class="grid g2" style="align-items:start">
-  <div class="card"><h3>${o.crT}</h3>${o.crNote?`<p class="mute" style="margin:6px 0 4px">${o.crNote}</p>`:''}${o.creators.map(row).join('')}</div>
-  <div class="card"><h3>Press</h3>${o.press.map(row).join('')}</div>
- </div>
- <div class="grid g2 mt" style="align-items:start">
-  <div class="card"><div class="ch"><h3>Popular in your area</h3>${AI('Suggested by AI')}</div><p class="small" style="margin-bottom:4px">Paid creators your guests already follow in ${r.city.split(',')[0]}, with their fee.</p>
-   ${X2[S.r].inf.paid.map((c,i)=>`<div class="rowi apr"><span class="inf" style="--c:${PAL[i%6]}">${c[0].replace('@','')[0].toUpperCase()}</span><span class="tx"><b>${c[0]}${i?'':' is popular in your area'}</b><span>${c[1]} · ${c[2]}</span></span><span class="fee">$${fmt(c[3])}</span>${S.inv['p'+i]?st('Invited','good'):`<button class="btn sm" data-act="invite" data-k="p${i}">Invite</button>`}</div>`).join('')}
-   <p class="small" style="margin-top:10px">Booking all ${X2[S.r].inf.paid.length} would cost $${fmt(X2[S.r].inf.paid.reduce((a,c)=>a+c[3],0))}.</p></div>
-  <div class="card"><div class="ch"><h3>Micro-influencers, comped</h3>${st('No fee','good')}</div><p class="small" style="margin-bottom:4px">Smaller local accounts who post in exchange for the meal. ${X2[S.r].inf.comp}.</p>
-   ${X2[S.r].inf.micro.map((c,i)=>`<div class="rowi apr"><span class="inf" style="--c:${PAL[(i+2)%6]}">${c[0].replace('@','')[0].toUpperCase()}</span><span class="tx"><b>${c[0]}</b><span>${c[1]}</span></span>${st('Comped','mute')}${S.inv['m'+i]?st('Invited','good'):`<button class="btn sm" data-act="invite" data-k="m${i}">Invite</button>`}</div>`).join('')}</div>
- </div>
- <div class="card mt"><div class="ch"><h3>${o.draftT}</h3>${AI('Drafted by AI')}</div>
+ const r=R[S.r],o=r.out,f=X2[S.r].inf,row=v=>`<div class="rowi"><span class="tx"><b>${v[0]}</b><span>${v[1]} · ${v[2]}</span></span>${st(v[3],v[4])}</div>`,pr=/press/i.test(o.draftT);
+ const draft=`<div class="card mt"><div class="ch"><h3>${o.draftT}</h3>${AI('Drafted by AI')}</div>
   <div class="rowi" style="margin-top:0;align-items:flex-start"><span style="flex:1;font-size:15px">${o.draft}</span></div>
   <div class="acts" style="margin-top:12px">${S.out?st('Approved','good'):`<button class="btn" data-act="outok">Approve and send</button><button class="btn sec" data-act="outre">Write another</button>`}</div></div>`;
+ return head('PR and influencers','Creators and press, in one place.',st(r.tierName,'acc'))+tabs(['Paid creators','Micro-influencers',o.crT==='Creators'?'Creator visits':o.crT,'Press'])+tabv(
+ `<div class="card mt"><div class="ch"><h3>Popular in your area</h3>${AI('Suggested by AI')}</div>
+   ${f.paid.map((c,i)=>`<div class="rowi apr"><span class="inf" style="--c:${PAL[i%6]}">${c[0][0]}</span><span class="tx"><b>${c[0]}${i?'':' is popular in your area'}</b><span>${c[1]}</span></span><span class="hid">${st(c[2])}</span><span class="fee">$${fmt(c[3])}</span>${S.inv['p'+i]?st('Invited','good'):`<button class="btn sm" data-act="invite" data-k="p${i}">Invite</button>`}</div>`).join('')}</div>`,
+ `<div class="card mt"><div class="ch"><h3>Micro-influencers, comped</h3>${st('No fee','good')}</div><p class="small" style="margin-bottom:4px">${f.comp}.</p>
+   ${f.micro.map((c,i)=>`<div class="rowi apr"><span class="inf" style="--c:${PAL[(i+2)%6]}">${c[0].replace('@','')[0].toUpperCase()}</span><span class="tx"><b>${c[0]}</b><span>${c[1]}</span></span>${S.inv['m'+i]?st('Invited','good'):`<button class="btn sm" data-act="invite" data-k="m${i}">Invite</button>`}</div>`).join('')}</div>`,
+ `<div class="card mt"><h3>${o.crT}</h3>${o.crNote?`<p class="small" style="margin:4px 0">${o.crNote}</p>`:''}${o.creators.map(row).join('')}</div>${pr?'':draft}`,
+ `<div class="card mt"><h3>Press</h3>${o.press.map(row).join('')}</div>${pr?draft:''}`);
 }
 
 function daily(r){
@@ -884,17 +885,14 @@ function renderReports(){
  const r=R[S.r],p=r.rep,mx=Math.max(...p.channels.map(c=>c[1])),hl=Math.round(p.list.active/p.list.total*100);
  return head(`${fmt(p.guests)} ${r.unit} came from marketing in November, up ${p.guestsChg}%.`,`${x(r.name)} · month-end report · sent December 1`,`<button class="btn sec" data-act="repshare">Share report</button>`)+`
  <div class="grid g4">${kpis(r)}</div>
- <div class="grid gs mt">
+ ${tabs(['Overview','Funnel','By channel','Delivery'])}${tabv(`<div class="grid gs mt">
   <div class="card"><h3>${r.tier===3?'Covers':'Orders'} from marketing, by day</h3>
    <div class="legend" style="margin-top:6px"><span><i style="background:var(--sec)"></i>November</span><span><i style="background:var(--mute);opacity:.6"></i>October</span></div>
    <div class="fig"><svg id="chart" role="img" aria-label="Daily ${r.unit} from marketing in November compared with October"></svg></div></div>
   <div class="card"><div class="ch"><h3>What happened</h3>${AI('Written by AI')}</div><ul class="plain">${p.notes.map(n=>ck(1,n)).join('')}</ul></div>
- </div>
- <div class="card out mt"><h3>From seen to ${r.tier===3?'seated':'served'}</h3><p class="small">How many people moved from seeing the marketing to becoming a guest in November.</p>
-  <div class="fn">${[['People reached',p.reach,100,'100%'],[p.visitL,p.visits,p.visits/p.reach*100,(p.visits/p.reach*100).toFixed(1)+'% of reached'],[p.guestsLabel,p.guests,p.guests/p.visits*100,Math.round(p.guests/p.visits*100)+'% of visits']].map((f,i)=>`<div style="--c:${PAL[[0,2,1][i]]}"><div class="fnb"><i style="height:${Math.max(f[2],4)}%"></i><b>${f[3]}</b></div><div class="lbl">${f[0]}</div><div class="big">${fmt(f[1])}</div></div>`).join('')}</div></div>
- <div class="card mt"><h3>By channel</h3><div class="scroll"><table class="tbl" style="margin-top:6px"><thead><tr><th>Channel</th><th style="width:26%" class="hid"></th><th class="r">Reached</th><th class="hid">Activity</th><th class="r">Result</th></tr></thead>
-  <tbody>${p.channels.map((c,i)=>`<tr><td><i class="dot" style="background:${PAL[i]}"></i><b>${c[0]}</b></td><td class="hid"><div class="track"><i style="--c:${PAL[i]};width:${c[1]/mx*100}%"></i></div></td><td class="r">${fmt(c[1])}</td><td class="mute hid">${c[2]}</td><td class="r"><b>${c[3]}</b></td></tr>`).join('')}</tbody></table></div></div>
- <div class="grid g2 mt">
+ </div>`,`<div class="card out mt"><h3>From seen to ${r.tier===3?'seated':'served'}</h3><p class="small">How many people moved from seeing the marketing to becoming a guest in November.</p>
+  <div class="fn">${[['People reached',p.reach,100,'100%'],[p.visitL,p.visits,p.visits/p.reach*100,(p.visits/p.reach*100).toFixed(1)+'% of reached'],[p.guestsLabel,p.guests,p.guests/p.visits*100,Math.round(p.guests/p.visits*100)+'% of visits']].map((f,i)=>`<div style="--c:${PAL[[0,2,1][i]]}"><div class="fnb"><i style="height:${Math.max(f[2],4)}%"></i><b>${f[3]}</b></div><div class="lbl">${f[0]}</div><div class="big">${fmt(f[1])}</div></div>`).join('')}</div></div>`,`<div class="card mt"><h3>By channel</h3><div class="scroll"><table class="tbl" style="margin-top:6px"><thead><tr><th>Channel</th><th style="width:26%" class="hid"></th><th class="r">Reached</th><th class="hid">Activity</th><th class="r">Result</th></tr></thead>
+  <tbody>${p.channels.map((c,i)=>`<tr><td><i class="dot" style="background:${PAL[i]}"></i><b>${c[0]}</b></td><td class="hid"><div class="track"><i style="--c:${PAL[i]};width:${c[1]/mx*100}%"></i></div></td><td class="r">${fmt(c[1])}</td><td class="mute hid">${c[2]}</td><td class="r"><b>${c[3]}</b></td></tr>`).join('')}</tbody></table></div></div>`,`<div class="grid g2 mt">
   <div class="card"><h3>Email list health</h3><div style="display:flex;align-items:center;gap:16px;margin-top:10px;flex-wrap:wrap">
    <svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--btn2)" stroke-width="4"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--good)" stroke-width="4" stroke-dasharray="${hl} 100" transform="rotate(-90 18 18)" stroke-linecap="round"/><text x="18" y="21" text-anchor="middle" style="font:700 8px Inter;fill:var(--ink)">${hl}%</text></svg>
    <div style="flex:1;min-width:180px"><b>${fmt(p.list.active)}</b> of ${fmt(p.list.total)} contacts are active.<br><span class="mute">${fmt(p.list.moved)} were moved to do-not-send this month after 90 days without an open.</span></div></div></div>
@@ -902,7 +900,7 @@ function renderReports(){
    <div class="bubble" style="margin-top:10px">${x(r.name)}: November is in. ${fmt(p.reach)} people reached, ${fmt(p.guests)} ${r.unit} from marketing (up ${p.guestsChg}%). Reply 1 for the full report.</div>
    <div class="rowi"><span class="tx"><b>Text message</b><span>On the 1st, to owners and managers</span></span><button class="sw" role="switch" aria-checked="${S.rep.sms}" aria-label="Send by text" data-act="repsw" data-k="sms"></button></div>
    <div class="rowi"><span class="tx"><b>Email</b><span>The full report, as a link and a PDF</span></span><button class="sw" role="switch" aria-checked="${S.rep.mail}" aria-label="Send by email" data-act="repsw" data-k="mail"></button></div></div>
- </div>
+ </div>`)}
  <p class="small mt">Sample numbers. In the live platform they come from OpenTable, the POS, Meta and the email sender.</p>`;
 }
 let ro;
@@ -932,7 +930,7 @@ function renderLearn(){
 
 function renderConnections(){
  const r=R[S.r];
- return head('Connections','Every system the restaurant already uses, feeding one guest list and one report.')+`
+ return head('Connections','Every system the restaurant already uses, in one place.')+`
  <div class="card">${r.conn.map(c=>`<div class="rowi"><span style="color:var(--mute)">${ico('connections')}</span><span class="tx"><b>${c[0]}</b><span>${c[1]}</span></span>${st(c[2],c[2]==='Connected'?'good':'mute')}</div>`).join('')}</div>
  <p class="small mt">In this demo the connections are simulated.</p>`;
 }
@@ -978,7 +976,7 @@ function renderHow(){
 /* ================= SMS, SEO, Website ================= */
 const X2={
  smash:{
-  sms:{title:'Text message creator',sub:'Short promos to guests who opted in. Written in the brand voice, with opt-out and quiet hours handled for you.',stop:1,num:'(512) 555-0142',
+  sms:{title:'Text message creator',sub:'Short promos to guests who opted in.',stop:1,num:'(512) 555-0142',
    k:[['Subscribers','4,100','opted in to texts',0],['Clicked','18%','of texts in November',0],['Orders from texts','282','in November',0],['Opt-outs','0.6%','removed automatically',0]],
    msgs:[{n:'Smash Tuesday',brief:'Weekly deal, every Tuesday',t:'SMASH TUESDAY. Two Classic Smash for 15, today only. Order ahead: smashco.demo/tue',to:'Lunch crowd',cnt:1860,when:'Tuesday, 11:00 AM',why:'When the lunch crowd orders most'},
     {n:'Game day bundle',brief:'Sunday group order',t:'Game day Sunday. The Huddle feeds four for 39. Order by noon and skip the line: smashco.demo/huddle',to:'Everyone opted in',cnt:4100,when:'Sunday, 10:00 AM',why:'Two hours before kickoff'},
@@ -994,7 +992,7 @@ const X2={
    k:[['Visits','18,600','in November',0],['Clicked Order now','31%','of visitors',0],['Top source','Google','46% of visits',0],['Loads in','1.4 s','on a phone',0]],
    sync:[['Menu','From the Menus section, updated Dec 4'],['Hours','From the Google profile'],['Photos','From the Nov 18 shoot'],['Order button','Goes to the order-ahead site']]}},
  maison:{
-  sms:{title:'Text messages',sub:'At this level, texts are for service, not promotion: confirmations, waitlist openings and a thank-you.',stop:0,num:'(312) 555-0187',
+  sms:{title:'Text messages',sub:'Service texts only: confirmations, waitlist and a thank-you.',stop:0,num:'(312) 555-0187',
    k:[['Guests opted in','1,120','of 3,240 contacts',0],['Confirmed by text','96%','of reservation reminders',0],['Waitlist tables filled','31','in November',0],['Promotional texts','0','by design at this level',0]],
    msgs:[{n:'Reservation reminder',brief:'Automatic, two days before the visit',t:'Maison Lumière: we look forward to welcoming you Thursday at 7:30 PM, party of 2. Reply C to confirm, or call us to change.',re:'C',to:'Guests with a reservation',cnt:0,when:'Automatic',why:'Two days before each reservation'},
     {n:'Waitlist opening',brief:'Automatic, when a table opens',t:'Maison Lumière: a table for 2 has opened Saturday at 8:00 PM. Reply YES within 30 minutes and it is yours.',re:'YES',to:'Next guest on the waitlist',cnt:0,when:'Automatic',why:'The moment a table is released'},
@@ -1010,9 +1008,9 @@ const X2={
    k:[['Visits','6,200','in November',0],['Clicked Reserve','22%','of visitors',0],['Top source','Google','41% of visits',0],['Loads in','1.2 s','on a phone',0]],
    sync:[['Menu','From the Menus section, updated Dec 2'],['Hours','From the Google profile'],['Photos','From the Nov 22 shoot'],['Reserve button','Goes to OpenTable']]}}
 };
-X2.smash.inf={paid:[['MREATS','212k followers · 61% in Austin','One reel and three stories',800],['ATX Bites Daily','148k followers · 72% in Austin','One reel',600],['The Burger Scout','96k followers · burgers only','One reel and a ranking post',450],['Queso Queen','74k followers · cheap eats','Two stories and a post',350]],
+X2.smash.inf={paid:[['MREATS','212k followers · 61% in Austin','1 reel + 3 stories',800],['ATX Bites Daily','148k followers · 72% in Austin','1 reel',600],['The Burger Scout','96k followers · burgers only','1 reel + 1 post',450],['Queso Queen','74k followers · cheap eats','2 stories + 1 post',350]],
  micro:[['@eatswithmari','8.4k followers · South Austin'],['@southcongressfoodie','6.1k followers · lives nearby'],['@hungryhalftime','4.8k followers · game day food'],['@burgerdiaries.atx','3.2k followers · posts weekly']],comp:'Comped meal for two, about $18 in food cost'};
-X2.maison.inf={paid:[['MREATS','212k followers · 58% in Chicago','One reel and three stories',800],['Lakeshore Tastings','131k followers · fine dining','One long video of the full menu',1200],['The Counter Seat','88k followers · chef’s tables','One reel and a written review',900]],
+X2.maison.inf={paid:[['MREATS','212k followers · 58% in Chicago','1 reel + 3 stories',800],['Lakeshore Tastings','131k followers · fine dining','1 long video',1200],['The Counter Seat','88k followers · chef’s tables','1 reel + review',900]],
  micro:[['@windycitysupper','9.2k followers · special occasions'],['@platedinchicago','7.5k followers · food photography'],['@thequietfork','5.3k followers · tasting menus']],comp:'Hosted dinner for two, no fee'};
 const chg=n=>n>0?`<span class="up">▲ ${n}</span>`:n<0?`<span class="dn">▼ ${-n}</span>`:'<span class="mute">–</span>';
 
@@ -1038,21 +1036,16 @@ function renderSms(){
 
 function renderSeo(){
  const r=R[S.r],d=X2[S.r].seo;
- return head('SEO',`Where ${x(r.name)} shows up on Google in ${r.city.split(',')[0]}, who is ahead, and what to do about it.`,`<button class="btn sec" data-act="seoshare">Share ranking</button>`)+`
+ return head('SEO',`Where ${x(r.name)} ranks on Google, and who is ahead.`,`<button class="btn sec" data-act="seoshare">Share ranking</button>`)+`
  <div class="grid g4">${d.k.map((k,i)=>kpi(...k,i)).join('')}</div>
- <div class="grid gs mt" style="align-items:start">
+ ${tabs(['Ranking','Searches','To do','Google profile'])}${tabv(`<div class="grid gs mt" style="align-items:start">
   <div class="card"><div class="ch"><h3>Local ranking for “${d.kw}”</h3>${st('Checked today','good')}</div>
    <div class="scroll"><table class="tbl"><thead><tr><th>Rank</th><th>Restaurant</th><th class="r hid">Rating</th><th class="r">Reviews</th><th class="r">vs Oct</th></tr></thead>
    <tbody>${d.rank.map((c,i)=>`<tr${c[4]?' class="me"':''}><td><span class="rk">${i+1}</span></td><td><b>${x(c[0])}</b>${c[4]?' '+st('You','acc'):''}</td><td class="r hid">${c[1].toFixed(1)} ★</td><td class="r">${fmt(c[2])}</td><td class="r">${chg(c[3])}</td></tr>`).join('')}</tbody></table></div></div>
-  <div class="card"><div class="ch"><h3>What to do next</h3>${AI('AI')}</div>
-   ${d.recs.map((c,i)=>`<div class="rowi" style="align-items:flex-start"><span style="color:${S.seo[i]?'var(--good)':'var(--acc)'}">${ico(S.seo[i]?'check':'manager')}</span><span class="tx"><b>${c[0]}</b><span>${c[1]}</span><br>${S.seo[i]?st('Done','good'):`<button class="btn sm" data-act="seorec" data-i="${i}" style="margin-top:8px">${c[2]}</button>`}</span></div>`).join('')}</div>
- </div>
- <div class="card mt"><h3>Searches you show up for</h3><div class="scroll"><table class="tbl" style="margin-top:6px"><thead><tr><th>People search for</th><th class="r">Your rank</th><th class="r">vs Oct</th><th class="hid">Ranked first</th><th class="r hid">Searches a month</th></tr></thead>
-  <tbody>${d.kws.map(k=>`<tr><td><b>${k[0]}</b></td><td class="r"><span class="rk"${k[1]<=3?' style="background:var(--sec);color:#fff"':''}>${k[1]}</span></td><td class="r">${chg(k[2])}</td><td class="mute hid">${k[1]===1?'You':x(k[3])}</td><td class="r hid">${k[4]}</td></tr>`).join('')}</tbody></table></div></div>
- <div class="grid g2 mt" style="align-items:start">
-  <div class="card"><div class="ch"><h3>Google profile checkup</h3>${st(d.audit.filter(a=>a[0]).length+' of '+d.audit.length+' passed','warn')}</div><ul class="plain">${d.audit.map(a=>ck(a[0],a[1])).join('')}</ul></div>
   <div class="card"><h3>Who is ahead, and why</h3><p class="mute" style="margin-top:8px">${x(d.rank[0][0])} holds the top spot with ${fmt(d.rank[0][2])} reviews at ${d.rank[0][1].toFixed(1)} stars. ${x(r.name)} has ${fmt(d.rank.find(c=>c[4])[2])} at ${d.rank.find(c=>c[4])[1].toFixed(1)}. More recent reviews and faster replies are the quickest way to close the gap.</p></div>
- </div>
+ </div>`,`<div class="card mt"><h3>Searches you show up for</h3><div class="scroll"><table class="tbl" style="margin-top:6px"><thead><tr><th>People search for</th><th class="r">Your rank</th><th class="r">vs Oct</th><th class="hid">Ranked first</th><th class="r hid">Searches a month</th></tr></thead>
+  <tbody>${d.kws.map(k=>`<tr><td><b>${k[0]}</b></td><td class="r"><span class="rk"${k[1]<=3?' style="background:var(--sec);color:#fff"':''}>${k[1]}</span></td><td class="r">${chg(k[2])}</td><td class="mute hid">${k[1]===1?'You':x(k[3])}</td><td class="r hid">${k[4]}</td></tr>`).join('')}</tbody></table></div></div>`,`<div class="card mt"><div class="ch"><h3>What to do next</h3>${AI('AI')}</div>
+   ${d.recs.map((c,i)=>`<div class="rowi" style="align-items:flex-start"><span style="color:${S.seo[i]?'var(--good)':'var(--acc)'}">${ico(S.seo[i]?'check':'manager')}</span><span class="tx"><b>${c[0]}</b><span>${c[1]}</span><br>${S.seo[i]?st('Done','good'):`<button class="btn sm" data-act="seorec" data-i="${i}" style="margin-top:8px">${c[2]}</button>`}</span></div>`).join('')}</div>`,`<div class="card mt"><div class="ch"><h3>Google profile checkup</h3>${st(d.audit.filter(a=>a[0]).length+' of '+d.audit.length+' passed','warn')}</div><ul class="plain">${d.audit.map(a=>ck(a[0],a[1])).join('')}</ul></div>`)}
  <p class="small mt">Sample numbers. The competitor names are made up for this demo.</p>`;
 }
 
@@ -1073,7 +1066,7 @@ function siteHTML(r,d){
 }
 function renderWeb(){
  const r=R[S.r],d=X2[S.r].web;
- return head('Website',`The site for ${x(r.name)}, built from the brand book and kept up to date from the rest of the platform.`,`<button class="btn sec" data-act="wbview">Preview link</button><button class="btn" data-act="wbpub">Publish changes</button>`)+`
+ return head('Website','Built from the brand book and kept up to date for you.',`<button class="btn sec" data-act="wbview">Preview link</button><button class="btn" data-act="wbpub">Publish changes</button>`)+`
  <div class="grid g4">${d.k.map((k,i)=>kpi(...k,i)).join('')}</div>
  <div class="grid gc mt">
   <div class="grid">
@@ -1098,8 +1091,7 @@ function renderStack(){
  const r=R[S.r],mc=S.stk.mail,rows=[['Email sending',mc?'Mailchimp':'Our email sender',mc?'y':'b',mc?'They keep Mailchimp. We write and design the email here, send it through their Mailchimp, and pull opens and clicks back into the report.':'Sent from the platform. Inactive contacts move to do-not-send automatically.'],...STK[S.r]];
  const col=(c,t,p,items)=>`<div class="tcol" style="--c:${c}"><h3>${t}</h3><p>${p}</p><div class="chips">${items.map(i=>`<span>${i}</span>`).join('')}</div></div>`;
  const faq=(q,a)=>`<details class="les"><summary><b>${q}</b></summary><div class="body"><p>${a}</p></div></details>`;
- return head('Tech stack','We do not have to host everything. The platform is the one place a restaurant works from, and it plugs into the tools that should stay where they are.')+`
- <div class="grid g3">
+ return head('Tech stack','What we host, and what stays connected.')+tabs(['The idea','This restaurant','Partner questions'])+tabv(`<div class="grid g3 mt">
   ${col(PAL[0],'Built in','We host it. The work happens inside the platform.',['Brand book','Photo library','Email and text creators','Graphics','Menus','Campaign calendar','Guest list and do-not-send','Marketing manager','Reports','Education'])}
   ${col(PAL[1],'Connected','The restaurant keeps its own account. We run it and read the results from here.',['Meta ads','Instagram, Facebook, TikTok','OpenTable','POS','Online ordering','Google Business Profile'])}
   ${col(PAL[3],'Bring your own','If they already love a tool, we plug it in instead of ours.',['Mailchimp or Klaviyo for email','Their own text provider','Their existing website','Canva files'])}
@@ -1107,17 +1099,14 @@ function renderStack(){
  <div class="card out mt"><h3>How it fits together</h3><p class="small">Whatever sits underneath, the restaurant sees one login, one guest list, one calendar and one report.</p>
   <div class="hub"><div class="box"><small>Tools that stay where they are</small>Meta ads<br>OpenTable<br>POS and online ordering<br>Google<br>Mailchimp, if they prefer it</div><div class="ar">→</div>
    <div class="box mid"><small>One login</small><b>Covers</b><small>Brand book · AI creators · automations</small></div><div class="ar">→</div>
-   <div class="box"><small>What the restaurant gets</small>One guest list<br>One campaign calendar<br>One approval inbox<br>One month-end report</div></div></div>
- <div class="card mt"><div class="ch"><h3>The stack for ${x(r.name)}</h3><span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="lbl">Email runs on</span>${seg('stkmail',['Our sender','Mailchimp'],mc,'Email provider')}</span></div>
+   <div class="box"><small>What the restaurant gets</small>One guest list<br>One campaign calendar<br>One approval inbox<br>One month-end report</div></div></div>`,`<div class="card mt"><div class="ch"><h3>The stack for ${x(r.name)}</h3><span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="lbl">Email runs on</span>${seg('stkmail',['Our sender','Mailchimp'],mc,'Email provider')}</span></div>
   <div class="scroll"><table class="tbl"><thead><tr><th>Job</th><th>Tool</th><th>Type</th><th class="hid">How it works</th></tr></thead>
-  <tbody>${rows.map(w=>`<tr><td><b>${w[0]}</b></td><td>${w[1]}</td><td>${st(STT[w[2]][0],STT[w[2]][1])}</td><td class="mute hid">${w[3]}</td></tr>`).join('')}</tbody></table></div></div>
- <h2 style="margin:34px 0 12px">Questions a partner will ask</h2>
- <div class="grid" style="gap:10px">
+  <tbody>${rows.map(w=>`<tr><td><b>${w[0]}</b></td><td>${w[1]}</td><td>${st(STT[w[2]][0],STT[w[2]][1])}</td><td class="mute hid">${w[3]}</td></tr>`).join('')}</tbody></table></div></div>`,`<div class="grid mt" style="gap:10px">
   ${faq('Why not build everything ourselves?','Some things cannot be hosted by anyone else. Meta owns the ad network and OpenTable owns the diner network, so ads and reservations have to run there. What we own is the layer on top: the brand book, the AI that makes the work, the guest list, the automations and the report. That is the part restaurants pay an agency for today.')}
   ${faq('What if a restaurant wants to keep Mailchimp?','They keep it. We still write and design the email from the brand book, then send it through their Mailchimp account and pull the opens and clicks back into the report. Switch “Email runs on” above to see how their stack changes. If they move to our sender later, the list comes with them.')}
   ${faq('What do we give up when a tool is not ours?','Control and speed. Automatic list clean-up, send-time choices and deliverability work best on our own sender. With an outside tool we sync as much as its connection allows, and we depend on its limits and pricing. So built in is the default, and bring your own is the exception for clients who insist.')}
   ${faq('Does this change the price?','It does not have to. The $2,000 software plan and the $5,000 done-for-you plan cover the platform. Ad spend and tools like OpenTable or Mailchimp stay on the restaurant’s own bill, as they are today.')}
- </div>
+ </div>`)+`
  <p class="small mt">In this demo the connections are simulated. Which integrations ship first is still a decision to make.</p>`;
 }
 
@@ -1150,6 +1139,7 @@ const ACT={
  copy(){const t=$('#ulink').textContent;try{navigator.clipboard.writeText(t).then(()=>toast('Link copied'),()=>toast('Select the link to copy it'))}catch(err){toast('Select the link to copy it')}},
  close(){closeModal()},
  invite(d){S.inv[d.k]=1;toast('Invitation drafted for your OK',DEMO);re()},
+ tab(d){S.tab[S.v]=+d.i;re()},
  stkmail(d){S.stk.mail=+d.i;re()},
  smpick(d){S.sm.p=+d.i;re()},
  smtest(){toast('A test text would go to your phone now',DEMO)},
