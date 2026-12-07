@@ -249,6 +249,11 @@ details.les .body{padding:0 0 18px;color:var(--mute)}
 details.les .body p+p{margin-top:8px}
 .mbar .seg{border-radius:20px}
 .mbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.nye{text-align:center;padding:6px 4px 2px}
+.nye .ic{width:52px;height:52px;border-radius:16px;margin-bottom:12px}
+.nye .ic svg{width:26px;height:26px}
+.nye h2{font-size:26px}
+.nye .rowi{background:var(--tile);text-align:left}
 /* toast + modal */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1d1d1f;color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:min(92vw,420px);text-align:center;line-height:1.35}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -519,6 +524,16 @@ let tt;function toast(t,sub){const el=$('#toast');el.innerHTML=x(t)+(sub?`<small
 const DEMO='Demo only. Nothing was actually sent.';
 function modal(html){$('#mbox').innerHTML=html;$('#modal').hidden=false}
 function closeModal(){$('#modal').hidden=true}
+const NYE={shown:false,sent:false};
+function nyeModal(){
+ modal(`<div class="nye"><span class="ic" style="--c:#c9366f">${ico('plan')}</span>
+ <div class="kick" style="--sec:#c9366f;justify-content:center;margin-bottom:6px">Reminder · 24 days to go</div>
+ <h2>NYE is coming up.</h2>
+ <p class="mute" style="margin:8px 0 16px;font-size:16px">Did you approve your NYE email blast? Make sure to send your marketing manager your menu.</p>
+ <div class="rowi"><span style="color:var(--warn)">${ico('email')}</span><span class="tx"><b>NYE email blast</b><span>Drafted and waiting for your approval</span></span><a class="btn sm" href="#email" data-act="close">Review</a></div>
+ <div class="rowi"><span style="color:${NYE.sent?'var(--good)':'var(--warn)'}">${ico(NYE.sent?'check':'menu')}</span><span class="tx"><b>NYE menu</b><span>${NYE.sent?'Sent to your marketing manager':'Your marketing manager does not have it yet'}</span></span>${NYE.sent?st('Sent','good'):`<button class="btn sm" data-act="nyesend">Send menu</button>`}</div>
+ <button class="btn sec" data-act="close" style="margin-top:16px;width:100%">Remind me later</button></div>`);
+}
 
 /* ================= sidebar ================= */
 const NAV=[['',[['home','Home'],['manager','Marketing manager'],['automations','Automations','auto']]],['Brand',[['brand','Brand book'],['photos','Photo library']]],['Create',[['email','Emails'],['design','Graphics and posts'],['menu','Menus']]],['Grow',[['plan','Campaigns'],['audience','Audience'],['ads','Meta ads'],['bookings',''],['outreach','PR and influencers']]],['Results',[['reports','Reports']]],['Learn',[['learn','Education']]]];
@@ -901,6 +916,8 @@ function route(keep){
  if(v==='reports')drawChart();
  main.scrollTop=keep===true?top:0;
  if(keep!==true)$('#side').classList.remove('open');
+ let np=0;try{np=sessionStorage.getItem('covers-nopop')}catch(err){}
+ if(!NYE.shown&&v!=='how'&&!np){NYE.shown=true;setTimeout(nyeModal,700)}
 }
 const re=()=>route(true);
 const chatEnd=()=>{const m=$('#msgs');if(m)m.lastElementChild.scrollIntoView({block:'nearest'})};
@@ -918,6 +935,7 @@ const ACT={
  uplink(){const r=R[S.r];modal(`<h2>Upload link for your photographer</h2><p class="mute" style="margin-top:6px">Send this link. No account or app is needed.</p><div class="linkbox"><code id="ulink">covers.demo/u/${r.id}-december</code><button class="btn sm" data-act="copy">Copy</button></div><ul class="plain">${ck(1,'The photographer opens the link and drops in the photos.')}${ck(1,`Each photo is sorted into ${r.folders.map(f=>f[1]).join(', ')}.`)}${ck(1,'Tags are added, so emails and graphics can find the right shot.')}</ul><div class="acts" style="margin-top:14px"><button class="btn sec" data-act="close">Done</button></div>`)},
  copy(){const t=$('#ulink').textContent;try{navigator.clipboard.writeText(t).then(()=>toast('Link copied'),()=>toast('Select the link to copy it'))}catch(err){toast('Select the link to copy it')}},
  close(){closeModal()},
+ nyesend(){NYE.sent=true;nyeModal();toast('Menu sent to your marketing manager',DEMO)},
  empre(d){const e=S.em;e.p=+d.i;e.s=0;e.ph=R[S.r].emails[e.p].ph;re()},
  emsubj(d){S.em.s=+d.i;re()},
  emph(d){S.em.ph=+d.i;re()},
