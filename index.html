@@ -254,6 +254,44 @@ details.les .body p+p{margin-top:8px}
 .nye .ic svg{width:26px;height:26px}
 .nye h2{font-size:26px}
 .nye .rowi{background:var(--tile);text-align:left}
+.phone{width:min(100%,300px);border-radius:36px;background:#fff;border:9px solid #1d1d1f;padding:14px 12px 20px;min-height:430px;display:flex;flex-direction:column;gap:8px;box-shadow:0 14px 40px -22px rgba(0,0,0,.45)}
+.phone .who{text-align:center;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:6px;line-height:1.35}
+.phone .who b{display:block;color:var(--ink);font-size:14px}
+.sb{background:#e9e9eb;border-radius:18px;border-bottom-left-radius:5px;padding:9px 12px;font-size:14px;line-height:1.38;align-self:flex-start;max-width:90%;overflow-wrap:anywhere}
+.sb.me{background:#34c759;color:#fff;align-self:flex-end;border-radius:18px;border-bottom-right-radius:5px}
+.sbt{font-size:11px;color:var(--mute);text-align:center}
+.browser{width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 14px 40px -22px rgba(0,0,0,.4);transition:max-width .25s}
+.bbar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#f5f5f7;border-bottom:1px solid var(--line)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#d2d2d7;flex:none}
+.bbar span{flex:1;background:#fff;border-radius:7px;font-size:12px;color:var(--mute);padding:4px 10px;text-align:center;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wnav{display:flex;align-items:center;gap:16px;padding:14px 18px;font-size:13px}
+.wnav .sp{flex:1}
+.whero{position:relative;aspect-ratio:16/7;min-height:190px}
+.whero svg{position:absolute;inset:0;width:100%;height:100%}
+.whero div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:10px;padding:18px;background:linear-gradient(transparent 20%,rgba(0,0,0,.66));color:#fff}
+.wcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:18px;font-size:13px;line-height:1.5}
+.wcols.one{grid-template-columns:minmax(0,1fr)}
+.wcols b{display:block;margin-bottom:4px;font-size:15px;font-weight:400}
+.rk{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:var(--btn2)}
+.tbl tr.me td{background:color-mix(in srgb,var(--sec) 10%,#fff)}
+.tbl tr.me td:first-child{border-radius:10px 0 0 10px}.tbl tr.me td:last-child{border-radius:0 10px 10px 0}
+.tbl tr.me .rk{background:var(--sec);color:#fff}
+.dn{color:var(--bad);font-weight:600;font-size:13px}
+.rowi .tx .st.good{color:var(--good)}.rowi .tx .st.acc{color:var(--acc)}
+.inf{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.fee{font-weight:700;font-size:15px;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mchat{max-height:440px;overflow-y:auto;min-height:0;padding-right:2px}
+.mchat .msg{max-width:94%;font-size:14px}
+.mchat .msg b{font-weight:600}
+.fchip{display:inline-flex;align-items:center;gap:8px;max-width:100%;background:var(--in);border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 10px;font-size:13px;margin-top:10px}
+.fchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fchip svg{color:#c9366f}
+.fchip button{border:0;background:var(--btn2);border-radius:50%;width:22px;height:22px;line-height:1;flex:none}
+.msg.u .fchip{margin:0 0 6px;background:rgba(255,255,255,.18);border-color:transparent;color:#fff;display:flex}
+.msg.u .fchip svg{color:#fff}
+.att{width:42px;min-height:42px;padding:0;flex:none;cursor:pointer}
+.ask .in{flex:1}
 /* toast + modal */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1d1d1f;color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:min(92vw,420px);text-align:center;line-height:1.35}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -339,6 +377,10 @@ const IC={
  learn:'M2.5 7.5 10 4l7.5 3.5L10 11zM5.5 9.2V13c1.5 1.6 7.5 1.6 9 0V9.2',
  connections:'M8.5 11.5l3-3M9.5 6.5 11 5a2.8 2.8 0 0 1 4 4l-1.5 1.5M10.5 13.5 9 15a2.8 2.8 0 0 1-4-4l1.5-1.5',
  how:'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM10 9.5V14M10 6.5v.1',
+ sms:'M4 4.5h12A1.5 1.5 0 0 1 17.5 6v7a1.5 1.5 0 0 1-1.5 1.5H9l-4 3v-3H4A1.5 1.5 0 0 1 2.5 13V6A1.5 1.5 0 0 1 4 4.5zM6.5 8.5h7M6.5 11h4.5',
+ seo:'M9 3.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zM13 13l4 4',
+ web:'M10 2.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zM2.5 10h15M10 2.5c2.6 2.4 2.6 12.6 0 15M10 2.5c-2.6 2.4-2.6 12.6 0 15',
+ clip:'M15 9.5l-5.2 5.2a3.2 3.2 0 0 1-4.5-4.5l6-6a2.1 2.1 0 0 1 3 3l-5.8 5.8a1 1 0 0 1-1.5-1.5L11.5 7',
  check:'M4.5 10.5 8 14l7.5-8',
  warn:'M10 3.5 17.5 16h-15zM10 8.5V12M10 14.2v.1',
  chev:'M6 8l4 4 4-4'
@@ -485,7 +527,7 @@ const LESSONS=[
 const S={r:'smash'};
 try{S.r=localStorage.getItem('covers-r')||'smash'}catch(err){}
 if(!R[S.r])S.r='smash';
-function reset(){const r=R[S.r];Object.assign(S,{em:{p:0,s:0,ph:r.emails[0].ph,seg:0,dev:0},gx:{f:0,l:0,ph:r.gfx[0][2],head:r.gfx[0][0],sub:r.gfx[0][1]},mn:{fix:false,add:false,dev:0,made:[],cur:-1,pick:0},ap:{},sel:null,fold:'all',aud:0,ads:false,ot:{},dns:{},chat:null,auto:{},rep:{sms:true,mail:true},out:false,rsOpen:false})}
+function reset(){const r=R[S.r];Object.assign(S,{em:{p:0,s:0,ph:r.emails[0].ph,seg:0,dev:0},gx:{f:0,l:0,ph:r.gfx[0][2],head:r.gfx[0][0],sub:r.gfx[0][1]},mn:{fix:false,add:false,dev:0,made:[],cur:-1,log:[],file:null,draft:''},sm:{p:0},seo:{},inv:{},wb:{dev:0,ban:true,nye:false},ap:{},sel:null,fold:'all',aud:0,ads:false,ot:{},dns:{},chat:null,auto:{},rep:{sms:true,mail:true},out:false,rsOpen:false})}
 reset();S.tier=0;S.lesF='All';
 
 /* ================= drawings ================= */
@@ -536,9 +578,9 @@ function nyeModal(){
 }
 
 /* ================= sidebar ================= */
-const NAV=[['',[['home','Home'],['manager','Marketing manager'],['automations','Automations','auto']]],['Brand',[['brand','Brand book'],['photos','Photo library']]],['Create',[['email','Emails'],['design','Graphics and posts'],['menu','Menus']]],['Grow',[['plan','Campaigns'],['audience','Audience'],['ads','Meta ads'],['bookings',''],['outreach','PR and influencers']]],['Results',[['reports','Reports']]],['Learn',[['learn','Education']]]];
+const NAV=[['',[['home','Home'],['manager','Marketing manager'],['automations','Automations','auto']]],['Brand',[['brand','Brand book'],['photos','Photo library']]],['Create',[['email','Emails'],['sms','Text messages'],['design','Graphics and posts'],['menu','Menus']]],['Grow',[['plan','Campaigns'],['audience','Audience'],['ads','Meta ads'],['seo','SEO'],['web','Website'],['bookings',''],['outreach','PR and influencers']]],['Results',[['reports','Reports']]],['Learn',[['learn','Education']]]];
 const GC={'':'#0071e3',Brand:'#7c5cd6',Create:'#c9366f',Grow:'#1f8a4c',Results:'#b85f00',Learn:'#0a7f90'},SEC={connections:['#6e6e73',''],how:['#6e6e73','']};NAV.forEach(g=>g[1].forEach(i=>SEC[i[0]]=[GC[g[0]],g[0]]));
-const TITLES={home:'Home',manager:'Marketing manager',automations:'Automations',brand:'Brand book',photos:'Photo library',email:'Emails',design:'Graphics and posts',menu:'Menus',plan:'Campaigns',audience:'Audience',ads:'Meta ads',bookings:'',outreach:'PR and influencers',reports:'Reports',learn:'Education',connections:'Connections',how:'How we work'};
+const TITLES={sms:'Text messages',seo:'SEO',web:'Website',home:'Home',manager:'Marketing manager',automations:'Automations',brand:'Brand book',photos:'Photo library',email:'Emails',design:'Graphics and posts',menu:'Menus',plan:'Campaigns',audience:'Audience',ads:'Meta ads',bookings:'',outreach:'PR and influencers',reports:'Reports',learn:'Education',connections:'Connections',how:'How we work'};
 function avatar(r){return `<span class="av" style="background:${r.c.ink};color:${r.tier===3?r.c.paper:r.c.b};font-family:${r.font}">${r.short}</span>`}
 function renderSide(){
  const r=R[S.r],n=pending(r);
@@ -705,33 +747,37 @@ function menuHTML(r){
  </div>`;
 }
 function renderMenu(){
- const r=R[S.r],m=r.menu,s=S.mn,nw=s.cur>=0?m.news[s.cur]:null,ok=nw||s.fix;
- const n=nw?nw.secs.reduce((a,c)=>a+c[1].length,0):0;
- return head('Menu creator','A menu assistant that knows this restaurant’s rules. It writes new menus from rough notes, flags what breaks the rules and fixes it in one click.',`<button class="btn sec" data-act="mnpdf">Get print file</button><button class="btn" data-act="mnsend">Send for approval</button>`)+`
+ const r=R[S.r],m=r.menu,s=S.mn,nw=s.cur>=0?m.news[s.cur]:null,ok=nw||s.fix,left=m.news.map((q,i)=>i).filter(i=>!s.made.includes(i));
+ const file=f=>`<span class="fchip">${ico('menu')}<span>${x(f)}</span></span>`;
+ return head('Menu creator','Chat with a menu assistant that knows this restaurant’s rules. Describe the menu or attach a PDF, a Word doc or a photo, and it writes and designs it.',`<button class="btn sec" data-act="mnpdf">Get print file</button><button class="btn" data-act="mnsend">Send for approval</button>`)+`
  <div class="mbar"><span class="lbl">Your menus</span>${seg('mnsel',[m.main,...s.made.map(i=>m.news[i].name+' · draft')],s.cur<0?0:s.made.indexOf(s.cur)+1,'Your menus')}<button class="btn sm" data-act="mnnew" style="margin-left:auto">+ New menu</button></div>
  <div class="grid gc">
   <div class="grid">
    <div class="card"><div class="ch"><h3>Menu assistant</h3>${AI('AI')}</div>
-    ${nw?`<div class="rowi" style="align-items:flex-start;margin-top:0"><span style="color:var(--good)">${ico('check')}</span><span class="tx"><b>Written from your notes</b><span>${n} items for ${nw.when}, in the ${r.words.join(', ').toLowerCase()} voice of ${x(r.name.replace(/\.$/,""))}.</span></span></div>
-    <div class="rowi" style="align-items:flex-start"><span style="color:var(--acc)">${ico('manager')}</span><span class="tx"><b>What you gave it</b><span style="font-style:italic">“${nw.notes}”</span></span></div>
-    <button class="btn sec sm" data-act="mnnew" style="margin-top:10px">Make another menu</button>`
-    :`<div class="rowi" style="align-items:flex-start;margin-top:0"><span style="color:${s.fix?'var(--good)':'var(--warn)'}">${ico(s.fix?'check':'warn')}</span><span class="tx"><b>${s.fix?'Fixed':'One item breaks a rule'}</b><span>${s.fix?`Now reads: "${m.fix}"`:m.flagWhy}</span>${s.fix?'':`<br><span style="font-size:14px;color:var(--ink)">Suggested: "${m.fix}"</span><br><button class="btn sm" data-act="mnfix" style="margin-top:8px">Apply fix</button>`}</span></div>
-    <div class="rowi" style="align-items:flex-start"><span style="color:${s.add?'var(--good)':'var(--acc)'}">${ico(s.add?'check':'manager')}</span><span class="tx"><b>${s.add?'Added to the menu':'Seasonal idea'}</b><span>${s.add?`${m.add[0]}: ${m.add[1]}`:m.addWhy}</span>${s.add?'':`<br><button class="btn sec sm" data-act="mnadd" style="margin-top:8px">Add "${m.add[0]}"</button>`}</span></div>`}</div>
+    <div class="msgs mchat" id="mmsgs">
+     <div class="msg m">I checked <b>${m.main}</b> against your ${m.rules.length} rules. ${s.fix?`Fixed. It now reads: “${m.fix}”`:`${m.flagWhy}<br>Suggested: “${m.fix}”<br><button class="btn sm" data-act="mnfix" style="margin-top:8px">Apply fix</button>`}</div>
+     <div class="msg m">${s.add?`Added <b>${m.add[0]}</b>: ${m.add[1]}`:`${m.addWhy}<br><button class="btn sec sm" data-act="mnadd" style="margin-top:8px">Add "${m.add[0]}"</button>`}</div>
+     <div class="msg m">Need a new menu? Tell me what it is for, or attach what you have. A PDF, a Word doc, a photo of an old menu or rough notes all work.</div>
+     ${s.log.map(g=>`<div class="msg ${g.w}">${g.f?file(g.f):''}${g.t}</div>`).join('')}
+    </div>
+    ${left.length?`<div class="chips" style="margin-top:12px">${left.map(i=>`<button class="chip" data-act="mnask" data-i="${i}">Make a ${m.news[i].name.replace(/ menu$/,'')} menu</button>`).join('')}<button class="chip" data-act="mnsample">Try a sample PDF</button></div>`:''}
+    ${s.file?`<div class="fchip">${ico('menu')}<span>${x(s.file)}</span><button data-act="mnunfile" aria-label="Remove the file">×</button></div>`:''}
+    <form class="ask" id="mnf"><label class="btn sec att" title="Attach a PDF, Word doc or photo"><input type="file" id="mnfile" hidden accept=".pdf,.doc,.docx,.txt,.rtf,.pages,.xls,.xlsx,image/*"><span class="sr">Attach a file</span>${ico('clip')}</label><input class="in" id="mnin" placeholder="Describe a menu" aria-label="Message the menu assistant" autocomplete="off" value="${x(s.draft)}"><button class="btn">Send</button></form>
+    <p class="small" style="margin-top:8px">Demo: a file you attach stays on your computer and is not read.</p></div>
    <div class="card"><h3>Rules for this menu</h3><p class="small" style="margin:2px 0 6px">From the brand book and the ${r.tierName.toLowerCase()} playbook</p><ul class="plain">${m.rules.map((t,i)=>ck(ok||i!==m.broken,t)).join('')}</ul></div>
   </div>
   <div class="stage"><div class="bar2">${st(ok?'All rules pass':'1 rule to fix',ok?'good':'warn')}${seg('mndev',['Print','Phone (QR)'],s.dev,'Menu format')}</div>${menuHTML(r)}</div>
  </div>`;
 }
-function newMenuModal(){
- const r=R[S.r],m=r.menu,k=S.mn.pick;
- modal(`<h2>New menu</h2><p class="mute" style="margin-top:6px">Say what it is for and paste rough notes. The assistant writes it in ${x(r.name)}’s voice, fonts and colours.</p>
- <span class="fl" style="margin-top:16px">1. What is it for?</span>
- ${m.news.map((q,i)=>`<button class="opt" style="background:var(--tile)" data-act="mnpick" data-i="${i}" aria-pressed="${i===k}"><span><b>${q.name}</b><small>${q.when}</small></span></button>`).join('')}
- <label class="fl" for="mnotes">2. Rough notes, typed or pasted</label>
- <textarea class="in" id="mnotes" rows="4" style="font-size:15px;resize:vertical">${m.news[k].notes}</textarea>
- <p class="small" style="margin-top:6px">Sample notes. In the live platform you could also upload a photo or PDF of an old menu.</p>
- <ul class="plain" style="margin-top:8px">${ck(1,'Follows the '+m.rules.length+' menu rules from the brand book')}${ck(1,'Makes the print file and the phone (QR) version together')}</ul>
- <div class="acts" style="margin-top:16px;justify-content:flex-end"><button class="btn sec" data-act="close">Cancel</button><button class="btn" data-act="mngo">Write my menu</button></div>`);
+function menuSend(text,k){
+ const r=R[S.r],m=r.menu,s=S.mn,left=m.news.map((q,i)=>i).filter(i=>!s.made.includes(i)),t=(text||'').trim(),f=s.file;
+ if(!t&&!f)return;
+ if(k==null){const lo=(t+' '+(f||'')).toLowerCase();k=left.find(i=>lo.includes(m.news[i].name.toLowerCase().split(/[ ’']/)[0])||(/nye|new year/.test(lo)&&/new year/i.test(m.news[i].name)));if(k==null)k=left[0]}
+ s.log.push({w:'u',t:x(t||'Make this into a menu'),f});
+ if(k==null)s.log.push({w:'m',t:'This demo has two sample menus for each restaurant, and both are already made. In the live platform I would write this one too.'});
+ else{const q=m.news[k],n=q.secs.reduce((a,c)=>a+c[1].length,0);s.made.push(k);s.cur=k;
+  s.log.push({w:'m',t:`${f?`I read <b>${x(f)}</b> and found ${n} items. `:''}Here is your <b>${q.name}</b>${/menu$/.test(q.name)?'':' menu'}: ${n} items for ${q.when}, rewritten in the ${r.words.join(', ').toLowerCase()} voice and set in your fonts and colours. All ${m.rules.length} rules pass. The draft is in the preview, ready for print and phone.`})}
+ s.file=null;s.draft='';re();const c=$('#mmsgs');if(c)c.scrollTop=c.scrollHeight;
 }
 
 function renderPlan(){
@@ -801,6 +847,13 @@ function renderOutreach(){
  <div class="grid g2" style="align-items:start">
   <div class="card"><h3>${o.crT}</h3>${o.crNote?`<p class="mute" style="margin:6px 0 4px">${o.crNote}</p>`:''}${o.creators.map(row).join('')}</div>
   <div class="card"><h3>Press</h3>${o.press.map(row).join('')}</div>
+ </div>
+ <div class="grid g2 mt" style="align-items:start">
+  <div class="card"><div class="ch"><h3>Popular in your area</h3>${AI('Suggested by AI')}</div><p class="small" style="margin-bottom:4px">Paid creators your guests already follow in ${r.city.split(',')[0]}, with their fee.</p>
+   ${X2[S.r].inf.paid.map((c,i)=>`<div class="rowi apr"><span class="inf" style="--c:${PAL[i%6]}">${c[0].replace('@','')[0].toUpperCase()}</span><span class="tx"><b>${c[0]}${i?'':' is popular in your area'}</b><span>${c[1]} · ${c[2]}</span></span><span class="fee">$${fmt(c[3])}</span>${S.inv['p'+i]?st('Invited','good'):`<button class="btn sm" data-act="invite" data-k="p${i}">Invite</button>`}</div>`).join('')}
+   <p class="small" style="margin-top:10px">Booking all ${X2[S.r].inf.paid.length} would cost $${fmt(X2[S.r].inf.paid.reduce((a,c)=>a+c[3],0))}.</p></div>
+  <div class="card"><div class="ch"><h3>Micro-influencers, comped</h3>${st('No fee','good')}</div><p class="small" style="margin-bottom:4px">Smaller local accounts who post in exchange for the meal. ${X2[S.r].inf.comp}.</p>
+   ${X2[S.r].inf.micro.map((c,i)=>`<div class="rowi apr"><span class="inf" style="--c:${PAL[(i+2)%6]}">${c[0].replace('@','')[0].toUpperCase()}</span><span class="tx"><b>${c[0]}</b><span>${c[1]}</span></span>${st('Comped','mute')}${S.inv['m'+i]?st('Invited','good'):`<button class="btn sm" data-act="invite" data-k="m${i}">Invite</button>`}</div>`).join('')}</div>
  </div>
  <div class="card mt"><div class="ch"><h3>${o.draftT}</h3>${AI('Drafted by AI')}</div>
   <div class="rowi" style="margin-top:0;align-items:flex-start"><span style="flex:1;font-size:15px">${o.draft}</span></div>
@@ -907,7 +960,120 @@ function renderHow(){
 }
 
 /* ================= router + actions ================= */
-const ROUTES={home:renderHome,manager:renderManager,automations:renderAutomations,brand:renderBrand,photos:renderPhotos,email:renderEmail,design:renderDesign,menu:renderMenu,plan:renderPlan,audience:renderAudience,ads:renderAds,bookings:renderBookings,outreach:renderOutreach,reports:renderReports,learn:renderLearn,connections:renderConnections,how:renderHow};
+/* ================= SMS, SEO, Website ================= */
+const X2={
+ smash:{
+  sms:{title:'Text message creator',sub:'Short promos to guests who opted in. Written in the brand voice, with opt-out and quiet hours handled for you.',stop:1,num:'(512) 555-0142',
+   k:[['Subscribers','4,100','opted in to texts',0],['Clicked','18%','of texts in November',0],['Orders from texts','282','in November',0],['Opt-outs','0.6%','removed automatically',0]],
+   msgs:[{n:'Smash Tuesday',brief:'Weekly deal, every Tuesday',t:'SMASH TUESDAY. Two Classic Smash for 15, today only. Order ahead: smashco.demo/tue',to:'Lunch crowd',cnt:1860,when:'Tuesday, 11:00 AM',why:'When the lunch crowd orders most'},
+    {n:'Game day bundle',brief:'Sunday group order',t:'Game day Sunday. The Huddle feeds four for 39. Order by noon and skip the line: smashco.demo/huddle',to:'Everyone opted in',cnt:4100,when:'Sunday, 10:00 AM',why:'Two hours before kickoff'},
+    {n:'We miss you',brief:'Automatic, 45 days after the last order',t:'It has been a while. Free crinkle fries with any burger this week. Show this text at the counter.',to:'Guests who stopped ordering',cnt:640,when:'Automatic',why:'45 days after the last order'}],
+   rules:['Only goes to guests who opted in','Quiet hours: nothing before 9 AM or after 8 PM','"Reply STOP to opt out" is added to every text','Opt-outs move to do-not-send right away']},
+  seo:{kw:'best burger austin',
+   k:[['Google Maps rank','#3','for "best burger austin"',0],['Google rating','4.6','1,284 reviews',0],['Seen on Google','38,400','times in November',0],['Calls, directions, clicks','2,910','from the Google profile',0]],
+   rank:[['Patty Wagon Burgers',4.7,1696,0],['Lone Star Griddle',4.5,1420,-1],['Smash & Co.',4.6,1284,1,1],['Double Stack Shack',4.4,988,0],['Bun & Barrel',4.3,742,1],['Rustler’s Burger Bar',4.2,611,-1]],
+   kws:[['best burger austin',3,1,'Patty Wagon Burgers','6,600'],['smash burger near me',1,2,'Lone Star Griddle','4,400'],['milkshakes austin',2,3,'Bun & Barrel','1,300'],['burgers open late austin',5,0,'Double Stack Shack','1,900'],['burger catering austin',8,-1,'Patty Wagon Burgers','480']],
+   recs:[['Ask for reviews by text','Patty Wagon Burgers has 412 more reviews than you. Text a review link two hours after each order.','Turn on'],['Reply to 6 new reviews','Replies are drafted in the brand voice. Answering within 48 hours helps the ranking.','Approve replies'],['Add "open late" to the Google profile','You rank #5 for late-night searches, but the profile does not say you are open until 1 AM.','Apply']],
+   audit:[[1,'Hours match the website and the POS'],[1,'The menu on Google matches the Menus section'],[1,'12 new photos added from the Nov 18 shoot'],[0,'6 reviews are waiting for a reply']]},
+  web:{url:'smashandco.demo',cta:'Order now',tag:'Two patties. One mission.',ban:'Smash Tuesday: two Classic Smash for 15',hours:'Open daily, 11 AM to 10 PM',nye:'New Year’s Eve: open until 1 AM',where:'1214 South Congress, Austin',
+   k:[['Visits','18,600','in November',0],['Clicked Order now','31%','of visitors',0],['Top source','Google','46% of visits',0],['Loads in','1.4 s','on a phone',0]],
+   sync:[['Menu','From the Menus section, updated Dec 4'],['Hours','From the Google profile'],['Photos','From the Nov 18 shoot'],['Order button','Goes to the order-ahead site']]}},
+ maison:{
+  sms:{title:'Text messages',sub:'At this level, texts are for service, not promotion: confirmations, waitlist openings and a thank-you.',stop:0,num:'(312) 555-0187',
+   k:[['Guests opted in','1,120','of 3,240 contacts',0],['Confirmed by text','96%','of reservation reminders',0],['Waitlist tables filled','31','in November',0],['Promotional texts','0','by design at this level',0]],
+   msgs:[{n:'Reservation reminder',brief:'Automatic, two days before the visit',t:'Maison Lumière: we look forward to welcoming you Thursday at 7:30 PM, party of 2. Reply C to confirm, or call us to change.',re:'C',to:'Guests with a reservation',cnt:0,when:'Automatic',why:'Two days before each reservation'},
+    {n:'Waitlist opening',brief:'Automatic, when a table opens',t:'Maison Lumière: a table for 2 has opened Saturday at 8:00 PM. Reply YES within 30 minutes and it is yours.',re:'YES',to:'Next guest on the waitlist',cnt:0,when:'Automatic',why:'The moment a table is released'},
+    {n:'After the visit',brief:'Automatic, the next morning',t:'Thank you for dining with us last night. The winter menu notes from the kitchen are here: maisonlumiere.demo/winter',to:'Guests who dined last night',cnt:0,when:'Automatic',why:'10:00 AM the next day'}],
+   rules:['Only goes to guests who opted in','Service messages only. No offers, no emoji','Quiet hours: nothing before 10 AM or after 7 PM','Opt-outs move to do-not-send right away']},
+  seo:{kw:'tasting menu chicago',
+   k:[['Google rank','#2','for "tasting menu chicago"',0],['Google rating','4.8','612 reviews',0],['Seen on Google','9,300','times in November',0],['Calls, directions, clicks','740','from the Google profile',0]],
+   rank:[['Atelier Noir',4.9,804,0],['Maison Lumière',4.8,612,1,1],['The Gilded Fig',4.7,933,-1],['Sable & Salt',4.7,521,0],['Verre Bleu',4.6,448,1],['Ostra House',4.5,390,-1]],
+   kws:[['tasting menu chicago',2,1,'Atelier Noir','3,600'],['chef’s table chicago',1,0,'Sable & Salt','720'],['anniversary dinner chicago',3,2,'Atelier Noir','1,600'],['fine dining chicago',4,0,'The Gilded Fig','8,100'],['new year’s eve dinner chicago',6,4,'The Gilded Fig','2,900']],
+   recs:[['Publish a New Year’s Eve page','Searches for NYE dinners peak in the next two weeks. You rank #6 and the website has no page for it yet.','Create page'],['Reply to 3 new reviews','Replies are drafted in the house voice: short, warm, no offers.','Approve replies'],['List the chef’s table on Google','You rank #1 for it, but the Google profile does not show it as bookable.','Apply']],
+   audit:[[1,'Hours and holiday closures are correct'],[1,'Photos match the brand book'],[1,'The Reserve button points to OpenTable'],[0,'3 reviews are waiting for a reply']]},
+  web:{url:'maisonlumiere.demo',cta:'Reserve',tag:'Winter, in nine courses.',ban:'New Year’s Eve · one seating at 8 PM',hours:'Dinner, Wednesday to Sunday',nye:'December 31: one seating at 8 PM',where:'418 North Wells, Chicago',
+   k:[['Visits','6,200','in November',0],['Clicked Reserve','22%','of visitors',0],['Top source','Google','41% of visits',0],['Loads in','1.2 s','on a phone',0]],
+   sync:[['Menu','From the Menus section, updated Dec 2'],['Hours','From the Google profile'],['Photos','From the Nov 22 shoot'],['Reserve button','Goes to OpenTable']]}}
+};
+X2.smash.inf={paid:[['MREATS','212k followers · 61% in Austin','One reel and three stories',800],['ATX Bites Daily','148k followers · 72% in Austin','One reel',600],['The Burger Scout','96k followers · burgers only','One reel and a ranking post',450],['Queso Queen','74k followers · cheap eats','Two stories and a post',350]],
+ micro:[['@eatswithmari','8.4k followers · South Austin'],['@southcongressfoodie','6.1k followers · lives nearby'],['@hungryhalftime','4.8k followers · game day food'],['@burgerdiaries.atx','3.2k followers · posts weekly']],comp:'Comped meal for two, about $18 in food cost'};
+X2.maison.inf={paid:[['MREATS','212k followers · 58% in Chicago','One reel and three stories',800],['Lakeshore Tastings','131k followers · fine dining','One long video of the full menu',1200],['The Counter Seat','88k followers · chef’s tables','One reel and a written review',900]],
+ micro:[['@windycitysupper','9.2k followers · special occasions'],['@platedinchicago','7.5k followers · food photography'],['@thequietfork','5.3k followers · tasting menus']],comp:'Hosted dinner for two, no fee'};
+const chg=n=>n>0?`<span class="up">▲ ${n}</span>`:n<0?`<span class="dn">▼ ${-n}</span>`:'<span class="mute">–</span>';
+
+function renderSms(){
+ const r=R[S.r],d=X2[S.r].sms,m=d.msgs[S.sm.p],full=m.t+(d.stop?' Reply STOP to opt out.':''),n=full.length,parts=Math.ceil(n/160);
+ return head(d.title,d.sub,`<button class="btn sec" data-act="smtest">Send me a test</button><button class="btn" data-act="smsend">Send for approval</button>`)+`
+ <div class="grid g4">${d.k.map((k,i)=>kpi(...k,i)).join('')}</div>
+ <div class="grid gc mt">
+  <div class="grid">
+   <div class="card"><span class="fl">What is this text about?</span>
+    ${d.msgs.map((q,i)=>`<button class="opt" data-act="smpick" data-i="${i}" aria-pressed="${i===S.sm.p}"><span><b>${q.n}</b><small>${q.brief}</small></span></button>`).join('')}
+    <div class="chips" style="margin-top:12px"><span>Brand book v2</span><span>Voice: ${r.words.join(', ').toLowerCase()}</span></div></div>
+   <div class="card"><span class="fl">Send to</span><div class="rowi" style="margin-top:0"><span class="tx"><b>${m.to}${m.cnt?' ('+fmt(m.cnt)+')':''}</b><span>Opted in to texts only</span></span></div>
+    <span class="fl">When</span><div class="rowi" style="margin-top:0"><span class="tx"><b>${m.when}</b><span>${m.why}</span></span></div></div>
+   <div class="card"><span class="fl">Checked before it goes out</span><ul class="plain">${d.rules.map(t=>ck(1,t)).join('')}</ul></div>
+  </div>
+  <div class="stage"><div class="bar2">${AI('Written from the brand book')}${st(n+' of '+parts*160+' characters · '+parts+(parts>1?' texts':' text'),parts>1?'warn':'good')}</div>
+   <div class="phone"><div class="who"><b>${x(r.name)}</b>${d.num}</div><div class="sbt">Today ${m.when==='Automatic'?'10:00 AM':m.when.split(', ')[1]}</div>
+    <div class="sb">${full}</div>${m.re?`<div class="sb me">${m.re}</div><div class="sb">${m.re==='C'?'Thank you. Your table is confirmed.':'It is yours. We look forward to welcoming you Saturday at 8:00 PM.'}</div>`:''}</div>
+  </div>
+ </div>`;
+}
+
+function renderSeo(){
+ const r=R[S.r],d=X2[S.r].seo;
+ return head('SEO',`Where ${x(r.name)} shows up on Google in ${r.city.split(',')[0]}, who is ahead, and what to do about it.`,`<button class="btn sec" data-act="seoshare">Share ranking</button>`)+`
+ <div class="grid g4">${d.k.map((k,i)=>kpi(...k,i)).join('')}</div>
+ <div class="grid gs mt" style="align-items:start">
+  <div class="card"><div class="ch"><h3>Local ranking for “${d.kw}”</h3>${st('Checked today','good')}</div>
+   <div class="scroll"><table class="tbl"><thead><tr><th>Rank</th><th>Restaurant</th><th class="r hid">Rating</th><th class="r">Reviews</th><th class="r">vs Oct</th></tr></thead>
+   <tbody>${d.rank.map((c,i)=>`<tr${c[4]?' class="me"':''}><td><span class="rk">${i+1}</span></td><td><b>${x(c[0])}</b>${c[4]?' '+st('You','acc'):''}</td><td class="r hid">${c[1].toFixed(1)} ★</td><td class="r">${fmt(c[2])}</td><td class="r">${chg(c[3])}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><div class="ch"><h3>What to do next</h3>${AI('AI')}</div>
+   ${d.recs.map((c,i)=>`<div class="rowi" style="align-items:flex-start"><span style="color:${S.seo[i]?'var(--good)':'var(--acc)'}">${ico(S.seo[i]?'check':'manager')}</span><span class="tx"><b>${c[0]}</b><span>${c[1]}</span><br>${S.seo[i]?st('Done','good'):`<button class="btn sm" data-act="seorec" data-i="${i}" style="margin-top:8px">${c[2]}</button>`}</span></div>`).join('')}</div>
+ </div>
+ <div class="card mt"><h3>Searches you show up for</h3><div class="scroll"><table class="tbl" style="margin-top:6px"><thead><tr><th>People search for</th><th class="r">Your rank</th><th class="r">vs Oct</th><th class="hid">Ranked first</th><th class="r hid">Searches a month</th></tr></thead>
+  <tbody>${d.kws.map(k=>`<tr><td><b>${k[0]}</b></td><td class="r"><span class="rk"${k[1]<=3?' style="background:var(--sec);color:#fff"':''}>${k[1]}</span></td><td class="r">${chg(k[2])}</td><td class="mute hid">${k[1]===1?'You':x(k[3])}</td><td class="r hid">${k[4]}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="grid g2 mt" style="align-items:start">
+  <div class="card"><div class="ch"><h3>Google profile checkup</h3>${st(d.audit.filter(a=>a[0]).length+' of '+d.audit.length+' passed','warn')}</div><ul class="plain">${d.audit.map(a=>ck(a[0],a[1])).join('')}</ul></div>
+  <div class="card"><h3>Who is ahead, and why</h3><p class="mute" style="margin-top:8px">${x(d.rank[0][0])} holds the top spot with ${fmt(d.rank[0][2])} reviews at ${d.rank[0][1].toFixed(1)} stars. ${x(r.name)} has ${fmt(d.rank.find(c=>c[4])[2])} at ${d.rank.find(c=>c[4])[1].toFixed(1)}. More recent reviews and faster replies are the quickest way to close the gap.</p></div>
+ </div>
+ <p class="small mt">Sample numbers. The competitor names are made up for this demo.</p>`;
+}
+
+function siteHTML(r,d){
+ const c=r.c,f=r.tier===3,ph=S.wb.dev,it=f?'font-style:italic;':'',m=r.menu.secs[0][1].slice(0,3);
+ const btn=`<span style="display:inline-block;padding:${ph?'8px 14px':'9px 18px'};border-radius:${f?0:99}px;background:${f?c.paper:c.a};color:${f?c.ink:'#fff'};font-weight:500;font-size:13px;${f?'letter-spacing:.04em':''}">${d.cta}</span>`;
+ return `<div class="browser" style="max-width:${ph?340:760}px"><div class="bbar"><i></i><i></i><i></i><span>${d.url}</span></div>
+  <div style="background:${c.paper};color:${c.ink};font-family:${r.body}">
+   ${S.wb.ban?`<div style="background:${f?c.ink:c.a};color:${f?c.paper:'#fff'};text-align:center;font-size:13px;padding:8px 12px">${d.ban}</div>`:''}
+   <div class="wnav"><span style="font-family:${r.font};font-size:20px;${it}color:${f?c.ink:c.a}">${r.wordmark}</span><span class="sp"></span>${ph?'':'<span>Menu</span><span>Hours</span><span>Find us</span>'}<span style="padding:7px 14px;border-radius:${f?0:99}px;background:${f?c.ink:c.a};color:${f?c.paper:'#fff'};font-size:13px">${d.cta}</span></div>
+   <div class="whero">${pic(r,f?4:0)}<div><span style="font-family:${r.font};font-size:${ph?30:44}px;line-height:1;${it}">${d.tag}</span>${btn}</div></div>
+   <div class="wcols${ph?' one':''}">
+    <div><b style="font-family:${r.font};${it}">Menu</b>${m.map(i=>`${i[0]}${i[2]?' · '+i[2]:''}`).join('<br>')}<br><span style="opacity:.6">See the full menu</span></div>
+    <div><b style="font-family:${r.font};${it}">Hours</b>${d.hours}${S.wb.nye?`<br><span style="color:${f?c.ink:c.a};font-weight:600">${d.nye}</span>`:''}</div>
+    <div><b style="font-family:${r.font};${it}">Find us</b>${d.where}</div>
+   </div>
+  </div></div>`;
+}
+function renderWeb(){
+ const r=R[S.r],d=X2[S.r].web;
+ return head('Website',`The site for ${x(r.name)}, built from the brand book and kept up to date from the rest of the platform.`,`<button class="btn sec" data-act="wbview">Preview link</button><button class="btn" data-act="wbpub">Publish changes</button>`)+`
+ <div class="grid g4">${d.k.map((k,i)=>kpi(...k,i)).join('')}</div>
+ <div class="grid gc mt">
+  <div class="grid">
+   <div class="card"><div class="ch"><h3>Kept up to date for you</h3>${AI('Automatic')}</div>
+    ${d.sync.map(s=>`<div class="rowi"><span style="color:var(--good)">${ico('check')}</span><span class="tx"><b>${s[0]}</b><span>${s[1]}</span></span></div>`).join('')}
+    <div class="rowi"><span class="tx"><b>Promo banner</b><span>From Campaigns: ${d.ban}</span></span><button class="sw" role="switch" aria-checked="${S.wb.ban}" aria-label="Show the promo banner" data-act="wbban"></button></div></div>
+   <div class="card"><div class="ch"><h3>Website assistant</h3>${AI('AI')}</div>
+    <div class="rowi" style="align-items:flex-start;margin-top:0"><span style="color:${S.wb.nye?'var(--good)':'var(--warn)'}">${ico(S.wb.nye?'check':'warn')}</span><span class="tx"><b>${S.wb.nye?'Holiday hours added':'Holiday hours are missing'}</b><span>${S.wb.nye?d.nye:'New Year’s Eve is in 24 days and the site still shows regular hours.'}</span>${S.wb.nye?'':`<br><button class="btn sm" data-act="wbnye" style="margin-top:8px">Add holiday hours</button>`}</span></div>
+    <ul class="plain" style="margin-top:8px">${ck(1,'Fonts and colours match the brand book')}${ck(1,'Works on phones')}${ck(1,'The menu is text, so Google can read it')}</ul></div>
+  </div>
+  <div class="stage"><div class="bar2">${st(S.wb.nye?'Up to date':'1 thing to fix',S.wb.nye?'good':'warn')}${seg('wbdev',['Desktop','Phone'],S.wb.dev,'Preview size')}</div>${siteHTML(r,d)}</div>
+ </div>`;
+}
+
+const ROUTES={sms:renderSms,seo:renderSeo,web:renderWeb,home:renderHome,manager:renderManager,automations:renderAutomations,brand:renderBrand,photos:renderPhotos,email:renderEmail,design:renderDesign,menu:renderMenu,plan:renderPlan,audience:renderAudience,ads:renderAds,bookings:renderBookings,outreach:renderOutreach,reports:renderReports,learn:renderLearn,connections:renderConnections,how:renderHow};
 function route(keep){
  const h=location.hash.slice(1),v=ROUTES[h]?h:'home',main=$('#main'),top=main.scrollTop;
  S.v=v;document.body.classList.toggle('landing',v==='how');
@@ -935,6 +1101,17 @@ const ACT={
  uplink(){const r=R[S.r];modal(`<h2>Upload link for your photographer</h2><p class="mute" style="margin-top:6px">Send this link. No account or app is needed.</p><div class="linkbox"><code id="ulink">covers.demo/u/${r.id}-december</code><button class="btn sm" data-act="copy">Copy</button></div><ul class="plain">${ck(1,'The photographer opens the link and drops in the photos.')}${ck(1,`Each photo is sorted into ${r.folders.map(f=>f[1]).join(', ')}.`)}${ck(1,'Tags are added, so emails and graphics can find the right shot.')}</ul><div class="acts" style="margin-top:14px"><button class="btn sec" data-act="close">Done</button></div>`)},
  copy(){const t=$('#ulink').textContent;try{navigator.clipboard.writeText(t).then(()=>toast('Link copied'),()=>toast('Select the link to copy it'))}catch(err){toast('Select the link to copy it')}},
  close(){closeModal()},
+ invite(d){S.inv[d.k]=1;toast('Invitation drafted for your OK',DEMO);re()},
+ smpick(d){S.sm.p=+d.i;re()},
+ smtest(){toast('A test text would go to your phone now',DEMO)},
+ smsend(){toast('Sent to the owner for approval',DEMO)},
+ seorec(d){S.seo[d.i]=1;toast('Done',DEMO);re()},
+ seoshare(){toast('A share link would be copied here','Demo only. No link was made.')},
+ wbdev(d){S.wb.dev=+d.i;re()},
+ wbban(){S.wb.ban=!S.wb.ban;re()},
+ wbnye(){S.wb.nye=true;re()},
+ wbview(){toast('A preview link would open here','Demo only.')},
+ wbpub(){toast('Changes would go live now','Demo only. Nothing was published.')},
  nyesend(){NYE.sent=true;nyeModal();toast('Menu sent to your marketing manager',DEMO)},
  empre(d){const e=S.em;e.p=+d.i;e.s=0;e.ph=R[S.r].emails[e.p].ph;re()},
  emsubj(d){S.em.s=+d.i;re()},
@@ -948,9 +1125,10 @@ const ACT={
  gxfmt(d){S.gx.f=+d.i;re()},
  gxsave(){toast('Saved to the library','Demo only. Nothing was actually saved.')},
  gxsend(){toast('Sent to the owner for approval',DEMO)},
- mnnew(){S.mn.pick=R[S.r].menu.news.findIndex((q,i)=>!S.mn.made.includes(i));if(S.mn.pick<0)S.mn.pick=0;newMenuModal()},
- mnpick(d){S.mn.pick=+d.i;newMenuModal()},
- mngo(){const k=S.mn.pick;if(!S.mn.made.includes(k))S.mn.made.push(k);S.mn.cur=k;closeModal();toast('Menu written in your brand','Demo only. This is a sample result.');re();$('#main').scrollTop=0},
+ mnnew(){const i=$('#mnin');i.scrollIntoView({block:'center',behavior:'smooth'});i.focus({preventScroll:true})},
+ mnask(d){const q=R[S.r].menu.news[+d.i];menuSend('Make a '+q.name.replace(/ menu$/,'')+' menu',+d.i)},
+ mnsample(){const m=R[S.r].menu,k=m.news.findIndex((q,i)=>!S.mn.made.includes(i));if(k<0)return;S.mn.file=m.news[k].name.replace(/’/g,'')+' notes.pdf';S.mn.draft='Make this into our '+m.news[k].name.replace(/ menu$/,'')+' menu';re();$('#mnin').focus({preventScroll:true})},
+ mnunfile(){S.mn.draft=$('#mnin').value;S.mn.file=null;re()},
  mnsel(d){S.mn.cur=+d.i?S.mn.made[+d.i-1]:-1;re()},
  mnfix(){S.mn.fix=true;re()},
  mnadd(){S.mn.add=true;re()},
@@ -980,9 +1158,11 @@ document.addEventListener('input',ev=>{
  const t=ev.target;
  if(t.id==='gx-head'||t.id==='gx-sub'){S.gx[t.id==='gx-head'?'head':'sub']=t.value;$('#gxprev').innerHTML=gfx(R[S.r],S.gx)}
 });
-document.addEventListener('change',ev=>{if(ev.target.id==='emseg'){S.em.seg=+ev.target.value;re()}});
+document.addEventListener('change',ev=>{if(ev.target.id==='emseg'){S.em.seg=+ev.target.value;re()}
+ if(ev.target.id==='mnfile'&&ev.target.files[0]){S.mn.file=ev.target.files[0].name;S.mn.draft=$('#mnin').value;re();$('#mnin').focus({preventScroll:true})}});
 document.addEventListener('submit',ev=>{
  ev.preventDefault();
+ if(ev.target.id==='mnf'){menuSend($('#mnin').value);return}
  if(ev.target.id==='askf'){const v=$('#askin').value.trim();if(!v)return;S.chat.push({w:'u',t:x(v)},{w:'m',t:'This demo answers the four questions above. In the live platform I answer from your own numbers.'});re();chatEnd()}
 });
 window.addEventListener('hashchange',()=>route());
