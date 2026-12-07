@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Covers Platform Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE a shipped product: calm, white, Apple-like; made for busy owners who are not marketers
+   IDEA the restaurant's whole marketing agency as one app: white sidebar, white content, every service one click away
+   PICTURE the working screens themselves: creators with a live preview in the restaurant's own brand
+   COLOUR white content and sidebar, #f5f5f7 tiles, near-black ink, blue for actions; one soft colour per area (blue home, purple brand, pink create, green grow, orange results, teal learn) on nav chips, page kickers, KPI tiles and bars; brand colours only inside previews
+   TYPE Inter for the app; Anton (Smash & Co.) and Cormorant + Jost (Maison Lumiere) inside brand previews
+   LAYOUT sidebar 252px + scrolling content up to 1120px; creators are controls left, preview right; under 860px the sidebar is a drawer */
+:root{color-scheme:only light!important;--bg:#ffffff;--side:#ffffff;--tile:#f5f5f7;--in:#ffffff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e3e3e8;--acc:#0071e3;--good:#1f8a4c;--warn:#b25e00;--bad:#c4314b;--hov:rgba(0,0,0,.055);--btn2:#e8e8ed}
+:root[data-theme],html,body{color-scheme:only light!important}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.15;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(26px,3.4vw,34px)}
+h2{font-size:22px}
+h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--acc);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+.mute{color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+.nowrap{white-space:nowrap}
+/* shell */
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);height:100%}
+.side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;padding:14px 12px}
+.main{overflow-y:auto;position:relative}
+.page{max-width:1120px;margin:0 auto;padding:34px clamp(16px,3.5vw,44px) 90px}
+body.landing .app{grid-template-columns:minmax(0,1fr)}
+body.landing .side,body.landing .mtop{display:none}
+body.landing .page{max-width:none;padding:0}
+.mtop{display:none;position:sticky;top:0;z-index:15;align-items:center;gap:12px;padding:8px 16px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.mtop button{border:0;background:transparent;width:44px;height:44px;margin-left:-10px;display:flex;align-items:center;justify-content:center}
+.scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* sidebar */
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;letter-spacing:-.02em;padding:4px 8px 12px;color:var(--ink)}
+.logo i{width:22px;height:22px;border-radius:7px;background:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.logo i::after{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--bg)}
+.rs{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--in);border-radius:12px;padding:8px 10px;text-align:left;min-height:52px}
+.rs:hover{border-color:var(--mute)}
+.av{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none;line-height:1}
+.rsn{flex:1;line-height:1.25}
+.rsn b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsn small{font-size:12px;color:var(--mute)}
+.rsm{background:var(--in);border:1px solid var(--line);border-radius:12px;padding:5px;margin-top:6px;box-shadow:0 12px 30px -12px rgba(0,0,0,.3)}
+.rsm button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;border-radius:8px;padding:7px;text-align:left}
+.rsm button:hover{background:var(--hov)}
+.rsm .tick{margin-left:auto;color:var(--acc)}
+.ng{font-size:12px;font-weight:600;color:var(--mute);padding:14px 10px 4px}
+.ni{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;color:var(--ink);font-size:14px;min-height:36px}
+.ic{width:26px;height:26px;border-radius:8px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c)}
+.ic svg{width:16px;height:16px}
+.ni:hover{background:color-mix(in srgb,var(--c) 7%,#fff)}
+.ni.on{background:color-mix(in srgb,var(--c) 11%,#fff);font-weight:600}
+.ni.on .ic{background:var(--c);color:#fff}
+.ng{color:var(--c)!important}
+.kick{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--sec);margin-bottom:10px}
+.kick .ic{--c:var(--sec)}
+.card.kpi{background:color-mix(in srgb,var(--c) 9%,#fff)}
+.kpi .lbl:first-child{display:flex;align-items:center;gap:7px;color:color-mix(in srgb,var(--c) 55%,var(--ink))}
+.kpi .lbl:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.hl{border-radius:18px;padding:20px;display:grid;grid-template-columns:minmax(0,.7fr) repeat(3,minmax(0,1fr));gap:18px;align-items:center;background:linear-gradient(100deg,#eaf3fe,#f1ecfd 50%,#fdeef4)}
+.hl h3{font-size:19px;font-weight:700}
+.hl div{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:500;line-height:1.4}
+.hl .ic{width:38px;height:38px;border-radius:12px;background:#fff}
+.hl .ic svg{width:20px;height:20px}
+.fn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.fnb{position:relative;height:110px;border-radius:12px;background:color-mix(in srgb,var(--c) 8%,#fff);border:1px dashed color-mix(in srgb,var(--c) 40%,#fff);overflow:hidden;display:flex;align-items:flex-end}
+.fnb i{display:block;width:100%;background:color-mix(in srgb,var(--c) 55%,#fff)}
+.fnb b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:#fff;font-size:12px;border-radius:7px;padding:2px 8px;white-space:nowrap}
+.fn .big{font-size:clamp(20px,2.6vw,30px)}
+.fn .lbl{margin-top:10px}
+.bd{margin-left:auto;font-size:12px;font-weight:600;background:var(--acc);color:#fff;border-radius:99px;padding:0 7px;line-height:20px}
+.sfoot{margin-top:auto;padding-top:14px}
+.demo{font-size:12px;color:var(--mute);padding:10px 10px 2px;line-height:1.4}
+/* page parts */
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ph .sub{color:var(--mute);margin-top:6px;font-size:16px;max-width:44em}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.card{background:var(--tile);border-radius:18px;padding:20px}
+.card.out{background:var(--bg);border:1px solid var(--line)}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gs{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.gc{grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:start}
+.mt{margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;border-radius:99px;border:0;background:var(--acc);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:var(--btn2);color:var(--ink)}
+.btn.sm{min-height:32px;padding:0 13px;font-size:13px}
+@media(pointer:coarse){.btn.sm{min-height:40px}}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,currentColor 12%,transparent)}
+.st.good{color:var(--good)}.st.warn{color:var(--warn)}.st.mute{color:var(--mute)}.st.acc{color:var(--acc)}
+.ai{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--acc)}
+.ai svg{width:14px;height:14px}
+.seg{display:inline-flex;background:var(--tile);border-radius:99px;padding:3px;gap:2px;flex-wrap:wrap}
+.card .seg,.stage .seg{background:var(--btn2)}
+.seg button{border:0;background:transparent;border-radius:99px;padding:6px 14px;font-size:13px;color:var(--mute);min-height:34px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--in);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.lbl{font-size:13px;color:var(--mute)}
+.big{font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:4px 0;white-space:nowrap}
+.up{color:var(--good);font-weight:600;font-size:13px}
+.rowi{display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--in);border-radius:12px;margin-top:8px}
+.rowi .tx{flex:1;line-height:1.35}
+.rowi .tx b{display:block;font-size:14px}
+.rowi .tx span{font-size:13px;color:var(--mute)}
+.th{width:48px;height:48px;border-radius:10px;overflow:hidden;flex:none}
+.th svg,.fill svg{width:100%;height:100%;display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span,.chip{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--btn2);color:var(--ink);border:0}
+button.chip{font-size:13px;padding:8px 14px;min-height:36px}
+button.chip:hover{background:color-mix(in srgb,var(--acc) 14%,var(--btn2))}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:500;color:var(--mute);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.track{height:8px;border-radius:99px;background:var(--btn2);overflow:hidden;min-width:40px}
+.track i{display:block;height:100%;border-radius:99px;background:var(--c,var(--sec,var(--acc)))}
+.bars{display:grid;gap:12px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:14px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.fl{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}
+.fl:first-child{margin-top:0}
+.in{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--in);padding:9px 12px;font-size:16px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid transparent;background:var(--in);border-radius:12px;padding:10px 12px;margin-top:6px;font-size:14px;line-height:1.35}
+.opt:hover{border-color:var(--line)}
+.opt[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.opt small{display:block;color:var(--mute);font-size:13px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.strip button{border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;aspect-ratio:4/3;background:none}
+.strip button[aria-pressed=true]{border-color:var(--acc)}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.ck:first-child{border-top:0}
+.ck svg{margin-top:2px;stroke-width:2}
+.ck.ok svg{color:var(--good)}.ck.no svg{color:var(--warn)}.ck.ai2 svg{color:var(--acc);stroke-width:1.6}
+.ck span{flex:1}
+ul.plain{list-style:none;margin:0;padding:0}
+.sw{position:relative;width:46px;height:28px;border-radius:99px;border:0;background:var(--btn2);flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true]{background:var(--good)}
+.sw[aria-checked=true]::after{transform:translateX(18px)}
+/* previews */
+.stage{background:var(--tile);border-radius:18px;padding:clamp(14px,3vw,28px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.stage .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;flex-wrap:wrap}
+.emw{width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 14px 40px -22px rgba(0,0,0,.35);transition:max-width .25s}
+.emh{padding:12px 16px;background:var(--in);border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.emh b{display:block;color:var(--ink);font-size:15px}
+.emb{padding:28px 22px;text-align:center}
+.emi{border-radius:12px;overflow:hidden;margin:18px 0;aspect-ratio:16/9}
+.emi svg{width:100%;height:100%;display:block}
+.emc{display:inline-block;padding:12px 22px;font-weight:500}
+.cv{position:relative;overflow:hidden;container-type:inline-size;width:100%;border-radius:6px;box-shadow:0 14px 40px -22px rgba(0,0,0,.45)}
+.gph{position:absolute}.gph svg{width:100%;height:100%;display:block}
+.gsh{position:absolute;inset:35% 0 0 0;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.gtx{position:absolute;display:flex;flex-direction:column;gap:2cqw;padding:7cqw}
+.gh{font-size:13cqw;overflow-wrap:anywhere}
+.gsb{font-size:4.6cqw;line-height:1.3}
+.gw{font-size:4.6cqw;opacity:.92}
+.lay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lay button{border:2px solid transparent;border-radius:10px;padding:4px;background:var(--in)}
+.lay button[aria-pressed=true]{border-color:var(--acc)}
+.paper{width:100%;border-radius:8px;box-shadow:0 14px 40px -22px rgba(0,0,0,.45);padding:clamp(22px,5vw,44px);transition:max-width .25s}
+.mi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:9px 8px;border-radius:8px}
+.mi.flag{outline:2px dashed #e08a00;outline-offset:-1px;background:rgba(224,138,0,.08)}
+.mi.new{outline:2px solid #1f8a4c;outline-offset:-1px}
+/* brand */
+.bhero{border-radius:22px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.swatch{border-radius:14px;overflow:hidden;background:var(--in)}
+.swatch i{display:block;height:70px}
+.swatch div{padding:9px 11px;font-size:13px;line-height:1.35}
+.swatch code{color:var(--mute)}
+.say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.say div{border-radius:12px;padding:12px;font-size:14px;background:var(--in)}
+.say b{display:block;font-size:12px;margin-bottom:3px}
+.usedby{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+/* photos */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:16px;align-items:start}
+.pt{border:0;padding:0;background:var(--tile);border-radius:14px;overflow:hidden;text-align:left;display:block}
+.pt:hover{box-shadow:0 0 0 2px var(--acc)}
+.pt .im{aspect-ratio:4/3;display:block}
+.pt .im svg{width:100%;height:100%;display:block}
+.pt .ptm{display:block;padding:9px 11px 11px;font-size:12px}
+.pt .ptm b{display:block;font-size:13px;margin-bottom:5px}
+/* calendar */
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calg .dw{font-size:12px;color:var(--mute);padding:0 6px 4px}
+.dc{background:var(--in);border-radius:10px;min-height:86px;padding:6px;font-size:12px}
+.dc.off{background:transparent}
+.dc .dn{font-weight:600;color:var(--mute);display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border-radius:50%}
+.dc.today .dn{background:var(--acc);color:#fff}
+.evb{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:4px 6px;margin-top:3px;font-size:12px;line-height:1.25;background:color-mix(in srgb,currentColor 13%,transparent)}
+.evb span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.evb.sel{box-shadow:0 0 0 2px currentColor}
+.evb.acc{color:var(--acc)}.evb.warn{color:var(--warn)}.evb.mute{color:var(--mute)}
+.evl{display:none}
+.evl button{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:var(--in);border-radius:12px;padding:10px 12px;margin-top:6px}
+.evl .d{font-weight:700;font-size:20px;line-height:1}
+.evl .d small{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-top:3px}
+.scale{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,#ffb020,#d9480f 40%,#7a3b69 75%,#2b1d2a);margin:20px 0 10px}
+.scale b{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translate(-50%,-50%);transition:left .4s ease}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.promo{border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+/* manager */
+.msgs{display:flex;flex-direction:column;gap:10px;min-height:260px}
+.msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.45}
+.msg.m{background:var(--in);align-self:flex-start;border-bottom-left-radius:5px}
+.msg.u{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.ask{display:flex;gap:8px;margin-top:12px}
+.log li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.log li:first-child{border-top:0}
+.log small{color:var(--mute);font-size:12px;padding-top:2px}
+/* chart */
+.fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px Inter,sans-serif;fill:var(--mute)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.bubble{background:#e5e5ea;color:#1d1d1f;border-radius:18px;padding:10px 13px;font-size:14px;line-height:1.4;margin-bottom:8px}
+.ring{width:84px;height:84px;flex:none}
+/* education */
+.mx{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.mx th,.mx td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mx tr:last-child th,.mx tr:last-child td{border-bottom:0}
+.mx thead th span{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.mx tbody th{font-weight:500;color:var(--mute);width:9em}
+.mx .me{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+details.les{background:var(--tile);border-radius:14px;padding:0 18px}
+details.les summary{cursor:pointer;list-style:none;padding:16px 0;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px}
+details.les summary::-webkit-details-marker{display:none}
+details.les summary::after{content:"+";font-size:22px;color:var(--mute);flex:none}
+details.les[open] summary::after{content:"−"}
+details.les .body{padding:0 0 18px;color:var(--mute)}
+details.les .body p+p{margin-top:8px}
+.mbar .seg{border-radius:20px}
+.mbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+/* toast + modal */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1d1d1f;color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:min(92vw,420px);text-align:center;line-height:1.35}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast small{display:block;opacity:.7;font-size:12px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--bg);border-radius:20px;padding:22px;width:min(100%,460px);max-height:92%;overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.linkbox{display:flex;gap:8px;align-items:center;background:var(--tile);border-radius:12px;padding:8px 8px 8px 14px;margin:14px 0;font-size:15px}
+.linkbox code{flex:1;overflow-wrap:anywhere}
+/* landing */
+.land .band{padding:clamp(44px,7vw,90px) max(5vw,16px)}
+.land .alt{background:var(--tile)}
+.land .wrap{max-width:1120px;margin:0 auto}
+.land h1{font-size:clamp(36px,6vw,60px);line-height:1.06}
+.land h2{font-size:clamp(26px,4vw,40px)}
+.land h3{font-size:19px}
+.land .lead{font-size:clamp(18px,2.2vw,22px);color:var(--mute);max-width:38em;margin-top:14px}
+.land .center{text-align:center}.land .center .lead{margin-inline:auto}
+.ltop{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(5vw,16px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.ltop .logo{padding:0}
+.step .ill{height:140px;border-radius:16px;background:var(--bg);display:flex;align-items:center;justify-content:center;margin-bottom:14px;overflow:hidden;position:relative}
+.step .num{font-size:14px;font-weight:600;color:var(--acc);margin-bottom:4px}
+.step p{color:var(--mute);margin:8px 0;font-size:16px}
+.swl{display:flex;gap:8px}.swl i{width:30px;height:64px;border-radius:9px;display:block}
+.cali{display:grid;grid-template-columns:repeat(7,15px);gap:5px}.cali i{width:15px;height:15px;border-radius:4px;background:var(--line);display:block}.cali i.h{background:var(--acc)}
+.tiers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start;margin-top:30px}
+.mail{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--in)}
+.mail .mh{padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.mail .mh b{display:block;font-size:16px;color:var(--ink)}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;padding:18px;margin:0}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.price ul{padding-left:20px;margin:14px 0 0;color:var(--mute)}
+.price li{margin:5px 0}
+.shot{max-width:900px;margin:40px auto 0;border-radius:18px 18px 0 0;border:1px solid var(--line);border-bottom:0;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.4);display:grid;grid-template-columns:150px minmax(0,1fr);text-align:left;background:var(--bg)}
+.shot .ss{background:var(--side);padding:14px 10px;border-right:1px solid var(--line);font-size:12px;display:grid;gap:9px;align-content:start}
+.shot .ss span{display:flex;gap:7px;align-items:center;color:var(--mute)}
+.shot .ss span.on{color:var(--ink);font-weight:600}
+.shot .ss svg{width:14px;height:14px}
+.shot .sb{padding:20px}
+@media(max-width:1000px){.hl{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.gc,.gs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;inset:0 auto 0 0;width:min(290px,86vw);z-index:40;transform:translateX(-104%);transition:transform .25s}.side.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.4)}.side.open+.scrim{display:block}.mtop{display:flex}.page{padding-top:20px}}
+@media(max-width:760px){.g2,.g3,.tiers,.bhero{grid-template-columns:minmax(0,1fr)}.calg{display:none}.evl{display:block}.shot{grid-template-columns:minmax(0,1fr)}.shot .ss{display:none}}
+@media(max-width:600px){.tbl{font-size:13px}.tbl th,.tbl td{padding:8px 5px}.tbl .hid{display:none}.say{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4em}.land .g4{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rowi{flex-wrap:wrap}.rowi .tx{min-width:150px}.rowi.apr .tx{min-width:calc(100% - 62px)}.card{padding:16px}}
+@media(max-width:330px){.g4{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="Sections"></aside>
+  <div class="scrim" data-act="side"></div>
+  <div class="main" id="main">
+    <div class="mtop"><button data-act="side" aria-label="Open menu"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button><b id="mtitle">Covers</b><span class="st mute" style="margin-left:auto">Demo</span></div>
+    <main class="page" id="page"></main>
+  </div>
+</div>
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString('en-US');
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const x=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const IC={
+ home:'M3 9.5 10 3l7 6.5V17h-4.5v-5h-5v5H3z',
+ manager:'M10 2.5l1.6 4.4 4.4 1.6-4.4 1.6L10 14.5l-1.6-4.4L4 8.5l4.4-1.6zM15.5 13.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z',
+ auto:'M11 2.5 4.5 11H10l-1 6.5L15.5 9H10z',
+ brand:'M5 3h10a1 1 0 0 1 1 1v13H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1zM4 15a2 2 0 0 1 2-2h10M8 6.5h4',
+ photos:'M3 5h14v11H3zM3 13l4-4 3.5 3.5 2.5-2 4 3.5M13 8.2v.1',
+ email:'M3 5h14v10H3zM3 6l7 5.5L17 6',
+ design:'M4 16l1-4 8.5-8.5 3 3L8 15zM12 5l3 3',
+ menu:'M6 3h8v14H6zM8.5 7h3M8.5 10h3M8.5 13h1.5',
+ plan:'M4 5h12v11H4zM4 8.5h12M7 3v3M13 3v3',
+ audience:'M7.5 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM3 16c.4-3 2.3-4 4.5-4s4.1 1 4.5 4M13.5 9a2 2 0 1 0-.5-3.9M14 12c1.8.2 2.8 1.3 3 3.5',
+ ads:'M4 8v4h2.5l6.5 3V5L6.5 8zM15.5 8.5a2.5 2.5 0 0 1 0 3M6 12v3.5',
+ bookings:'M6 3v5.5a2 2 0 0 0 4 0V3M8 3v14M14 3c-1.4 1-2 3-2 5.5h2zM14 3v14',
+ outreach:'M3 5h10v8H7l-3 2.5V13H3zM15 8h2v7h-1v2l-2.5-2H10',
+ reports:'M4.5 16V10M10 16V4M15.5 16v-4.5M3 16.5h14',
+ learn:'M2.5 7.5 10 4l7.5 3.5L10 11zM5.5 9.2V13c1.5 1.6 7.5 1.6 9 0V9.2',
+ connections:'M8.5 11.5l3-3M9.5 6.5 11 5a2.8 2.8 0 0 1 4 4l-1.5 1.5M10.5 13.5 9 15a2.8 2.8 0 0 1-4-4l1.5-1.5',
+ how:'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM10 9.5V14M10 6.5v.1',
+ check:'M4.5 10.5 8 14l7.5-8',
+ warn:'M10 3.5 17.5 16h-15zM10 8.5V12M10 14.2v.1',
+ chev:'M6 8l4 4 4-4'
+};
+const ico=n=>`<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const AI=t=>`<span class="ai">${ico('manager')}${t}</span>`;
+
+/* ================= sample data ================= */
+const R={
+ smash:{id:'smash',name:'Smash & Co.',short:'S&amp;C',tier:0,tierName:'Quick and casual',city:'Austin, TX',unit:'orders',
+  font:"'Anton',Impact,sans-serif",body:"Inter,sans-serif",
+  c:{a:'#d62d20',b:'#ffc22b',ink:'#1b1b1b',paper:'#f6e7cf'},
+  colors:[['Ketchup','#d62d20','Buttons, prices, headlines'],['Mustard','#ffc22b','Highlights, stickers'],['Char','#1b1b1b','Text, night backgrounds'],['Bun','#f6e7cf','Paper, menus, emails']],
+  wordmark:'SMASH&amp;CO.',
+  enhance:'Kept: the red and yellow sign and the hand-drawn burger. Changed: one bold typeface instead of five, a warmer paper colour, and photos that look like the real counter.',
+  words:['Loud','Friendly','Hungry'],
+  doSay:'"Two smash burgers. Fifteen bucks. Tuesdays."',dontSay:'"We invite you to experience our curated burger offering."',
+  photoRules:['Shot close and from 45°, cheese mid-drip','Bright daylight, real customers, no props','Always show the paper wrap and the tray'],
+  folders:[['food','Food',148],['interior','Interior',36],['exterior','Exterior',22],['chef','Team and kitchen',41]],
+  shoot:'Nov 18 shoot',shootN:64,
+  photos:[['burger',0,'food',['burger','close-up','cheese']],['fries',4,'food',['fries','carton']],['shake',2,'food',['shake','seasonal']],['burger',1,'food',['burger','hero shot']],['interior',0,'interior',['counter','evening']],['chef',1,'chef',['cook','portrait']],['exterior',0,'exterior',['storefront','day']],['burger',3,'food',['burger','promo']],['fries',0,'food',['fries','side']],['shake',1,'food',['shake','pink']],['chef',2,'chef',['team']],['exterior',1,'exterior',['storefront','night']],['interior',1,'interior',['booths']]],
+  approvals:[{t:'Email · Smash Tuesday, Dec 8',m:'To Regulars and Lunch crowd · Tue 11:00 AM',ph:0,to:'email'},{t:'Instagram post · Game day bundle',m:'Posts Sat, Dec 12 at 9:00 AM',ph:1,to:'design'},{t:'Menu · Peppermint shake added',m:'Print menu and QR menu',ph:2,to:'menu'}],
+  sendTo:[['Regulars and Lunch crowd',5520],['Lapsed guests',2236],['Everyone active',11094]],sendAt:'Tue, Dec 8 at 11:00 AM',
+  emails:[
+   {n:'Smash Tuesday',brief:'Remind locals about Smash Tuesday this week.',subj:['Two burgers. $15. Today only.','It’s Tuesday. You know what to do.','Smash Tuesday is on'],head:'SMASH TUESDAY',body:'Two smash burgers for $15, today until close. Dine in, pick up or order ahead.',btn:'Order ahead',ph:0},
+   {n:'Game day bundle',brief:'Sell the game day bundle before Sunday.',subj:['Feed the whole couch for $39','Game day, sorted','4 burgers, 2 fries, 1 easy Sunday'],head:'GAME DAY BUNDLE',body:'Four burgers and two large fries for $39. Order by noon on Sunday and pick up before kickoff.',btn:'Reserve your bundle',ph:1},
+   {n:'Peppermint shake',brief:'Announce the holiday shake.',subj:['The peppermint shake is back','New: peppermint cookie shake','Shake season'],head:'PEPPERMINT SHAKE',body:'Hand-spun with crushed candy cane and cookie crumbs. Here through December 31.',btn:'See the menu',ph:2}],
+  gfx:[['SMASH TUESDAY','2 burgers. $15. All day.',0],['GAME DAY BUNDLE','4 burgers + 2 fries. $39.',1],['PEPPERMINT SHAKE','Here till Dec 31.',2]],
+  menu:{title:'Menu',broken:0,rules:['12 words or fewer per item','Lead with what people crave','Prices as plain numbers, no dollar signs','Voice: loud, friendly, hungry'],
+   secs:[['Burgers',[['Classic Smash','Two thin patties, American cheese, pickles, house sauce','9'],['Bacon Jam Smash','Smoked bacon jam, cheddar, crispy onions','11'],['The Big Tex','Our absolutely delicious and incredibly amazing triple-stacked burger that is loaded up with three patties and three slices of cheese and jalapeños and our special BBQ sauce','14',1],['Hot Honey Chicken','Crispy thigh, hot honey, slaw, pickles','10']]],['Sides',[['Crinkle Fries','Sea salt, house sauce on the side','4'],['Loaded Fries','Cheese sauce, bacon jam, scallions','7']]],['Shakes',[['Vanilla Malt','Hand-spun, malted milk, whipped cream','6']]]],
+   flagWhy:'"The Big Tex" runs 27 words. The rule for this menu is 12 or fewer.',fix:'Three patties, three cheeses, jalapeños, smoky BBQ sauce',
+   addWhy:'December is here. Add the seasonal shake from the campaign plan?',add:['Peppermint Cookie','Candy cane, cookie crumbs. Through Dec 31','7'],addTo:2,main:'Main menu',
+   news:[{name:'Game day specials',when:'Sundays, for groups',title:'Game Day',notes:'game day sundays!! bundle = 4 burgers + 2 fries + 4 drinks for 39. wings 6 or 12 (8 / 14) hot honey or bbq. loaded nachos 9. pitcher of lemonade 7',
+     secs:[['Bundles',[['The Huddle','Four Classic Smash, two crinkle fries, four drinks','39'],['Loaded Nachos','Cheese sauce, bacon jam, jalapeños, scallions','9']]],['Wings',[['Six Wings','Hot honey or BBQ, ranch on the side','8'],['Twelve Wings','Hot honey or BBQ, ranch on the side','14']]],['Drinks',[['Lemonade Pitcher','Fresh squeezed, serves four','7']]]]},
+    {name:'Late night menu',when:'Friday and Saturday, 10 PM to 1 AM',title:'Late Night',notes:'late night fri + sat after 10. keep it small. single smash 6, cheese fries 5, shakes 6. combo = burger fries shake 15, call it night shift',
+     secs:[['After 10',[['Night Shift Combo','Classic Smash, crinkle fries, any shake','15'],['Single Smash','One patty, American cheese, pickles, house sauce','6'],['Cheese Fries','Crinkle fries, cheese sauce, scallions','5']]],['Shakes',[['Vanilla Malt','Hand-spun, malted milk, whipped cream','6'],['Peppermint Cookie','Candy cane, cookie crumbs','6']]]]}]},
+  rep:{reach:184200,reachChg:22,guests:1928,guestsLabel:'Orders from marketing',guestsChg:18,last:1634,adSpend:2400,adRes:1042,visits:7420,visitL:'Visited the ordering page',hi:[['audience','38% of guests ordered twice or more in November'],['auto','386 inactive contacts were moved to do-not-send automatically']],open:41.2,openChg:3.1,avg:21.5,
+   channels:[['Meta ads',104300,'4,130 clicks · $2,400 spent','1,042 orders'],['Instagram and TikTok',65960,'3 creator visits, 212k views','318 orders'],['Email',9840,'41.2% opened · 3.9% clicked','286 orders'],['SMS',4100,'18% clicked','282 orders']],
+   list:{total:12480,active:11094,moved:386},
+   notes:['Smash Tuesday was the best night of the month: 1,286 promo burgers sold, up 24% from October.','TikTok creator posts brought in more first-time guests than any ad. Four creators are booked for December.','386 contacts had not opened in 90 days. They were moved to do-not-send to protect your inbox reputation.'],
+   pattern:[1.05,.75,1.65,.8,.95,1.35,1.45]},
+  plan:{approach:'A promotion-led plan. Clear prices, a weekly hook guests remember, and loud local reach. Everything points to one action: come in or order now.',
+   cal:[[1,'Smash Tuesday kicks off December','Email, Instagram, SMS','Sent','312 promo burgers sold','Everyone active'],[5,'Three local food creators visit','Influencers, TikTok','Done','Videos go live this week','Austin food audiences'],[8,'Smash Tuesday','Email, SMS','Needs approval','Goal: 300 promo burgers','Regulars and Lunch crowd'],[10,'Game day bundle ads go live','Meta ads, Instagram','Scheduled','Goal: 120 bundles by Sunday','5 miles around the shop'],[15,'Smash Tuesday','Email, SMS','Scheduled','Goal: 300 promo burgers','Regulars and Lunch crowd'],[18,'Gift cards: buy $50, get $10','Email, SMS, In store','Draft','Goal: $6,000 in gift cards','Everyone active'],[22,'Smash Tuesday','Email, SMS','Scheduled','Goal: 300 promo burgers','Regulars and Lunch crowd'],[26,'"Nobody is cooking today" text','SMS','Draft','Goal: a busy Saturday after the holiday','Regulars'],[29,'Smash Tuesday','Email, SMS','Scheduled','Goal: 300 promo burgers','Regulars and Lunch crowd'],[31,'Late-night New Year menu','Instagram, Meta ads','Draft','Goal: fill 10 PM to 1 AM','Under 35, within 5 miles']],
+   promoT:'Promotions',promos:[['Smash Tuesday','Two smash burgers for $15, every Tuesday.','A weekly hook. Easy to remember, easy to share.'],['Game day bundle','4 burgers, 2 large fries, $39 for pickup.','Built for groups and Sunday football.'],['Birthday burger','A free burger in your birthday week for email club members.','Gives people a reason to join the list.']],
+   avoid:['Long editorial emails with no offer','Polished studio photos that look nothing like the counter','Pricey awareness campaigns that ask for nothing']},
+  segs:[['Regulars','3 or more visits in 60 days',2140],['Lunch crowd','Mostly order 11 AM to 2 PM',3380],['Birthday club','Gave a birthday at sign-up',1926],['Game day orderers','Ordered a bundle on a Sunday',1412],['Lapsed guests','No visit in 60 days',2236]],
+  sources:[['POS',6210],['Online ordering',3940],['Website sign-up',1480],['In-store QR code',850]],
+  dns:[['Dana R.','Aug 28'],['Marcus T.','Aug 30'],['Priyanka S.','Sep 2'],['Joel W.','Sep 4'],['Renee A.','Sep 5']],
+  sends:[['Gift cards: buy $50, get $10','Nov 27',9840,40.9,3.7],['Free fries Friday','Nov 20',9790,41.0,3.9],['Game day bundle','Nov 12',9710,39.8,3.6],['Smash Tuesday is back','Nov 3',9620,43.1,4.4]],
+  ads:{goal:'Goal: the lowest cost per order',k:[['Spent','$2,400','of a $2,500 budget'],['People reached','104,300','within 5 miles'],['Clicks','4,130','to the ordering page'],['Cost per order','$2.30','1,042 orders']],
+   cols:['Spent','Reach','Clicks','Orders','Cost per order'],rows:[['Smash Tuesday, 5 miles around','Active','$1,100','48,900','2,140','584','$1.88'],['Game day bundle','Active','$800','34,200','1,310','322','$2.48'],['New guest intro offer','Watch','$500','21,200','680','136','$3.68']],
+   rec:'Move $150 a week from "New guest intro offer" to "Smash Tuesday". It brings orders at about half the cost.',recBtn:'Move the budget',recDone:'Done. Smash Tuesday now gets $150 more each week.'},
+  book:{nav:'Online orders',title:'Online orders',note:'Smash &amp; Co. does not take reservations, so this section tracks online orders instead of OpenTable.',
+   k:[['Orders from marketing','1,928','18% vs Oct',1],['Average ticket','$21.50','from the POS',0],['Repeat guests','38%','ordered twice or more in Nov',0],['Ordered ahead','54%','of marketing orders',0]],
+   srcT:'Where marketing orders came in',src:[['Order-ahead site',1034],['In-store promo code',612],['Delivery apps',282]],auditT:'Ordering checkup',
+   audit:[[1,'Menu photos match the Nov 18 shoot'],[1,'Every campaign has its own promo code, so orders can be traced'],[1,'Google Business hours and menu link are current'],[0,'No "add fries" prompt at checkout','Turn on'],[0,'The peppermint shake is not on the ordering site yet','Add item']]},
+  out:{crT:'Creators',creators:[['Priya N.','Austin food, 48k followers','Visited Dec 5','Video goes live Monday','good'],['Dev and Carla','Cheap eats, 64k followers','Visited Dec 5','2 posts live, 38k views','good'],['Tomás G.','BBQ and burgers, 22k followers','Visited Dec 5','Editing','acc'],['Hannah L.','Family outings, 31k followers','Invited for Dec 19','Waiting for reply','mute']],
+   crNote:'',press:[['Weekend guide: best burgers under $10','Local city blog','Pitched Dec 2','Waiting','mute'],['New on East 6th','Neighborhood newsletter','Published Nov 21','41 orders traced','good']],
+   draftT:'Creator invite, written in your voice',draft:'Hey Hannah! We’re Smash &amp; Co. on East 6th. Come by any Tuesday, burgers are on us, bring a friend. Post what you honestly think. No script.'},
+  autos:[['List cleanup','Moves anyone who has not opened in 90 days to do-not-send, after one last win-back email.','386 moved in November',1],['Monthly report','Texts and emails the numbers to owners and managers on the 1st.','Last sent Dec 1 to 3 people',1],['Photo sorting','Sorts and tags every uploaded photo: food, interior, exterior, team.','64 photos tagged from the Nov 18 shoot',1],['Weekly Smash Tuesday draft','Writes the Tuesday email and post every Sunday and waits for your OK.','Dec 8 draft is ready',1],['Ad budget watch','Flags ads whose cost per order climbs and suggests where to move the money.','1 suggestion waiting',1],['Birthday burger','Sends a free-burger code in each guest’s birthday week.','212 sent in November',1],['Win-back offer','Offers lapsed guests a reason to return after 60 days away.','2,236 guests in this group',1],['Review replies','Drafts replies to Google reviews in your voice for one-tap approval.','Off',0]],
+  mgr:{hello:'<b>Good morning.</b> Three things today:<br>1. The Dec 8 Smash Tuesday email is ready for your OK.<br>2. Your Smash Tuesday ad brings orders at $1.88 each, the cheapest of the three. I suggest moving $150 a week to it.<br>3. I moved 12 more contacts to do-not-send overnight. Your inbox reputation is high.',
+   brief:['The Dec 8 Smash Tuesday email is ready for your OK.','Smash Tuesday ads bring orders at $1.88 each. Move $150 a week to them.','12 contacts moved to do-not-send overnight. Inbox reputation is high.'],
+   qa:[['How did we do last month?','November: 184,200 people reached and 1,928 orders from marketing, up 18% on October. That is about $41,452 in sales. Smash Tuesday was the best night, with 1,286 promo burgers. <a href="#reports">Open the report</a>'],['Who should get the next email?','Send Smash Tuesday to Regulars and Lunch crowd, 5,520 people. Skip Lapsed guests this time. They get their own win-back offer on Dec 18.'],['What should we post this week?','Three posts: Tuesday’s deal on Monday night, a behind-the-grill reel on Thursday from the Nov 18 shoot, and the game day bundle on Saturday morning.'],['Why did you remove contacts?','They had not opened an email in 90 days. Mailing people who never open tells Gmail your emails are unwanted, and then even your regulars stop seeing them. Each one got a last win-back email first. You can restore anyone in <a href="#audience">Audience</a>.']],
+   log:[['Today, 6:02 AM','Moved 12 contacts to do-not-send'],['Sun, Dec 6','Drafted the Dec 8 Smash Tuesday email from the brand book'],['Sat, Dec 5','Logged 3 creator visits. First video goes live Monday'],['Fri, Dec 4','Flagged the "New guest intro" ad: cost per order above $3.50'],['Tue, Dec 1','Sent the November report by text and email to 3 people']]},
+  conn:[['POS','Orders and sales, synced every hour','Connected'],['Online ordering','Promo codes and order-ahead','Connected'],['Meta Business','Ads, Instagram and Facebook','Connected'],['TikTok','Posts and creator videos','Connected'],['Google Business Profile','Hours, menu link, reviews','Connected'],['Email sending domain','Verified, so emails land in the inbox','Connected'],['SMS number','Offers and the monthly report','Connected'],['OpenTable','No reservations at this restaurant','Not used']]
+ },
+ maison:{id:'maison',name:'Maison Lumière',short:'ML',tier:3,tierName:'Fine dining',city:'Chicago, IL',unit:'covers',
+  font:"'Cormorant Garamond',Georgia,serif",body:"Jost,Inter,sans-serif",
+  c:{a:'#2b1d2a',b:'#b89b6a',ink:'#2b1d2a',paper:'#f4efe6'},
+  colors:[['Aubergine','#2b1d2a','Type, night backgrounds'],['Champagne','#b89b6a','Thin rules, small details only'],['Linen','#f4efe6','Paper, menus, emails'],['Sage','#8a9a86','Seasonal accents']],
+  wordmark:'Maison Lumière',
+  enhance:'Kept: the existing serif logo and the linen menus. Changed: the gold gradients are gone, there is far more white space, and one rule was set: one dish per photograph.',
+  words:['Quiet','Precise','Generous'],
+  doSay:'"The winter menu begins December 2. Your table is held for 48 hours."',dontSay:'"Don’t miss out!! Limited seats, book NOW!"',
+  photoRules:['One dish per frame, from above or at eye level','Soft window light, deep shadows, no flash','Hands and craft over smiling faces'],
+  folders:[['food','Dishes',212],['interior','Dining room',48],['exterior','Exterior',14],['chef','Chef and brigade',57]],
+  shoot:'Nov 22 shoot',shootN:88,
+  photos:[['plate1',0,'food',['celeriac','overhead']],['plate2',4,'food',['scallop','overhead']],['dessert',2,'food',['chocolate','dessert']],['wine',1,'food',['pairing','glass']],['interior',0,'interior',['dining room','evening']],['chef',2,'chef',['chef','portrait']],['exterior',0,'exterior',['entrance','day']],['plate1',2,'food',['duck','overhead']],['plate2',0,'food',['oyster']],['chef',0,'chef',['brigade']],['interior',1,'interior',['table for two']],['dessert',4,'food',['pear','dessert']]],
+  approvals:[{t:'Email · Give an evening',m:'To Occasions guests · Tue, Dec 15',ph:3,to:'email'},{t:'Instagram post · The chef’s table',m:'Posts Sat, Dec 12 at 5:00 PM',ph:5,to:'design'},{t:'Menu · Winter tasting, version 3',m:'Print menu',ph:0,to:'menu'}],
+  sendTo:[['Occasions guests',902],['Private list and Wine pairing guests',1152],['Everyone active',3046]],sendAt:'Tue, Dec 15 at 4:00 PM',
+  emails:[
+   {n:'Give an evening',brief:'Offer a holiday gift dinner without sounding like a sale.',subj:['Give an evening','A dinner, wrapped','For someone who has everything'],head:'Give an evening',body:'A dinner for two with pairings, presented in a linen envelope and delivered by hand in Chicago.',btn:'Arrange a gift',ph:3},
+   {n:'The chef’s table',brief:'Offer the chef’s table seats to our best guests first.',subj:['Eight seats at the chef’s table','An evening in the kitchen','Two nights, eight seats'],head:'The chef’s table',body:'On December 18 and 19, Chef Laurent will cook for eight guests at the kitchen counter. Seats are offered here first.',btn:'Request a seat',ph:5},
+   {n:'Winter menu',brief:'Announce the winter tasting menu to the private list first.',subj:['Winter, in nine courses','The winter menu, first to you','A new season at Maison Lumière'],head:'Winter',body:'The winter menu begins December 2. As a friend of the house, your table is held for 48 hours before reservations open.',btn:'Reserve on OpenTable',ph:0}],
+  gfx:[['The chef’s table','Eight seats. December 18 and 19.',5],['Winter','Nine courses. From December 2.',0],['Give an evening','Dinner for two, in a linen envelope.',3]],
+  menu:{title:'Winter',broken:1,rules:['Name the main ingredient, then two supporting ones','No adjectives, no exclamation marks','One price for the menu, pairing listed once','Voice: quiet, precise, generous'],
+   secs:[['Nine courses · 245',[['Oyster','champagne, green apple',''],['Celeriac','black truffle, hazelnut',''],['Scallop','brown butter, citrus',''],['Duck','Our chef’s absolutely incredible signature roasted duck breast, served with a delicious cherry sauce!!','',1],['Wagyu','smoked bone marrow, shallot',''],['Comté','36 months, quince',''],['Pear','vanilla, verjus',''],['Chocolate','buckwheat, sea salt','']]],['Wine pairing · 165',[]]],
+   flagWhy:'"Duck" reads louder than this brand. At this level, items list ingredients only.',fix:'sour cherry, endive',
+   addWhy:'White truffle season runs to mid-January. Add the supplement course?',add:['Chestnut','white truffle, brown sugar','supplement 38'],addTo:0,main:'Winter tasting menu',
+   news:[{name:'New Year’s Eve',when:'December 31, one seating at 8 PM',title:'New Year’s Eve',notes:'NYE one seating 8pm. 7 courses 395, champagne pairing 180. caviar to start, lobster, truffle pasta, turbot, venison, a cheese, then chocolate w/ gold leaf',
+     secs:[['Seven courses · 395',[['Caviar','potato, crème fraîche',''],['Lobster','vanilla, fennel',''],['Tagliolini','white truffle, butter',''],['Turbot','champagne, leek',''],['Venison','juniper, beetroot',''],['Brillat-Savarin','honey, walnut',''],['Chocolate','gold leaf, hazelnut','']]],['Champagne pairing · 180',[]]]},
+    {name:'Lunch menu',when:'Thursday to Saturday lunch',title:'Lunch',notes:'lunch thurs-sat. 4 courses 115, shorter versions of the winter dishes: celeriac, scallop, duck, pear. wine pairing 75',
+     secs:[['Four courses · 115',[['Celeriac','black truffle, hazelnut',''],['Scallop','brown butter, citrus',''],['Duck','sour cherry, endive',''],['Pear','vanilla, verjus','']]],['Wine pairing · 75',[]]]}]},
+  rep:{reach:41800,reachChg:9,guests:412,guestsLabel:'Covers from marketing',guestsChg:11,last:371,adSpend:1800,adRes:62,visits:2310,visitL:'Visited the booking page',hi:[['email','214 covers came from the private email list alone'],['auto','74 inactive contacts were moved to do-not-send automatically']],open:58.4,openChg:1.6,avg:265,
+   channels:[['Private email list',3040,'58.4% opened · 9.1% clicked','214 covers'],['Meta awareness',24600,'$1,800 spent · seen 1.3 times each','62 covers'],['Instagram',11200,'12 posts, 46 stories','48 covers'],['Press',2960,'2 features, 1 interview','88 covers']],
+   list:{total:3240,active:3046,moved:74},
+   notes:['Early access for the private list filled the first two weeks of the winter menu in 31 hours.','A city food magazine feature brought 88 covers. Two national food editors are next on the pitch list.','Private dining inquiries rose to 14. A quiet December note to past event hosts is drafted.'],
+   pattern:[1.1,0,.5,.85,1.1,1.55,1.6]},
+  plan:{approach:'A brand-led plan. No discounts, ever. Desire is built through scarcity, craft and press, and we speak only to people who already love the room.',
+   cal:[[2,'Winter menu opens to the private list','Private email','Sent','First two weeks filled in 31 hours','Private list'],[4,'Chef portrait shoot','Photo library','Done','18 new portraits, sorted and tagged','Uploaded by link'],[9,'Chef profile pitch to food editors','PR','Scheduled','Goal: one feature in January','4 editors'],[12,'Chef’s table seats released','Private email, OpenTable','Needs approval','Goal: 16 seats gone in a day','Private list and Wine pairing guests'],[15,'Give an evening: holiday gifts','Email, Instagram','Needs approval','Goal: 60 gift dinners','Occasions guests'],[18,'Chef’s table, first night','In the room','Scheduled','8 guests','Booked guests'],[19,'Chef’s table, second night','In the room','Scheduled','8 guests','Booked guests'],[31,'New Year’s Eve tasting, waitlist only','OpenTable','Draft','Goal: a full room at full price','Waitlist']],
+   promoT:'Moments, not promotions',promos:[['Early access','The private list books each new menu 48 hours before the public.','Rewards loyalty without lowering the price.'],['Chef’s table','Eight seats a night, two nights, announced by email only.','Scarcity starts conversations.'],['Give an evening','A dinner for two as a gift, in a linen envelope.','Gifting that matches the room.']],
+   avoid:['Discounts, 2-for-1 and countdown timers','Emoji subject lines and exclamation marks','Influencer gifting at scale']},
+  segs:[['Private list','3 or more dinners a year',640],['Wine pairing guests','Chose the pairing at least once',512],['Occasions','Booked for an anniversary or birthday',902],['Private dining hosts','Hosted an event',126],['First-time guests','One visit in the past year',866]],
+  sources:[['OpenTable',2180],['Website',610],['Gift card buyers',260],['Private dining',190]],
+  dns:[['Eleanor V.','Aug 19'],['Samuel K.','Aug 24'],['Ingrid M.','Aug 31'],['Paolo D.','Sep 3'],['Grace H.','Sep 6']],
+  sends:[['The winter menu, first to you','Nov 24',3040,61.2,11.4],['A note from Chef Laurent: truffle season','Nov 10',3020,55.6,6.8]],
+  ads:{goal:'Goal: the right people, not the most people',k:[['Spent','$1,800','of a $2,000 budget'],['People reached','24,600','Chicago, ages 30 to 64'],['Profile visits','1,940','from two ads'],['Times seen per person','1.3','kept low on purpose']],
+   cols:['Spent','Reach','Profile visits','Covers','Per 1,000 reached'],rows:[['Winter menu film, 15 seconds','Active','$1,100','15,400','1,180','41','$71'],['Chef’s table, people like your private list','Active','$700','9,200','760','21','$76']],
+   rec:'Leave the booking button off the winter film. For this room, ads build desire and the private list does the selling. Cap each person at 2 views a week.',recBtn:'Set the cap',recDone:'Done. No one sees an ad more than twice a week.'},
+  book:{nav:'OpenTable',title:'OpenTable',note:'Reservations, experiences and a weekly audit of the OpenTable profile.',
+   k:[['Covers in November','1,486','all sources',0],['From marketing','412','11% vs Oct',1],['No-shows','4.1%','61 covers',0],['Review replies','92%','answered within 48 hours',0]],
+   srcT:'Where November covers were booked',src:[['OpenTable app and site',576],['Restaurant website',498],['Email links',214],['Google',110],['Press links',88]],auditT:'This week’s OpenTable audit',
+   audit:[[1,'Profile photos updated from the Nov 22 shoot'],[1,'Description matches the brand voice'],[1,'Chef’s table is listed as an experience'],[1,'92% of reviews answered within 48 hours'],[0,'The New Year’s Eve tasting is not published yet','Publish'],[0,'No card hold for parties of 6 or more','Turn on']]},
+  out:{crT:'Hosted guests',creators:[['Wine writer dinner','Hosted guest, Nov 14','Attended','Column due in January','good'],['Architecture photographer','Hosted guest, Dec 4','Attended','12 photos shared with us','good']],
+   crNote:'Influencer campaigns are not part of this plan. At this level we host a few trusted writers and let the press do the talking.',
+   press:[['Chef profile','4 regional food editors','Pitch goes out Dec 9','Scheduled','acc'],['Winter menu','National food magazine','Drafting','Draft','mute'],['"A quiet room worth the wait"','City food magazine','Published Nov 14','88 covers traced','good']],
+   draftT:'Press pitch, written in your voice',draft:'Dear Ms. Okafor, Chef Laurent’s winter menu opened on December 2: nine courses built around preserved summer produce. We would be glad to host you at the kitchen counter on the 18th. With regards, Maison Lumière'},
+  autos:[['List cleanup','Moves anyone who has not opened in 90 days to do-not-send, after one last note.','74 moved in November',1],['Monthly report','Texts and emails the numbers to the owner and general manager on the 1st.','Last sent Dec 1 to 2 people',1],['Photo sorting','Sorts and tags every uploaded photo: dishes, dining room, exterior, brigade.','88 photos tagged from the Nov 22 shoot',1],['Discount guard','Stops any draft that contains a discount, a countdown or an emoji.','2 drafts corrected in November',1],['Private list early access','Opens each new menu to the private list 48 hours before the public.','Next: spring menu',1],['Anniversary note','A quiet note two weeks before a guest’s anniversary. No offer.','38 sent in November',1],['OpenTable audit','Checks the profile, photos and experiences every Monday.','4 of 6 checks passed this week',1],['Ad frequency cap','Keeps any one person from seeing an ad too often.','Average 1.3 views per person',1]],
+  mgr:{hello:'<b>Good morning.</b> Three things today:<br>1. "Give an evening" is drafted for Dec 15 and waiting for your OK.<br>2. The winter menu email filled the first two weeks in 31 hours. I would hold the next email until Dec 12.<br>3. New Year’s Eve is not yet published on OpenTable. It takes one click.',
+   brief:['"Give an evening" is drafted for Dec 15 and waiting for your OK.','The winter menu email filled two weeks in 31 hours. Hold the next send until Dec 12.','New Year’s Eve is not yet published on OpenTable.'],
+   qa:[['How did we do last month?','November: 41,800 people reached and 412 covers from marketing, up 11%. At a $265 average check that is $109,180. The private list did most of the work: 214 covers from two emails. <a href="#reports">Open the report</a>'],['Who should get the next email?','Only the Private list and Wine pairing guests, 1,152 people, for the chef’s table. Sixteen seats do not need a wide send, and a small send keeps it special.'],['What should we post this week?','Two posts, no more. A still photo of the celeriac course on Wednesday and the chef portrait on Saturday. One line of caption each.'],['Why did you remove contacts?','74 people had not opened an email in 90 days. Mailing people who never open tells Gmail your emails are unwanted, and then even your best guests stop seeing them. You can restore anyone in <a href="#audience">Audience</a>.']],
+   log:[['Today, 6:02 AM','Moved 3 contacts to do-not-send'],['Sun, Dec 6','Drafted "Give an evening" from the brand book'],['Fri, Dec 4','Sorted and tagged 18 chef portraits from the upload link'],['Wed, Dec 2','Opened winter menu bookings to the private list'],['Tue, Dec 1','Sent the November report by text and email to 2 people']]},
+  conn:[['OpenTable','Reservations, covers and experiences','Connected'],['POS','Checks and average spend, synced nightly','Connected'],['Meta Business','Ads, Instagram and Facebook','Connected'],['Google Business Profile','Hours, reviews, booking link','Connected'],['Email sending domain','Verified, so emails land in the inbox','Connected'],['SMS number','Monthly report only. Guests are never texted','Connected'],['TikTok','Not part of this restaurant’s plan','Not used']]
+ }
+};
+
+const TIERS=[
+ {n:'Quick and casual',s:'Burgers, tacos, pizza',subj:'2 burgers, $15. Tuesdays only.',offer:'A clear price deal',photo:'Close-up, cheese mid-drip',send:'Weekly, plus SMS',cta:'Order now',note:'Price and speed win. Guests decide in seconds, so the offer is the headline and the button is big.'},
+ {n:'Neighborhood',s:'Bistros, gastropubs',subj:'Your Thursday table is waiting',offer:'A weekly night, a loyalty perk',photo:'Regulars at the bar, natural light',send:'Every week or two',cta:'Book a table',note:'Warmth wins. The goal is habit, so we sell a night of the week and the feeling of being known.'},
+ {n:'Upscale',s:'Steakhouses, chef-driven',subj:'December wine dinner: five courses, five pours',offer:'An experience at full price',photo:'Moody room, one hero dish',send:'Twice a month',cta:'Reserve',note:'Occasions win. We sell the reason to celebrate and keep the price whole.'},
+ {n:'Fine dining',s:'Tasting menus, starred',subj:'Winter, in nine courses',offer:'None. Early access only',photo:'Still, one plate, lots of space',send:'Monthly or less',cta:'Request a table',note:'Restraint wins. Fewer, quieter messages to people who already care. A discount would cheapen the room.'}
+];
+const MX=[['Main goal','More visits, more often','Become the regular spot','Fill the book for occasions','Desire and scarcity'],['Offers','Clear deals: 2-for-1, bundles, rewards','Weekly nights, happy hour, loyalty','Experiences, not discounts','Never discount. Early access, chef’s table'],['Voice','Loud, fun, short','Warm, local, personal','Confident, polished','Quiet, precise, few words'],['Best channels','Instagram, TikTok, SMS, Meta ads','Email, Instagram, Google','Email, OpenTable, PR, Meta','Private email list, press, word of mouth'],['Email rhythm','Weekly','Every week or two','Twice a month','Monthly or less'],['Photography','Close, juicy, bright, real people','Natural light, tables, regulars','Moody room, hero dishes','Still, minimal, lots of space'],['What we measure','Orders, redemptions, cost per visit','Repeat visits, list growth','Covers, average check','Bookings, waitlist, press, check size']];
+const LESSONS=[
+ {t:'Why discounts can hurt a fine-dining brand',tier:'Fine dining',b:['A discount tells guests the price was never the real value. For a tasting menu, scarcity and access do the work a coupon does elsewhere.','Use early access, chef’s tables and private lists instead. They reward loyalty and keep the check whole.']},
+ {t:'Unopened emails are a warning sign to Google',tier:'All levels',b:['Inbox providers watch whether people open your mail. Sending again and again to people who never open tells them your mail is unwanted, and your next email lands in spam for everyone.','The platform moves anyone who has not opened in 90 days to a do-not-send list, after one last win-back message.']},
+ {t:'How to read your OpenTable cover report',tier:'Upscale',b:['Covers are seated guests, not bookings. Look at covers by source: your own website and email are free, the OpenTable network costs per cover.','Every campaign link is tagged, so the report shows which email or ad filled which table.']},
+ {t:'A promotion people can remember',tier:'Quick and casual',b:['The best casual offers fit in five words and happen on the same day each week. "Smash Tuesday" beats a different coupon every week.','Repeat it for at least eight weeks before you judge it.']},
+ {t:'Shooting food for your level',tier:'All levels',b:['Casual food looks best close, bright and messy. Fine dining needs stillness, shadow and space around a single plate.','Before a shoot, the photographer gets an upload link and a shot list from your brand book. Every photo is tagged on arrival.']},
+ {t:'Writing a menu that sells',tier:'Neighborhood',b:['Lead each dish with the ingredient guests crave, keep descriptions under twelve words, and drop dollar signs: prices read as numbers, not costs.','The menu assistant follows these rules and your brand voice when it drafts.']}
+];
+
+/* ================= state ================= */
+const S={r:'smash'};
+try{S.r=localStorage.getItem('covers-r')||'smash'}catch(err){}
+if(!R[S.r])S.r='smash';
+function reset(){const r=R[S.r];Object.assign(S,{em:{p:0,s:0,ph:r.emails[0].ph,seg:0,dev:0},gx:{f:0,l:0,ph:r.gfx[0][2],head:r.gfx[0][0],sub:r.gfx[0][1]},mn:{fix:false,add:false,dev:0,made:[],cur:-1,pick:0},ap:{},sel:null,fold:'all',aud:0,ads:false,ot:{},dns:{},chat:null,auto:{},rep:{sms:true,mail:true},out:false,rsOpen:false})}
+reset();S.tier=0;S.lesF='All';
+
+/* ================= drawings ================= */
+const BGS={smash:['#f6e7cf','#ffc22b','#f2d9b8','#e8452c','#fff3dc'],maison:['#e9e2d6','#2b1d2a','#d8d2c8','#cfd6d2','#f4efe6']};
+function art(kind,r,v=0){
+ const c=r.c,fine=r.tier===3,pal=BGS[r.id];let bg=pal[v%pal.length],g='';
+ const plate='<circle cx="60" cy="45" r="35" fill="#fbfaf7"/><circle cx="60" cy="45" r="35" fill="none" stroke="#e2dccf"/>';
+ if(kind==='burger')g=`<ellipse cx="60" cy="78" rx="44" ry="6" fill="rgba(0,0,0,.15)"/><path d="M22 60h76v6a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8z" fill="#d99a4e"/><rect x="18" y="48" width="84" height="12" rx="6" fill="#5a2e1a"/><path d="M18 48h84l-10 10-8-6-10 9-10-8-12 8-8-7-10 7z" fill="#ffc22b"/><path d="M24 50h72" stroke="#6fae45" stroke-width="3" stroke-linecap="round"/><path d="M22 47c0-20 18-28 38-28s38 8 38 28z" fill="#e0a458"/><path d="M30 34c8-9 22-12 34-11" stroke="#f2c98a" stroke-width="3" fill="none" stroke-linecap="round"/>${[[44,28],[58,25],[72,29],[64,35],[50,36]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="2" ry="1.2" fill="#fff6d8"/>`).join('')}`;
+ if(kind==='fries')g=`<ellipse cx="60" cy="80" rx="30" ry="5" fill="rgba(0,0,0,.15)"/>${[[-14,-8],[-8,4],[-2,-10],[4,3],[10,-6],[15,7]].map((p,i)=>`<rect x="${57+p[0]}" y="${20+(i%3)*4}" width="6" height="36" rx="2" fill="${i%2?'#f5b93c':'#ffd76a'}" transform="rotate(${p[1]} ${60+p[0]} 50)"/>`).join('')}<path d="M40 46h40l-5 32H45z" fill="#d62d20"/><path d="M40 46h40l-1.5 8h-37z" fill="#b3261b"/><circle cx="60" cy="65" r="6" fill="#ffc22b"/>`;
+ if(kind==='shake')g=`<ellipse cx="60" cy="82" rx="20" ry="4" fill="rgba(0,0,0,.15)"/><path d="M46 34h28l-4 46H50z" fill="#fbe9ee"/><path d="M47 44h26l-3 36H50z" fill="#f4a9bb"/><circle cx="52" cy="32" r="7" fill="#fff"/><circle cx="62" cy="28" r="8" fill="#fff"/><circle cx="70" cy="33" r="6" fill="#fff"/><rect x="66" y="6" width="3" height="30" rx="1.5" fill="#d62d20" transform="rotate(14 67 22)"/><circle cx="60" cy="19" r="3.5" fill="#d62d20"/>`;
+ if(kind==='plate1')g=plate+`<circle cx="60" cy="45" r="24" fill="none" stroke="#efe9de"/><path d="M48 50c4-10 20-10 24 0z" fill="#7a3b3b"/><ellipse cx="62" cy="43" rx="7" ry="4" fill="#8a9a86" transform="rotate(-25 62 43)"/><ellipse cx="54" cy="42" rx="5" ry="2.5" fill="#6f8569" transform="rotate(30 54 42)"/>${[0,1,2,3,4].map(i=>`<circle cx="${42+i*9}" cy="${58+(i%2)*2}" r="1.8" fill="#b89b6a"/>`).join('')}`;
+ if(kind==='plate2')g=plate+`<path d="M38 53c8 10 30 12 44 0" fill="none" stroke="#b89b6a" stroke-width="4" stroke-linecap="round"/>${[[50,40],[63,36],[74,42]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="#efe1c2"/><circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#8a9a86"/>`).join('')}`;
+ if(kind==='dessert')g=plate+`<path d="M44 53a15 15 0 0 1 30 0z" fill="#3b2420"/><path d="M51 45a10 10 0 0 1 6-6" stroke="#6b4a40" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="59" cy="36" r="2.2" fill="#b89b6a"/><ellipse cx="81" cy="52" rx="7" ry="4" fill="#f1e6d2" transform="rotate(-20 81 52)"/>`;
+ if(kind==='wine'){bg='#2b1d2a';g=`<ellipse cx="60" cy="50" rx="46" ry="34" fill="#3a2838"/><path d="M48 14h24c2 18-2 30-12 32-10-2-14-14-12-32z" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.55)"/><path d="M48.5 28h23c-.5 9-4 16-11.5 18-7.5-2-11-9-11.5-18z" fill="#8a2740"/><rect x="59" y="46" width="2" height="26" fill="rgba(255,255,255,.55)"/><ellipse cx="60" cy="74" rx="12" ry="2.5" fill="rgba(255,255,255,.45)"/>`}
+ if(kind==='interior'){bg=fine?'#2b1d2a':'#3a2a20';g=`<g ${v%2?'transform="translate(120 0) scale(-1 1)"':''}><rect x="0" y="66" width="120" height="24" fill="rgba(0,0,0,.25)"/><rect x="70" y="10" width="38" height="44" rx="2" fill="${fine?'#4a3a48':'#c7863f'}" opacity=".6"/>${[22,46].map(px=>`<line x1="${px}" y1="0" x2="${px}" y2="22" stroke="#d6c7a8"/><path d="M${px-8} 30a8 8 0 0 1 16 0z" fill="${c.b}"/><ellipse cx="${px}" cy="31" rx="10" ry="3" fill="#fff4cc" opacity=".5"/>`).join('')}<rect x="10" y="58" width="56" height="4" rx="2" fill="${fine?'#f4efe6':'#c79a6b'}"/><rect x="16" y="62" width="3" height="18" fill="#000" opacity=".4"/><rect x="57" y="62" width="3" height="18" fill="#000" opacity=".4"/></g>`}
+ if(kind==='exterior'){const night=v%2;bg=night?'#1f2a44':(fine?'#cfd6d2':'#9fd3e6');g=`<rect x="14" y="20" width="92" height="70" fill="${fine?'#efe9de':'#f6e7cf'}"/><rect x="14" y="20" width="92" height="6" fill="rgba(0,0,0,.1)"/>${fine?`<rect x="14" y="30" width="92" height="12" fill="${c.a}"/><text x="60" y="39.5" text-anchor="middle" style="font:600 8px 'Cormorant Garamond',serif;fill:#f4efe6">MAISON LUMIÈRE</text>`:Array.from({length:8},(_,i)=>`<path d="M${14+i*11.5} 30h11.5v12a5.75 5.75 0 0 1-11.5 0z" fill="${i%2?'#fff':c.a}"/>`).join('')}<rect x="24" y="52" width="30" height="38" fill="${night?'#ffd76a':'#2a3a40'}" opacity="${night?.9:.75}"/><rect x="66" y="52" width="26" height="38" fill="${fine?'#2b1d2a':c.a}"/><circle cx="87" cy="72" r="1.5" fill="#fff"/>${night?'<rect x="14" y="20" width="92" height="70" fill="#101830" opacity=".35"/>':''}`}
+ if(kind==='chef')g=`<path d="M30 90c2-22 14-32 30-32s28 10 30 32z" fill="#fbfaf7"/><path d="M60 58v32" stroke="#e2dccf"/><circle cx="60" cy="44" r="13" fill="${v%2?'#8d5a3c':'#c98f6a'}"/><path d="M45 32c-6-10 6-18 15-12 9-6 21 2 15 12z" fill="#fff"/><rect x="47" y="28" width="26" height="6" fill="#fff"/><path d="M47 34h26" stroke="#e2dccf"/>`;
+ return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="90" fill="${bg}"/>${g}</svg>`;
+}
+const pic=(r,i)=>art(r.photos[i][0],r,r.photos[i][1]);
+const folderName=(r,k)=>r.folders.find(f=>f[0]===k)[1];
+
+/* ================= helpers ================= */
+const PAL=['#0071e3','#1f8a4c','#7c5cd6','#b85f00','#c9366f','#0a7f90'];
+const head=(t,sub,acts='')=>`<header class="ph"><div><div class="kick"><span class="ic">${ico(S.v==='automations'?'auto':S.v)}</span>${SEC[S.v][1]?SEC[S.v][1]+' · ':''}${S.v==='bookings'?R[S.r].book.nav:TITLES[S.v]}</div><h1>${t}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div>${acts?`<div class="acts">${acts}</div>`:''}</header>`;
+const st=(t,k='mute')=>`<span class="st ${k}">${t}</span>`;
+const kpi=(l,v,d,up,i=0)=>`<div class="card kpi" style="--c:${PAL[i%6]}"><div class="lbl">${l}</div><div class="big">${v}</div><div class="${up?'up':'lbl'}">${up?'▲ ':''}${d}</div></div>`;
+const ck=(ok,t,btn='')=>`<li class="ck ${ok?'ok':'no'}">${ico(ok?'check':'warn')}<span>${t}</span>${btn}</li>`;
+const seg=(act,items,cur,label)=>`<div class="seg" role="group" aria-label="${label}">${items.map((t,i)=>`<button data-act="${act}" data-i="${i}" aria-pressed="${i===cur}">${t}</button>`).join('')}</div>`;
+const bars=rows=>{const mx=Math.max(...rows.map(v=>v[1]));return `<div class="bars">${rows.map((v,i)=>`<div class="bar"><span>${v[0]}</span><div class="track"><i style="--c:${PAL[i%6]};width:${v[1]/mx*100}%"></i></div><b>${fmt(v[1])}</b></div>`).join('')}</div>`};
+function kpis(r){const p=r.rep;return [['People reached',fmt(p.reach),p.reachChg+'% vs Oct',1],[p.guestsLabel,fmt(p.guests),p.guestsChg+'% vs Oct',1],['Emails opened',p.open+'%',p.openChg+' pts vs Oct',1],['Sales from marketing',money(p.guests*p.avg),'at $'+p.avg.toFixed(p.avg%1?2:0)+' average check',0]].map((k,i)=>kpi(...k,i)).join('')}
+const dow=d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][(d+1)%7];
+const evk=s=>({'Scheduled':'acc','Needs approval':'warn'}[s]||'mute');
+const pending=r=>r.approvals.filter((a,i)=>!S.ap[i]).length;
+let tt;function toast(t,sub){const el=$('#toast');el.innerHTML=x(t)+(sub?`<small>${x(sub)}</small>`:'');el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3200)}
+const DEMO='Demo only. Nothing was actually sent.';
+function modal(html){$('#mbox').innerHTML=html;$('#modal').hidden=false}
+function closeModal(){$('#modal').hidden=true}
+
+/* ================= sidebar ================= */
+const NAV=[['',[['home','Home'],['manager','Marketing manager'],['automations','Automations','auto']]],['Brand',[['brand','Brand book'],['photos','Photo library']]],['Create',[['email','Emails'],['design','Graphics and posts'],['menu','Menus']]],['Grow',[['plan','Campaigns'],['audience','Audience'],['ads','Meta ads'],['bookings',''],['outreach','PR and influencers']]],['Results',[['reports','Reports']]],['Learn',[['learn','Education']]]];
+const GC={'':'#0071e3',Brand:'#7c5cd6',Create:'#c9366f',Grow:'#1f8a4c',Results:'#b85f00',Learn:'#0a7f90'},SEC={connections:['#6e6e73',''],how:['#6e6e73','']};NAV.forEach(g=>g[1].forEach(i=>SEC[i[0]]=[GC[g[0]],g[0]]));
+const TITLES={home:'Home',manager:'Marketing manager',automations:'Automations',brand:'Brand book',photos:'Photo library',email:'Emails',design:'Graphics and posts',menu:'Menus',plan:'Campaigns',audience:'Audience',ads:'Meta ads',bookings:'',outreach:'PR and influencers',reports:'Reports',learn:'Education',connections:'Connections',how:'How we work'};
+function avatar(r){return `<span class="av" style="background:${r.c.ink};color:${r.tier===3?r.c.paper:r.c.b};font-family:${r.font}">${r.short}</span>`}
+function renderSide(){
+ const r=R[S.r],n=pending(r);
+ const item=(id,label,ic)=>`<a class="ni${S.v===id?' on':''}" style="--c:${SEC[id][0]}" href="#${id}"${S.v===id?' aria-current="page"':''}><span class="ic">${ico(ic||id)}</span><span>${id==='bookings'?r.book.nav:label}</span>${id==='home'&&n?`<b class="bd">${n}</b>`:''}</a>`;
+ $('#side').innerHTML=`<a class="logo" href="#home"><i></i>Covers</a>
+ <button class="rs" data-act="rsmenu" aria-expanded="${S.rsOpen}">${avatar(r)}<span class="rsn"><b>${x(r.name)}</b><small>${r.tierName}</small></span>${ico('chev')}</button>
+ ${S.rsOpen?`<div class="rsm">${Object.values(R).map(q=>`<button data-act="pick" data-r="${q.id}">${avatar(q)}<span class="rsn"><b>${x(q.name)}</b><small>${q.tierName}</small></span>${q.id===S.r?`<span class="tick">${ico('check')}</span>`:''}</button>`).join('')}</div>`:''}
+ <nav>${NAV.map(g=>(g[0]?`<div class="ng" style="--c:${GC[g[0]]}">${g[0]}</div>`:'<div style="height:10px"></div>')+g[1].map(i=>item(i[0],i[1],i[2])).join('')).join('')}</nav>
+ <div class="sfoot">${item('connections','Connections')}${item('how','How we work')}<div class="demo">Demo with sample data. “Covers” is a working name.</div></div>`;
+}
+
+/* ================= screens ================= */
+function renderHome(){
+ const r=R[S.r],hr=new Date().getHours(),gr=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+ const up=r.plan.cal.filter(c=>c[0]>=7).slice(0,4),n=pending(r),on=r.autos.filter((a,i)=>S.auto[i]??a[3]).length;
+ return head(gr+'.',`Monday, December 7 · Here is where ${x(r.name)} stands.`,`<a class="btn sec" href="#reports">November report</a><a class="btn" href="#email">New email</a>`)+`
+ <div class="grid g4">${kpis(r)}</div>
+ <div class="hl mt"><h3>November highlights</h3>${[['ads',`For every $1 spent on Meta ads, you made $${(r.rep.adRes*r.rep.avg/r.rep.adSpend).toFixed(2)}`],...r.rep.hi].map((h,i)=>`<div><span class="ic" style="--c:${PAL[[0,2,4][i]]}">${ico(h[0])}</span><span>${h[1]}</span></div>`).join('')}</div>
+ <div class="grid gs mt">
+  <div class="card"><div class="ch"><h3>Waiting for your OK</h3>${st(n?n+' to review':'All approved',n?'warn':'good')}</div>
+   ${r.approvals.map((a,i)=>`<div class="rowi apr"><span class="th">${pic(r,a.ph)}</span><span class="tx"><b>${a.t}</b><span>${a.m}</span></span>${S.ap[i]?st('Approved','good'):`<a class="btn sec sm" href="#${a.to}">Review</a><button class="btn sm" data-act="approve" data-i="${i}">Approve</button>`}</div>`).join('')}
+  </div>
+  <div class="card"><div class="ch"><h3>From your marketing manager</h3>${AI('AI')}</div>
+   <ul class="plain">${r.mgr.brief.map(b=>`<li class="ck ai2">${ico('manager')}<span>${b}</span></li>`).join('')}</ul>
+   <a class="btn sec sm" href="#manager" style="margin-top:10px">Ask a question</a></div>
+ </div>
+ <div class="grid g2 mt">
+  <div class="card"><div class="ch"><h3>Coming up</h3><a href="#plan" class="small">Open calendar</a></div>
+   ${up.map(c=>`<div class="rowi"><span style="width:44px;text-align:center;line-height:1.1"><b style="font-size:19px">${c[0]}</b><br><span class="small">${dow(c[0])}</span></span><span class="tx"><b>${c[1]}</b><span>${c[2]}</span></span>${st(c[3],evk(c[3]))}</div>`).join('')}</div>
+  <div class="card"><div class="ch"><h3>Running on its own</h3><a href="#automations" class="small">${on} automations on</a></div>
+   ${r.autos.slice(0,4).map(a=>`<div class="rowi"><span style="color:var(--good)">${ico('auto')}</span><span class="tx"><b>${a[0]}</b><span>${a[2]}</span></span></div>`).join('')}</div>
+ </div>`;
+}
+
+function renderManager(){
+ const r=R[S.r];if(!S.chat)S.chat=[{w:'m',t:r.mgr.hello}];
+ return head('Marketing manager','An AI manager that watches the numbers and the guest list every day, and tells you what matters.')+`
+ <div class="grid gs" style="align-items:start">
+  <div class="card"><div class="msgs" id="msgs">${S.chat.map(m=>`<div class="msg ${m.w}">${m.t}</div>`).join('')}</div>
+   <div class="chips" style="margin-top:14px">${r.mgr.qa.map((q,i)=>`<button class="chip" data-act="ask" data-i="${i}">${q[0]}</button>`).join('')}</div>
+   <form class="ask" id="askf"><input class="in" id="askin" placeholder="Ask about your marketing" aria-label="Ask the marketing manager" autocomplete="off"><button class="btn">Ask</button></form></div>
+  <div class="card"><h3>What it did this week</h3><ul class="plain log" style="margin-top:6px">${r.mgr.log.map(l=>`<li><small>${l[0]}</small><span>${l[1]}</span></li>`).join('')}</ul></div>
+ </div>`;
+}
+
+function renderAutomations(){
+ const r=R[S.r];
+ return head('Automations','The routine agency work that now runs by itself. Switch any of it off at any time.')+`
+ <div class="grid g2">${r.autos.map((a,i)=>{const on=S.auto[i]??a[3];return `<div class="card" style="display:flex;gap:14px;align-items:flex-start"><div style="flex:1"><h3>${a[0]}</h3><p class="mute" style="margin:4px 0 10px">${a[1]}</p>${on?st(a[3]?a[2]:'On from today','good'):st('Off')}</div><button class="sw" role="switch" aria-checked="${!!on}" aria-label="${x(a[0])}" data-act="auto" data-i="${i}"></button></div>`}).join('')}</div>`;
+}
+
+function renderBrand(){
+ const r=R[S.r],c=r.c,f=r.tier===3,it=f?'font-style:italic;font-weight:500;':'';
+ return head('Brand book','The one guide every email, post, menu and ad is made from.',st('Version 2 · updated Nov 2026'))+`
+ <div class="bhero" style="background:${c.paper};color:${c.ink}">
+  <div><div style="font-family:${r.font};font-size:clamp(44px,7vw,84px);line-height:.95;${it}color:${f?c.ink:c.a}">${r.wordmark}</div>
+   <p style="margin-top:14px;font-family:${r.body};font-size:16px;max-width:30em;opacity:.85">${r.enhance}</p></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+   <div style="aspect-ratio:1;border-radius:16px;background:${c.ink};display:flex;align-items:center;justify-content:center;font-family:${r.font};font-size:30px;${it}color:${f?c.paper:c.b}">${r.short}</div>
+   <div class="fill" style="aspect-ratio:1;border-radius:16px;overflow:hidden">${pic(r,0)}</div></div>
+ </div>
+ <div class="usedby"><span class="small">Used automatically by</span><a class="st acc" href="#email">Emails</a><a class="st acc" href="#design">Graphics</a><a class="st acc" href="#menu">Menus</a><a class="st acc" href="#ads">Ads</a><a class="st acc" href="#outreach">PR</a></div>
+ <div class="grid g2 mt">
+  <div class="card"><h3>Colour</h3><div class="swatches" style="margin-top:12px">${r.colors.map(s=>`<div class="swatch"><i style="background:${s[1]}"></i><div><b>${s[0]}</b><br><code>${s[1]}</code><br><span class="mute">${s[2]}</span></div></div>`).join('')}</div></div>
+  <div class="card"><h3>Type</h3>
+   <div style="font-family:${r.font};font-size:42px;line-height:1.05;margin-top:12px;${it}">${f?'Winter, in nine courses':'TWO BURGERS. $15.'}</div>
+   <div class="small" style="margin-top:4px">Headlines · ${f?'Cormorant Garamond':'Anton'}</div>
+   <p style="font-family:${r.body};margin-top:14px;font-size:16px">${f?'A slow dinner built around the season. Nine courses, optional pairings, about three hours.':'Smashed thin, crispy edges, double cheese, house sauce on a toasted potato bun.'}</p>
+   <div class="small" style="margin-top:4px">Body · ${f?'Jost':'Inter'}</div></div>
+  <div class="card"><h3>Voice</h3><div class="chips" style="margin-top:10px">${r.words.map(w=>`<span style="font-size:13px">${w}</span>`).join('')}</div>
+   <div class="say"><div><b style="color:var(--good)">We say</b>${r.doSay}</div><div><b style="color:var(--bad)">We never say</b>${r.dontSay}</div></div></div>
+  <div class="card"><h3>Photography</h3><ul class="plain" style="margin-top:6px">${r.photoRules.map(t=>ck(1,t)).join('')}</ul></div>
+ </div>`;
+}
+
+function renderPhotos(){
+ const r=R[S.r],total=r.folders.reduce((a,f)=>a+f[2],0);
+ const tabs=[['all','All',total],...r.folders];
+ const list=r.photos.map((p,i)=>[p,i]).filter(v=>S.fold==='all'||v[0][2]===S.fold);
+ return head('Photo library','Photographers upload through a link. Every photo is sorted and tagged the moment it arrives.',`<button class="btn" data-act="uplink">Send upload link</button>`)+`
+ <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="color:var(--good)">${ico('auto')}</span><span style="flex:1;min-width:200px"><b>${r.shoot}: ${r.shootN} photos sorted automatically</b><br><span class="small">No one had to rename or file anything. Emails and graphics pick from here.</span></span>${AI('Tagged by AI')}</div>
+ <div class="mt"><div class="seg" role="group" aria-label="Folder">${tabs.map(t=>`<button data-act="fold" data-k="${t[0]}" aria-pressed="${S.fold===t[0]}">${t[1]} <span class="mute">${t[2]}</span></button>`).join('')}</div></div>
+ <div class="pgrid">${list.map(v=>`<button class="pt" data-act="photo" data-i="${v[1]}" aria-label="Open photo"><span class="im">${pic(r,v[1])}</span><span class="ptm"><b>${folderName(r,v[0][2])}</b><span class="chips">${v[0][3].map(t=>`<span>${t}</span>`).join('')}</span></span></button>`).join('')}</div>
+ <p class="small mt">Showing the newest photos in this folder.</p>`;
+}
+
+function emailHTML(r,pr,ph){
+ const c=r.c,f=r.tier===3,it=f?'font-style:italic;font-weight:500;':'';
+ return `<div class="emb" style="background:${c.paper};color:${c.ink};font-family:${r.body}">
+  <div style="font-family:${r.font};font-size:20px;${it}color:${f?c.ink:c.a}">${r.wordmark}</div>
+  <div class="emi">${pic(r,ph)}</div>
+  <div style="font-family:${r.font};font-size:${f?'40px':'46px'};line-height:1;${it}">${pr.head}</div>
+  <p style="margin:12px auto 20px;max-width:26em;font-size:16px">${pr.body}</p>
+  <span class="emc" style="border-radius:${f?0:99}px;background:${f?c.ink:c.a};color:${f?c.paper:'#fff'};${f?'letter-spacing:.04em;font-size:14px':''}">${pr.btn}</span>
+  <div style="margin-top:24px;font-size:12px;opacity:.6">${x(r.name)} · ${r.city} · Unsubscribe</div></div>`;
+}
+function renderEmail(){
+ const r=R[S.r],e=S.em,pr=r.emails[e.p],to=r.sendTo[e.seg],dns=r.rep.list.total-r.rep.list.active;
+ return head('Email creator','Pick an idea. The email is written and designed from the brand book, with a photo from the latest shoot.',`<button class="btn sec" data-act="emtest">Send me a test</button><button class="btn" data-act="emsend">Send for approval</button>`)+`
+ <div class="grid gc">
+  <div class="grid">
+   <div class="card"><span class="fl">What is this email about?</span>
+    ${r.emails.map((m,i)=>`<button class="opt" data-act="empre" data-i="${i}" aria-pressed="${i===e.p}"><span><b>${m.n}</b><small>${m.brief}</small></span></button>`).join('')}
+    <div class="chips" style="margin-top:12px"><span>Brand book v2</span><span>Voice: ${r.words.join(', ').toLowerCase()}</span></div></div>
+   <div class="card"><span class="fl">Photo, from the library</span>
+    <div class="strip">${r.photos.slice(0,8).map((p,i)=>`<button data-act="emph" data-i="${i}" aria-pressed="${i===e.ph}" aria-label="Use photo ${i+1}" class="fill">${pic(r,i)}</button>`).join('')}</div></div>
+   <div class="card"><label class="fl" for="emseg">Send to</label>
+    <select class="in" id="emseg">${r.sendTo.map((s,i)=>`<option value="${i}"${i===e.seg?' selected':''}>${s[0]} (${fmt(s[1])})</option>`).join('')}</select>
+    <span class="fl">When</span><div class="rowi" style="margin-top:0"><span class="tx"><b>${r.sendAt}</b><span>The time this group opens most</span></span></div></div>
+  </div>
+  <div class="grid">
+   <div class="stage">
+    <div class="bar2">${AI('Written from the brand book')}${seg('emdev',['Desktop','Phone'],e.dev,'Preview size')}</div>
+    <div class="emw" style="max-width:${e.dev?340:600}px"><div class="emh"><span>Subject</span><b>${pr.subj[e.s]}</b></div>${emailHTML(r,pr,e.ph)}</div>
+   </div>
+   <div class="grid g2">
+    <div class="card"><span class="fl">Subject line</span>${pr.subj.map((s,i)=>`<button class="opt" data-act="emsubj" data-i="${i}" aria-pressed="${i===e.s}">${s}</button>`).join('')}</div>
+    <div class="card"><span class="fl">Checked before it goes out</span><ul class="plain">
+     ${ck(1,'Matches the brand voice')}${ck(1,'Photo is from the library')}${ck(1,`Goes to ${fmt(to[1])} people`)}${ck(1,`${fmt(dns)} on do-not-send are skipped`)}</ul></div>
+   </div>
+  </div>
+ </div>`;
+}
+
+function gfx(r,o){
+ const c=r.c,f=r.tier===3,ar=['1/1','9/16','4/5'][o.f],it=f?'font-style:italic;font-weight:500;':'';
+ const hs=`font-family:${r.font};${it}line-height:.98`,H=x(o.head),B=x(o.sub);
+ const wm=`<div class="gw" style="font-family:${r.font};${f?'font-style:italic;':''}">${r.wordmark}</div>`,im=pic(r,o.ph);
+ let inner;
+ if(o.l===0)inner=`<div class="gph" style="inset:0">${im}</div><div class="gsh"></div><div class="gtx" style="inset:auto 0 0 0;color:#fff">${wm}<div class="gh" style="${hs}">${H}</div><div class="gsb" style="font-family:${r.body}">${B}</div></div>`;
+ else if(o.l===1)inner=`<div class="gph" style="inset:0 0 40% 0">${im}</div><div class="gtx" style="inset:60% 0 0 0;background:${f?c.ink:c.a};color:${f?c.paper:'#fff'};justify-content:center">${wm}<div class="gh" style="${hs};font-size:11cqw">${H}</div><div class="gsb" style="font-family:${r.body}">${B}</div></div>`;
+ else inner=`<div class="gtx" style="inset:0;background:${c.paper};color:${f?c.ink:c.a};justify-content:center;align-items:center;text-align:center;gap:4cqw">${wm}<div class="gh" style="${hs};font-size:16cqw">${H}</div><div class="gsb" style="font-family:${r.body};color:${c.ink}">${B}</div></div>`;
+ return `<div class="cv" style="aspect-ratio:${ar}">${inner}</div>`;
+}
+function renderDesign(){
+ const r=R[S.r],g=S.gx;
+ return head('Graphic creator','Posts, stories and flyers in the restaurant’s own look. Type a headline and watch it change.',`<button class="btn sec" data-act="gxsave">Save to library</button><button class="btn" data-act="gxsend">Send for approval</button>`)+`
+ <div class="grid gc">
+  <div class="grid">
+   <div class="card"><span class="fl">Start from an idea</span><div class="chips">${r.gfx.map((p,i)=>`<button class="chip" data-act="gxpre" data-i="${i}">${x(p[0])}</button>`).join('')}</div>
+    <label class="fl" for="gx-head">Headline</label><input class="in" id="gx-head" value="${x(g.head)}" maxlength="40">
+    <label class="fl" for="gx-sub">Second line</label><input class="in" id="gx-sub" value="${x(g.sub)}" maxlength="70"></div>
+   <div class="card"><span class="fl">Layout</span><div class="lay">${[0,1,2].map(l=>`<button data-act="gxlay" data-i="${l}" aria-pressed="${l===g.l}" aria-label="Layout ${l+1}">${gfx(r,{...g,f:0,l})}</button>`).join('')}</div>
+    <span class="fl">Photo, from the library</span><div class="strip">${r.photos.slice(0,8).map((p,i)=>`<button data-act="gxph" data-i="${i}" aria-pressed="${i===g.ph}" aria-label="Use photo ${i+1}" class="fill">${pic(r,i)}</button>`).join('')}</div></div>
+  </div>
+  <div class="stage">
+   <div class="bar2">${AI('Styled from the brand book')}${seg('gxfmt',['Post','Story','Flyer'],g.f,'Format')}</div>
+   <div id="gxprev" style="width:100%;max-width:${[440,290,400][g.f]}px">${gfx(r,g)}</div>
+   <p class="small">${['Instagram and Facebook post, 1080 × 1080','Instagram story, 1080 × 1920','Printed flyer or table card, 4 × 5 in'][g.f]}</p>
+  </div>
+ </div>`;
+}
+
+function menuHTML(r){
+ const nw=S.mn.cur>=0?r.menu.news[S.mn.cur]:null,m=nw?{...r.menu,...nw}:r.menu,c=r.c,f=r.tier===3,s=S.mn;
+ const secs=m.secs.map((sec,si)=>{const items=sec[1].map(i=>i.slice());if(!nw&&s.add&&si===m.addTo)items.push([...m.add,0,1]);return [sec[0],items]});
+ const item=i=>{const flag=i[3]&&!s.fix,desc=i[3]&&s.fix?m.fix:i[1];
+  return f?`<div class="mi${flag?' flag':''}${i[4]?' new':''}" style="display:block;text-align:center"><div style="font-family:${r.font};font-size:22px;line-height:1.2">${i[0]}</div><div style="font-size:14px;opacity:.75">${desc}${i[2]?` · ${i[2]}`:''}</div></div>`
+  :`<div class="mi${flag?' flag':''}${i[4]?' new':''}"><b style="font-family:${r.font};font-size:19px;letter-spacing:.01em;font-weight:400">${i[0].toUpperCase()}</b><b style="font-family:${r.font};font-size:19px;font-weight:400;color:${c.a}">${i[2]}</b><span style="grid-column:1/-1;font-size:14px;opacity:.8">${desc}</span></div>`};
+ return `<div class="paper" style="background:${c.paper};color:${c.ink};font-family:${r.body};max-width:${s.dev?340:560}px">
+  <div style="text-align:center;font-family:${r.font};font-size:${f?'22px':'34px'};${f?'font-style:italic;':''}color:${f?c.ink:c.a};line-height:1">${r.wordmark}</div>
+  ${f?`<div style="text-align:center;font-family:${r.font};font-style:italic;font-size:50px;line-height:1.1;margin-top:10px">${m.title}</div>`:nw?`<div style="text-align:center;font-family:${r.font};font-size:22px;letter-spacing:.04em;margin-top:8px">${m.title.toUpperCase()}</div>`:''}
+  ${secs.map(sec=>`<div style="margin-top:22px">${f?`<div style="text-align:center;font-size:14px;letter-spacing:.06em;border-top:1px solid ${c.b};padding-top:14px;margin-bottom:6px">${sec[0]}</div>`:`<div style="font-family:${r.font};font-size:24px;border-bottom:4px solid ${c.b};padding:0 8px 2px;margin-bottom:6px">${sec[0].toUpperCase()}</div>`}${sec[1].map(item).join('')}</div>`).join('')}
+ </div>`;
+}
+function renderMenu(){
+ const r=R[S.r],m=r.menu,s=S.mn,nw=s.cur>=0?m.news[s.cur]:null,ok=nw||s.fix;
+ const n=nw?nw.secs.reduce((a,c)=>a+c[1].length,0):0;
+ return head('Menu creator','A menu assistant that knows this restaurant’s rules. It writes new menus from rough notes, flags what breaks the rules and fixes it in one click.',`<button class="btn sec" data-act="mnpdf">Get print file</button><button class="btn" data-act="mnsend">Send for approval</button>`)+`
+ <div class="mbar"><span class="lbl">Your menus</span>${seg('mnsel',[m.main,...s.made.map(i=>m.news[i].name+' · draft')],s.cur<0?0:s.made.indexOf(s.cur)+1,'Your menus')}<button class="btn sm" data-act="mnnew" style="margin-left:auto">+ New menu</button></div>
+ <div class="grid gc">
+  <div class="grid">
+   <div class="card"><div class="ch"><h3>Menu assistant</h3>${AI('AI')}</div>
+    ${nw?`<div class="rowi" style="align-items:flex-start;margin-top:0"><span style="color:var(--good)">${ico('check')}</span><span class="tx"><b>Written from your notes</b><span>${n} items for ${nw.when}, in the ${r.words.join(', ').toLowerCase()} voice of ${x(r.name.replace(/\.$/,""))}.</span></span></div>
+    <div class="rowi" style="align-items:flex-start"><span style="color:var(--acc)">${ico('manager')}</span><span class="tx"><b>What you gave it</b><span style="font-style:italic">“${nw.notes}”</span></span></div>
+    <button class="btn sec sm" data-act="mnnew" style="margin-top:10px">Make another menu</button>`
+    :`<div class="rowi" style="align-items:flex-start;margin-top:0"><span style="color:${s.fix?'var(--good)':'var(--warn)'}">${ico(s.fix?'check':'warn')}</span><span class="tx"><b>${s.fix?'Fixed':'One item breaks a rule'}</b><span>${s.fix?`Now reads: "${m.fix}"`:m.flagWhy}</span>${s.fix?'':`<br><span style="font-size:14px;color:var(--ink)">Suggested: "${m.fix}"</span><br><button class="btn sm" data-act="mnfix" style="margin-top:8px">Apply fix</button>`}</span></div>
+    <div class="rowi" style="align-items:flex-start"><span style="color:${s.add?'var(--good)':'var(--acc)'}">${ico(s.add?'check':'manager')}</span><span class="tx"><b>${s.add?'Added to the menu':'Seasonal idea'}</b><span>${s.add?`${m.add[0]}: ${m.add[1]}`:m.addWhy}</span>${s.add?'':`<br><button class="btn sec sm" data-act="mnadd" style="margin-top:8px">Add "${m.add[0]}"</button>`}</span></div>`}</div>
+   <div class="card"><h3>Rules for this menu</h3><p class="small" style="margin:2px 0 6px">From the brand book and the ${r.tierName.toLowerCase()} playbook</p><ul class="plain">${m.rules.map((t,i)=>ck(ok||i!==m.broken,t)).join('')}</ul></div>
+  </div>
+  <div class="stage"><div class="bar2">${st(ok?'All rules pass':'1 rule to fix',ok?'good':'warn')}${seg('mndev',['Print','Phone (QR)'],s.dev,'Menu format')}</div>${menuHTML(r)}</div>
+ </div>`;
+}
+function newMenuModal(){
+ const r=R[S.r],m=r.menu,k=S.mn.pick;
+ modal(`<h2>New menu</h2><p class="mute" style="margin-top:6px">Say what it is for and paste rough notes. The assistant writes it in ${x(r.name)}’s voice, fonts and colours.</p>
+ <span class="fl" style="margin-top:16px">1. What is it for?</span>
+ ${m.news.map((q,i)=>`<button class="opt" style="background:var(--tile)" data-act="mnpick" data-i="${i}" aria-pressed="${i===k}"><span><b>${q.name}</b><small>${q.when}</small></span></button>`).join('')}
+ <label class="fl" for="mnotes">2. Rough notes, typed or pasted</label>
+ <textarea class="in" id="mnotes" rows="4" style="font-size:15px;resize:vertical">${m.news[k].notes}</textarea>
+ <p class="small" style="margin-top:6px">Sample notes. In the live platform you could also upload a photo or PDF of an old menu.</p>
+ <ul class="plain" style="margin-top:8px">${ck(1,'Follows the '+m.rules.length+' menu rules from the brand book')}${ck(1,'Makes the print file and the phone (QR) version together')}</ul>
+ <div class="acts" style="margin-top:16px;justify-content:flex-end"><button class="btn sec" data-act="close">Cancel</button><button class="btn" data-act="mngo">Write my menu</button></div>`);
+}
+
+function renderPlan(){
+ const r=R[S.r],pl=r.plan,c=r.c,f=r.tier===3;
+ if(S.sel==null)S.sel=Math.max(0,pl.cal.findIndex(v=>v[3]==='Needs approval'));
+ const ev=pl.cal[S.sel],cells=[];
+ for(let i=0;i<35;i++){const d=i-1;if(d<1||d>31){cells.push('<div class="dc off"></div>');continue}
+  cells.push(`<div class="dc${d===7?' today':''}"><span class="dn">${d}</span>${pl.cal.map((v,j)=>v[0]===d?`<button class="evb ${evk(v[3])}${j===S.sel?' sel':''}" data-act="ev" data-i="${j}"><span>${v[1]}</span></button>`:'').join('')}</div>`)}
+ return head('Campaigns','December’s plan, built for this restaurant’s level. Nothing goes out without an OK.',st(r.tierName,'acc'))+`
+ <div class="card"><div class="grid g2" style="align-items:center"><div><h3>The approach for ${x(r.name)}</h3><p class="mute" style="margin-top:6px">${pl.approach}</p></div>
+  <div><div class="scale" aria-hidden="true"><b style="left:${8+r.tier*28}%"></b></div><div class="ticks"><span>Promotion led</span><span>Brand led</span></div></div></div></div>
+ <div class="grid gs mt" style="align-items:start">
+  <div class="card"><div class="ch"><h3>December 2026</h3><span class="chips"><span style="color:var(--warn)">Needs approval</span><span style="color:var(--acc)">Scheduled</span><span style="color:var(--mute)">Sent or draft</span></span></div>
+   <div class="calg">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dw">${d}</div>`).join('')}${cells.join('')}</div>
+   <div class="evl">${pl.cal.map((v,j)=>`<button data-act="ev" data-i="${j}" style="${j===S.sel?'box-shadow:0 0 0 2px var(--acc)':''}"><span class="d">${v[0]}<small>${dow(v[0])}</small></span><b style="font-size:14px">${v[1]}</b>${st(v[3],evk(v[3]))}</button>`).join('')}</div></div>
+  <div class="grid">
+   <div class="card"><div class="ch"><span class="small">${dow(ev[0])}, December ${ev[0]}</span>${st(ev[3],evk(ev[3]))}</div><h3>${ev[1]}</h3>
+    <div class="chips" style="margin:10px 0">${ev[2].split(', ').map(t=>`<span>${t}</span>`).join('')}</div>
+    <ul class="plain">${ck(1,'Audience: '+ev[5])}${ck(1,ev[4])}</ul>
+    ${ev[3]==='Needs approval'?`<a class="btn sm" href="#${ev[2].includes('mail')?'email':'design'}" style="margin-top:8px">Review the draft</a>`:''}</div>
+   <div class="card"><h3>${pl.promoT}</h3>${pl.promos.map((p,i)=>`<div class="promo" style="margin-top:10px;background:${i===0?(f?c.ink:c.a):c.paper};color:${i===0?(f?c.paper:'#fff'):c.ink}"><div style="font-family:${r.font};font-size:26px;line-height:1.05;${f?'font-style:italic':''}">${p[0]}</div><div style="font-family:${r.body}">${p[1]}</div><div style="font-family:${r.body};font-size:13px;opacity:.75">${p[2]}</div></div>`).join('')}</div>
+   <div class="card"><h3>What we avoid here</h3><ul class="plain" style="margin-top:6px">${pl.avoid.map(t=>`<li class="ck no">${ico('warn')}<span>${t}</span></li>`).join('')}</ul></div>
+  </div>
+ </div>`;
+}
+
+function renderAudience(){
+ const r=R[S.r],l=r.rep.list,dns=l.total-l.active,hl=Math.round(l.active/l.total*100);
+ let body;
+ if(S.aud===0)body=`<div class="grid gs" style="align-items:start">
+  <div class="card"><h3>Groups</h3><p class="small">Built automatically from visits and orders</p><div class="scroll"><table class="tbl" style="margin-top:6px"><thead><tr><th>Group</th><th class="hid">Who is in it</th><th class="r">People</th><th></th></tr></thead><tbody>${r.segs.map(s=>`<tr><td><b>${s[0]}</b></td><td class="mute hid">${s[1]}</td><td class="r">${fmt(s[2])}</td><td class="r"><a class="btn sec sm" href="#email">Email</a></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><h3>Where guests come from</h3><p class="small">One list, joined from every system</p>${bars(r.sources)}</div></div>`;
+ else if(S.aud===1)body=`<div class="grid gs" style="align-items:start">
+  <div class="card"><div class="ch"><h3>Moved this month</h3>${AI('Automatic')}</div><div class="scroll"><table class="tbl"><thead><tr><th>Guest</th><th>Last opened</th><th class="hid">Why</th><th></th></tr></thead><tbody>${r.dns.map((d,i)=>`<tr><td>${d[0]}</td><td class="nowrap">${d[1]}</td><td class="mute hid">No opens in 90 days</td><td class="r">${S.dns[i]?st('Restored','good'):`<button class="btn sec sm" data-act="restore" data-i="${i}">Restore</button>`}</td></tr>`).join('')}</tbody></table></div><p class="small" style="margin-top:8px">5 of ${fmt(l.moved)} shown</p></div>
+  <div class="card"><h3>How the cleanup works</h3><ul class="plain" style="margin-top:6px">${ck(1,'<b>90 days without an open.</b> The guest is flagged.')}${ck(1,'<b>One last message.</b> A win-back email, written in your voice.')}${ck(1,'<b>Still no open.</b> They move to do-not-send. Nothing is deleted.')}</ul>
+   <p class="mute" style="margin-top:10px">Inbox providers punish senders who keep mailing people who never open. This keeps your emails landing in the inbox.</p></div></div>`;
+ else body=`<div class="card"><h3>Sent in November</h3><div class="scroll"><table class="tbl" style="margin-top:6px"><thead><tr><th>Email</th><th>Date</th><th class="r">Sent</th><th style="width:22%" class="hid"></th><th class="r">Opened</th><th class="r">Clicked</th></tr></thead><tbody>${r.sends.map(s=>`<tr><td><b>${s[0]}</b></td><td class="nowrap">${s[1]}</td><td class="r">${fmt(s[2])}</td><td class="hid"><div class="track"><i style="width:${s[3]}%"></i></div></td><td class="r">${s[3].toFixed(1)}%</td><td class="r">${s[4].toFixed(1)}%</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="grid g3 mt">${kpi('Inbox reputation','High','checked daily',0)}${kpi('Bounced','0.4%','well under the 2% limit',0)}${kpi('Marked as spam','0.02%','well under the 0.1% limit',0)}</div>`;
+ return head('Audience','Every guest in one list, cleaned and grouped for you. This is also where email is sent from.',`<a class="btn" href="#email">New email</a>`)+`
+ <div class="grid g4">${kpi('Guests on the list',fmt(l.total),'from '+r.sources.length+' systems',0)}${kpi('Active',fmt(l.active),hl+'% of the list',0)}${kpi('Do not send',fmt(dns),fmt(l.moved)+' moved in November',0)}${kpi('Emails opened',r.rep.open+'%',r.rep.openChg+' pts vs Oct',1)}</div>
+ <div class="mt" style="margin-bottom:16px">${seg('aud',['Groups','Do not send','Sent emails'],S.aud,'Audience view')}</div>${body}`;
+}
+
+function renderAds(){
+ const r=R[S.r],a=r.ads;
+ return head('Meta ads','Facebook and Instagram ads, watched every day and tuned for this restaurant’s goal.',st(a.goal,'acc'))+`
+ <div class="grid g4">${a.k.map(k=>kpi(k[0],k[1],k[2],0)).join('')}</div>
+ <div class="card mt" style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap"><span style="color:${S.ads?'var(--good)':'var(--acc)'}">${ico(S.ads?'check':'manager')}</span><div style="flex:1;min-width:220px"><h3>${S.ads?'Applied':'Suggestion from your marketing manager'}</h3><p class="mute" style="margin-top:4px">${S.ads?a.recDone:a.rec}</p></div>${S.ads?'':`<button class="btn" data-act="adsrec">${a.recBtn}</button>`}</div>
+ <div class="card mt"><h3>Campaigns in November</h3><div class="scroll"><table class="tbl" style="margin-top:6px;min-width:620px"><thead><tr><th>Campaign</th><th></th>${a.cols.map(c=>`<th class="r">${c}</th>`).join('')}</tr></thead><tbody>${a.rows.map(w=>`<tr><td><b>${w[0]}</b></td><td>${st(w[1],w[1]==='Active'?'good':'warn')}</td>${w.slice(2).map(v=>`<td class="r">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+ <div class="card mt"><div class="ch"><h3>Ads running now</h3><a href="#design" class="small">Make a new one</a></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,190px));gap:12px">${r.gfx.slice(0,2).map((p,i)=>gfx(r,{f:0,l:i,head:p[0],sub:p[1],ph:p[2]})).join('')}</div></div>`;
+}
+
+function renderBookings(){
+ const r=R[S.r],b=r.book,pass=b.audit.filter((a,i)=>a[0]||S.ot[i]).length;
+ return head(b.title,b.note,st(r.tierName,'acc'))+`
+ <div class="grid g4">${b.k.map((k,i)=>kpi(...k,i)).join('')}</div>
+ <div class="grid g2 mt" style="align-items:start">
+  <div class="card"><h3>${b.srcT}</h3>${bars(b.src)}</div>
+  <div class="card"><div class="ch"><h3>${b.auditT}</h3>${st(pass+' of '+b.audit.length+' passed',pass===b.audit.length?'good':'warn')}</div>
+   <ul class="plain">${b.audit.map((a,i)=>{const ok=a[0]||S.ot[i];return ck(ok,a[1],ok?(a[0]?'':st('Done','good')):`<button class="btn sm" data-act="otfix" data-i="${i}">${a[2]}</button>`)}).join('')}</ul></div>
+ </div>`;
+}
+
+function renderOutreach(){
+ const r=R[S.r],o=r.out,row=v=>`<div class="rowi"><span class="tx"><b>${v[0]}</b><span>${v[1]} · ${v[2]}</span></span>${st(v[3],v[4])}</div>`;
+ return head('PR and influencers','Press pitches and creator visits in one place, each written in the restaurant’s voice.',st(r.tierName,'acc'))+`
+ <div class="grid g2" style="align-items:start">
+  <div class="card"><h3>${o.crT}</h3>${o.crNote?`<p class="mute" style="margin:6px 0 4px">${o.crNote}</p>`:''}${o.creators.map(row).join('')}</div>
+  <div class="card"><h3>Press</h3>${o.press.map(row).join('')}</div>
+ </div>
+ <div class="card mt"><div class="ch"><h3>${o.draftT}</h3>${AI('Drafted by AI')}</div>
+  <div class="rowi" style="margin-top:0;align-items:flex-start"><span style="flex:1;font-size:15px">${o.draft}</span></div>
+  <div class="acts" style="margin-top:12px">${S.out?st('Approved','good'):`<button class="btn" data-act="outok">Approve and send</button><button class="btn sec" data-act="outre">Write another</button>`}</div></div>`;
+}
+
+function daily(r){
+ const p=r.rep,w=[];for(let i=0;i<30;i++){const s=(i*9301+49297)%233280/233280;w.push(p.pattern[i%7]*(0.85+s*0.3)*(1+i/90))}
+ const sum=w.reduce((a,b)=>a+b,0),d=w.map(v=>Math.round(v/sum*p.guests));
+ d[29]+=p.guests-d.reduce((a,b)=>a+b,0);return d;
+}
+function renderReports(){
+ const r=R[S.r],p=r.rep,mx=Math.max(...p.channels.map(c=>c[1])),hl=Math.round(p.list.active/p.list.total*100);
+ return head(`${fmt(p.guests)} ${r.unit} came from marketing in November, up ${p.guestsChg}%.`,`${x(r.name)} · month-end report · sent December 1`,`<button class="btn sec" data-act="repshare">Share report</button>`)+`
+ <div class="grid g4">${kpis(r)}</div>
+ <div class="grid gs mt">
+  <div class="card"><h3>${r.tier===3?'Covers':'Orders'} from marketing, by day</h3>
+   <div class="legend" style="margin-top:6px"><span><i style="background:var(--sec)"></i>November</span><span><i style="background:var(--mute);opacity:.6"></i>October</span></div>
+   <div class="fig"><svg id="chart" role="img" aria-label="Daily ${r.unit} from marketing in November compared with October"></svg></div></div>
+  <div class="card"><div class="ch"><h3>What happened</h3>${AI('Written by AI')}</div><ul class="plain">${p.notes.map(n=>ck(1,n)).join('')}</ul></div>
+ </div>
+ <div class="card out mt"><h3>From seen to ${r.tier===3?'seated':'served'}</h3><p class="small">How many people moved from seeing the marketing to becoming a guest in November.</p>
+  <div class="fn">${[['People reached',p.reach,100,'100%'],[p.visitL,p.visits,p.visits/p.reach*100,(p.visits/p.reach*100).toFixed(1)+'% of reached'],[p.guestsLabel,p.guests,p.guests/p.visits*100,Math.round(p.guests/p.visits*100)+'% of visits']].map((f,i)=>`<div style="--c:${PAL[[0,2,1][i]]}"><div class="fnb"><i style="height:${Math.max(f[2],4)}%"></i><b>${f[3]}</b></div><div class="lbl">${f[0]}</div><div class="big">${fmt(f[1])}</div></div>`).join('')}</div></div>
+ <div class="card mt"><h3>By channel</h3><div class="scroll"><table class="tbl" style="margin-top:6px"><thead><tr><th>Channel</th><th style="width:26%" class="hid"></th><th class="r">Reached</th><th class="hid">Activity</th><th class="r">Result</th></tr></thead>
+  <tbody>${p.channels.map((c,i)=>`<tr><td><i class="dot" style="background:${PAL[i]}"></i><b>${c[0]}</b></td><td class="hid"><div class="track"><i style="--c:${PAL[i]};width:${c[1]/mx*100}%"></i></div></td><td class="r">${fmt(c[1])}</td><td class="mute hid">${c[2]}</td><td class="r"><b>${c[3]}</b></td></tr>`).join('')}</tbody></table></div></div>
+ <div class="grid g2 mt">
+  <div class="card"><h3>Email list health</h3><div style="display:flex;align-items:center;gap:16px;margin-top:10px;flex-wrap:wrap">
+   <svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--btn2)" stroke-width="4"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--good)" stroke-width="4" stroke-dasharray="${hl} 100" transform="rotate(-90 18 18)" stroke-linecap="round"/><text x="18" y="21" text-anchor="middle" style="font:700 8px Inter;fill:var(--ink)">${hl}%</text></svg>
+   <div style="flex:1;min-width:180px"><b>${fmt(p.list.active)}</b> of ${fmt(p.list.total)} contacts are active.<br><span class="mute">${fmt(p.list.moved)} were moved to do-not-send this month after 90 days without an open.</span></div></div></div>
+  <div class="card"><h3>How this report arrives</h3>
+   <div class="bubble" style="margin-top:10px">${x(r.name)}: November is in. ${fmt(p.reach)} people reached, ${fmt(p.guests)} ${r.unit} from marketing (up ${p.guestsChg}%). Reply 1 for the full report.</div>
+   <div class="rowi"><span class="tx"><b>Text message</b><span>On the 1st, to owners and managers</span></span><button class="sw" role="switch" aria-checked="${S.rep.sms}" aria-label="Send by text" data-act="repsw" data-k="sms"></button></div>
+   <div class="rowi"><span class="tx"><b>Email</b><span>The full report, as a link and a PDF</span></span><button class="sw" role="switch" aria-checked="${S.rep.mail}" aria-label="Send by email" data-act="repsw" data-k="mail"></button></div></div>
+ </div>
+ <p class="small mt">Sample numbers. In the live platform they come from OpenTable, the POS, Meta and the email sender.</p>`;
+}
+let ro;
+function drawChart(){
+ const s=$('#chart'),r=R[S.r],p=r.rep;if(!s)return;
+ const d=daily(r),last=d.map((v,i)=>v*p.last/p.guests*(0.95+((i*7)%5)/50));
+ const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=34,Rm=12,T=16,B=26,mx=Math.max(...d,...last)*1.12;
+  const px=i=>L+i*(W-L-Rm)/29,py=v=>T+(H-T-B)*(1-v/mx);
+  const step=mx>150?50:mx>60?20:10;let g='';for(let v=0;v<mx;v+=step)g+=`<line x1="${L}" x2="${W-Rm}" y1="${py(v)}" y2="${py(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${py(v)+4}" text-anchor="end">${v}</text>`;
+  g+=(W<520?[0,14,29]:[0,7,14,21,29]).map(i=>`<text x="${px(i)}" y="${H-6}" text-anchor="${i===0?'start':i===29?'end':'middle'}">Nov ${i+1}</text>`).join('');
+  const pts=d.map((v,i)=>`${px(i)},${py(v)}`).join(' ');
+  g+=`<polygon points="${px(0)},${py(0)} ${pts} ${px(29)},${py(0)}" fill="var(--sec)" opacity=".12"/><polyline points="${last.map((v,i)=>`${px(i)},${py(v)}`).join(' ')}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/><polyline points="${pts}" fill="none" stroke="var(--sec)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const bi=d.indexOf(Math.max(...d));g+=`<circle cx="${px(bi)}" cy="${py(d[bi])}" r="4.5" fill="var(--sec)" stroke="var(--tile)" stroke-width="2"/><text x="${px(bi)+(bi>20?-8:8)}" y="${py(d[bi])-8}" text-anchor="${bi>20?'end':'start'}" style="fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--tile);stroke-width:4px">Best day: ${d[bi]}</text>`;
+  s.innerHTML=g};
+ if(ro)ro.disconnect();ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+
+function renderLearn(){
+ const r=R[S.r],tags=['All','All levels',...TIERS.map(t=>t.n)];
+ return head('Education','How guests see each level of hospitality, and why every plan here is different.',st('Your level: '+r.tierName,'acc'))+`
+ <div class="card out" style="padding:6px 10px"><div class="scroll"><table class="mx"><thead><tr><th></th>${TIERS.map((t,i)=>`<th class="${i===r.tier?'me':''}">${t.n}<span>${t.s}</span></th>`).join('')}</tr></thead>
+  <tbody>${MX.map(w=>`<tr><th>${w[0]}</th>${w.slice(1).map((v,i)=>`<td class="${i===r.tier?'me':''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+ <h2 style="margin:36px 0 12px">Lessons</h2>
+ <div class="seg" role="group" aria-label="Filter lessons">${tags.map(t=>`<button data-act="lesf" data-k="${t}" aria-pressed="${t===S.lesF}">${t==='All'?'Everything':t}</button>`).join('')}</div>
+ <div class="grid mt" style="gap:10px">${LESSONS.filter(l=>S.lesF==='All'||l.tier===S.lesF).map(l=>`<details class="les"><summary><span><b>${l.t}</b><br><span class="small">${l.tier} · 2 minute read</span></span></summary><div class="body">${l.b.map(t=>`<p>${t}</p>`).join('')}</div></details>`).join('')||'<p class="mute">No lessons for this level yet.</p>'}</div>`;
+}
+
+function renderConnections(){
+ const r=R[S.r];
+ return head('Connections','Every system the restaurant already uses, feeding one guest list and one report.')+`
+ <div class="card">${r.conn.map(c=>`<div class="rowi"><span style="color:var(--mute)">${ico('connections')}</span><span class="tx"><b>${c[0]}</b><span>${c[1]}</span></span>${st(c[2],c[2]==='Connected'?'good':'mute')}</div>`).join('')}</div>
+ <p class="small mt">In this demo the connections are simulated.</p>`;
+}
+
+function renderHow(){
+ const r=R[S.r],t=TIERS[S.tier],p=r.rep,d=daily(r),dm=Math.max(...d);
+ return `<div class="land">
+ <div class="ltop"><a class="logo" href="#home"><i></i>Covers</a><a class="btn" href="#home">Open the platform</a></div>
+ <div class="band center" style="padding-bottom:0"><div class="wrap">
+  <h1>Your whole marketing agency, in one simple app.</h1>
+  <p class="lead">Brand, guests, campaigns and results for restaurants. Run by AI, checked by people, built around each restaurant’s level.</p>
+  <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#home">Open the platform</a><button class="btn sec" data-act="tosteps">See the four steps</button></div>
+  <div class="shot"><div class="ss">${[['home','Home',1],['brand','Brand book'],['email','Emails'],['design','Graphics'],['menu','Menus'],['plan','Campaigns'],['audience','Audience'],['reports','Reports']].map(n=>`<span class="${n[2]?'on':''}">${ico(n[0])}${n[1]}</span>`).join('')}</div>
+   <div class="sb"><div class="small">${x(r.name)} · ${p.guestsLabel.toLowerCase()} in November</div><div class="big" style="font-size:44px">${fmt(p.guests)}</div><div class="up">▲ ${p.guestsChg}% vs October</div>
+    <div style="display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:14px" aria-hidden="true">${d.map(v=>`<i style="flex:1;background:var(--acc);border-radius:3px 3px 0 0;height:${Math.max(3,v/dm*100)}%"></i>`).join('')}</div></div></div>
+ </div></div>
+ <div class="band alt" id="steps"><div class="wrap">
+  <h2>How we work, in four steps.</h2><p class="lead">The same process for every client. A different result for every restaurant.</p>
+  <div class="grid g4" style="margin-top:34px">
+   <div class="step"><div class="ill"><div class="swl"><i style="background:#d62d20"></i><i style="background:#ffc22b"></i><i style="background:#2b1d2a"></i><i style="background:#d9c8a9"></i></div></div><div class="num">Step 1</div><h3>Establish brand guidelines</h3><p>We study what you already have and turn it into a brand book. Sometimes a light polish, sometimes a lot. Every email, post and menu is made from it.</p><a href="#brand">See a brand book</a></div>
+   <div class="step"><div class="ill"><svg viewBox="0 0 240 140" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="var(--line)" stroke-width="2"><path d="M44 26C110 26 110 70 160 70"/><path d="M44 56C110 56 110 70 160 70"/><path d="M44 86C110 86 110 70 160 70"/><path d="M44 116C110 116 110 70 160 70"/></g><circle cx="38" cy="26" r="9" fill="#da3743"/><circle cx="38" cy="56" r="9" fill="#1877f2"/><circle cx="38" cy="86" r="9" fill="#6e6e73"/><circle cx="38" cy="116" r="9" fill="#ffc22b"/><circle cx="182" cy="70" r="26" fill="var(--acc)"/><circle cx="182" cy="70" r="11" fill="#fff" opacity=".9"/></svg></div><div class="num">Step 2</div><h3>Consolidate data and audiences</h3><p>Reservations, POS, Meta, email and SMS come together in one guest list. It is cleaned, and guests are grouped by how they visit.</p><a href="#audience">See the audience</a></div>
+   <div class="step"><div class="ill"><div class="cali" aria-hidden="true">${Array.from({length:28},(_,i)=>`<i class="${[2,6,9,13,16,20,23,27].includes(i)?'h':''}"></i>`).join('')}</div></div><div class="num">Step 3</div><h3>Set a plan in motion</h3><p>A monthly plan built for your level: promotions where they help, brand moments where they don’t. Every send sits on one calendar.</p><a href="#plan">See a plan</a></div>
+   <div class="step"><div class="ill"><svg viewBox="0 0 200 120" width="78%" height="78%" aria-hidden="true"><rect x="30" y="30" width="110" height="72" rx="10" fill="var(--tile)" stroke="var(--line)" stroke-width="2"/><path d="M30 38 85 72l55-34" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M120 22 182 10l-22 54-14-20z" fill="var(--acc)"/><path d="M146 44 182 10" stroke="#fff" stroke-width="2"/><g fill="var(--good)"><circle cx="160" cy="92" r="6"/><circle cx="176" cy="92" r="6"/><circle cx="192" cy="92" r="6" opacity=".4"/></g></svg></div><div class="num">Step 4</div><h3>Execute, send and manage</h3><p>Emails, posts and ads go out on schedule, and results come back every month by text and email. A marketing manager watches in between.</p><a href="#reports">See a report</a></div>
+  </div></div></div>
+ <div class="band"><div class="wrap">
+  <h2>What works for a burger spot fails at a Michelin table.</h2><p class="lead">Every plan starts with where the restaurant sits. Pick a level to see how the same December email changes.</p>
+  <div class="tiers"><div>${seg('tier',TIERS.map(q=>q.n),S.tier,'Hospitality level')}
+    <div class="scale" aria-hidden="true" style="margin-top:28px"><b style="left:${8+S.tier*28}%"></b></div><div class="ticks"><span>Promotion led</span><span>Brand led</span></div>
+    <p class="mute" style="margin-top:18px;font-size:16px">${t.note}</p><p style="margin-top:10px"><a href="#learn">Read the full guide in Education</a></p></div>
+   <div class="mail"><div class="mh">Subject line<b>${t.subj}</b></div><dl class="kv"><dt>Offer</dt><dd>${t.offer}</dd><dt>Photo</dt><dd>${t.photo}</dd><dt>How often</dt><dd>${t.send}</dd><dt>Button</dt><dd>${t.cta}</dd></dl></div></div>
+ </div></div>
+ <div class="band alt"><div class="wrap">
+  <h2>Two ways to work with us.</h2>
+  <div class="grid g2" style="margin-top:26px">
+   <div class="card price" style="background:var(--bg)"><h3>We teach your team</h3><div class="big" style="font-size:40px;margin-top:10px">$2,000<span class="small"> / month</span></div><div class="small">plus a one-time onboarding fee</div><ul><li>Your brand book, built by us</li><li>The platform for owners, managers and chefs</li><li>Hands-on training for your team</li><li>Monthly report by text and email</li></ul></div>
+   <div class="card price" style="background:var(--bg)"><h3>We run it for you</h3><div class="big" style="font-size:40px;margin-top:10px">$5,000<span class="small"> / month</span></div><div class="small">everything done for you</div><ul><li>Everything in the first plan</li><li>Campaigns planned, designed and sent</li><li>Meta, OpenTable, PR and influencers managed</li><li>A dedicated marketing manager</li></ul></div>
+  </div>
+  <div class="center" style="margin-top:40px"><a class="btn" href="#home">Open the platform</a></div>
+ </div></div></div>`;
+}
+
+/* ================= router + actions ================= */
+const ROUTES={home:renderHome,manager:renderManager,automations:renderAutomations,brand:renderBrand,photos:renderPhotos,email:renderEmail,design:renderDesign,menu:renderMenu,plan:renderPlan,audience:renderAudience,ads:renderAds,bookings:renderBookings,outreach:renderOutreach,reports:renderReports,learn:renderLearn,connections:renderConnections,how:renderHow};
+function route(keep){
+ const h=location.hash.slice(1),v=ROUTES[h]?h:'home',main=$('#main'),top=main.scrollTop;
+ S.v=v;document.body.classList.toggle('landing',v==='how');
+ renderSide();$('#page').style.setProperty('--sec',SEC[v][0]);$('#page').innerHTML=ROUTES[v]();
+ $('#mtitle').textContent=v==='bookings'?R[S.r].book.nav:TITLES[v];
+ if(v==='reports')drawChart();
+ main.scrollTop=keep===true?top:0;
+ if(keep!==true)$('#side').classList.remove('open');
+}
+const re=()=>route(true);
+const chatEnd=()=>{const m=$('#msgs');if(m)m.lastElementChild.scrollIntoView({block:'nearest'})};
+const ACT={
+ side(){$('#side').classList.toggle('open')},
+ rsmenu(){S.rsOpen=!S.rsOpen;renderSide()},
+ pick(d){S.r=d.r;try{localStorage.setItem('covers-r',S.r)}catch(err){}reset();route()},
+ approve(d){S.ap[d.i]=true;toast('Approved. It is on the calendar now.',DEMO);re()},
+ ask(d){const q=R[S.r].mgr.qa[d.i];S.chat.push({w:'u',t:x(q[0])},{w:'m',t:q[1]});re();chatEnd()},
+ auto(d){const a=R[S.r].autos[d.i];S.auto[d.i]=!(S.auto[d.i]??a[3]);re()},
+ fold(d){S.fold=d.k;re()},
+ photo(d){const r=R[S.r],i=+d.i,p=r.photos[i];modal(`<div class="fill" style="aspect-ratio:4/3;border-radius:14px;overflow:hidden">${pic(r,i)}</div><h3 style="margin-top:14px">IMG_${String(412+i*7).padStart(4,'0')}.jpg</h3><p class="small">${r.shoot} · filed under ${folderName(r,p[2])}</p><div class="chips" style="margin:10px 0 16px">${p[3].map(t=>`<span>${t}</span>`).join('')}</div><div class="acts"><button class="btn" data-act="useem" data-i="${i}">Use in an email</button><button class="btn sec" data-act="usegx" data-i="${i}">Use in a graphic</button><button class="btn sec" data-act="close">Close</button></div>`)},
+ useem(d){S.em.ph=+d.i;closeModal();location.hash='email'},
+ usegx(d){S.gx.ph=+d.i;closeModal();location.hash='design'},
+ uplink(){const r=R[S.r];modal(`<h2>Upload link for your photographer</h2><p class="mute" style="margin-top:6px">Send this link. No account or app is needed.</p><div class="linkbox"><code id="ulink">covers.demo/u/${r.id}-december</code><button class="btn sm" data-act="copy">Copy</button></div><ul class="plain">${ck(1,'The photographer opens the link and drops in the photos.')}${ck(1,`Each photo is sorted into ${r.folders.map(f=>f[1]).join(', ')}.`)}${ck(1,'Tags are added, so emails and graphics can find the right shot.')}</ul><div class="acts" style="margin-top:14px"><button class="btn sec" data-act="close">Done</button></div>`)},
+ copy(){const t=$('#ulink').textContent;try{navigator.clipboard.writeText(t).then(()=>toast('Link copied'),()=>toast('Select the link to copy it'))}catch(err){toast('Select the link to copy it')}},
+ close(){closeModal()},
+ empre(d){const e=S.em;e.p=+d.i;e.s=0;e.ph=R[S.r].emails[e.p].ph;re()},
+ emsubj(d){S.em.s=+d.i;re()},
+ emph(d){S.em.ph=+d.i;re()},
+ emdev(d){S.em.dev=+d.i;re()},
+ emtest(){toast('A test email would go to you now',DEMO)},
+ emsend(){toast('Sent to the owner for approval',DEMO)},
+ gxpre(d){const p=R[S.r].gfx[d.i];Object.assign(S.gx,{head:p[0],sub:p[1],ph:p[2]});re()},
+ gxlay(d){S.gx.l=+d.i;re()},
+ gxph(d){S.gx.ph=+d.i;re()},
+ gxfmt(d){S.gx.f=+d.i;re()},
+ gxsave(){toast('Saved to the library','Demo only. Nothing was actually saved.')},
+ gxsend(){toast('Sent to the owner for approval',DEMO)},
+ mnnew(){S.mn.pick=R[S.r].menu.news.findIndex((q,i)=>!S.mn.made.includes(i));if(S.mn.pick<0)S.mn.pick=0;newMenuModal()},
+ mnpick(d){S.mn.pick=+d.i;newMenuModal()},
+ mngo(){const k=S.mn.pick;if(!S.mn.made.includes(k))S.mn.made.push(k);S.mn.cur=k;closeModal();toast('Menu written in your brand','Demo only. This is a sample result.');re();$('#main').scrollTop=0},
+ mnsel(d){S.mn.cur=+d.i?S.mn.made[+d.i-1]:-1;re()},
+ mnfix(){S.mn.fix=true;re()},
+ mnadd(){S.mn.add=true;re()},
+ mndev(d){S.mn.dev=+d.i;re()},
+ mnpdf(){toast('The print file would download here','Demo only. No file was made.')},
+ mnsend(){toast('Sent to the chef for approval',DEMO)},
+ ev(d){S.sel=+d.i;re()},
+ aud(d){S.aud=+d.i;re()},
+ restore(d){S.dns[d.i]=true;toast('Restored to the active list');re()},
+ adsrec(){S.ads=true;re()},
+ otfix(d){S.ot[d.i]=true;toast('Done','Demo only. Nothing was changed.');re()},
+ outok(){S.out=true;toast('Approved',DEMO);re()},
+ outre(){toast('A new version would be written here','Demo only.')},
+ repsw(d){S.rep[d.k]=!S.rep[d.k];re()},
+ repshare(){toast('A share link would be copied here','Demo only. No link was made.')},
+ lesf(d){S.lesF=d.k;re()},
+ tier(d){S.tier=+d.i;re()},
+ tosteps(){$('#steps').scrollIntoView({behavior:'smooth'})}
+};
+document.addEventListener('click',ev=>{
+ if(ev.target.id==='modal'){closeModal();return}
+ const b=ev.target.closest('[data-act]');if(!b)return;
+ const a=ACT[b.dataset.act];if(a)a(b.dataset,b);
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeModal()});
+document.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.id==='gx-head'||t.id==='gx-sub'){S.gx[t.id==='gx-head'?'head':'sub']=t.value;$('#gxprev').innerHTML=gfx(R[S.r],S.gx)}
+});
+document.addEventListener('change',ev=>{if(ev.target.id==='emseg'){S.em.seg=+ev.target.value;re()}});
+document.addEventListener('submit',ev=>{
+ ev.preventDefault();
+ if(ev.target.id==='askf'){const v=$('#askin').value.trim();if(!v)return;S.chat.push({w:'u',t:x(v)},{w:'m',t:'This demo answers the four questions above. In the live platform I answer from your own numbers.'});re();chatEnd()}
+});
+window.addEventListener('hashchange',()=>route());
+route();
+}
+</script>
+</body>
+</html>
