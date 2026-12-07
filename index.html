@@ -81,7 +81,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .fnb b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:#fff;font-size:12px;border-radius:7px;padding:2px 8px;white-space:nowrap}
 .fn .big{font-size:clamp(20px,2.6vw,30px)}
 .fn .lbl{margin-top:10px}
-.bd{margin-left:auto;font-size:12px;font-weight:600;background:var(--acc);color:#fff;border-radius:99px;padding:0 7px;line-height:20px}
+.bd{white-space:nowrap;margin-left:auto;font-size:12px;font-weight:600;background:var(--acc);color:#fff;border-radius:99px;padding:0 7px;line-height:20px}
 .sfoot{margin-top:auto;padding-top:14px}
 .demo{font-size:12px;color:var(--mute);padding:10px 10px 2px;line-height:1.4}
 /* page parts */
@@ -310,6 +310,18 @@ details.les .body p+p{margin-top:8px}
 .tabs .seg{border-radius:20px}
 .tabs .seg button{padding:8px 18px;font-size:14px}
 .ph .sub{font-size:15px}
+.ct{font-size:13px;white-space:nowrap;color:var(--ink)}
+.rate{display:inline-flex;gap:4px;flex:none}
+.rate button{border:1px solid var(--line);background:var(--in);border-radius:99px;padding:5px 12px;font-size:13px;min-height:32px;color:var(--mute)}
+.rate button[aria-pressed=true]{font-weight:600;color:#fff;border-color:transparent;background:var(--c)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{display:block;border:0;text-align:left;border-radius:16px;padding:16px;background:color-mix(in srgb,var(--c) 9%,#fff);color:var(--ink)}
+.tile:hover{background:color-mix(in srgb,var(--c) 15%,#fff)}
+.tile b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.tile span{font-size:13px;color:color-mix(in srgb,var(--c) 55%,var(--ink))}
+.upd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:14px}
+.upd i{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 20%,transparent)}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* toast + modal */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1d1d1f;color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:min(92vw,420px);text-align:center;line-height:1.35}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -400,6 +412,7 @@ const IC={
  web:'M10 2.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zM2.5 10h15M10 2.5c2.6 2.4 2.6 12.6 0 15M10 2.5c-2.6 2.4-2.6 12.6 0 15',
  clip:'M15 9.5l-5.2 5.2a3.2 3.2 0 0 1-4.5-4.5l6-6a2.1 2.1 0 0 1 3 3l-5.8 5.8a1 1 0 0 1-1.5-1.5L11.5 7',
  stack:'M10 3l7.5 4L10 11 2.5 7zM2.5 10.5 10 14.5l7.5-4M2.5 14 10 18l7.5-4',
+ local:'M10 17.5s5.5-4.9 5.5-9.4a5.5 5.5 0 0 0-11 0c0 4.5 5.5 9.4 5.5 9.4zM10 6.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',
  check:'M4.5 10.5 8 14l7.5-8',
  warn:'M10 3.5 17.5 16h-15zM10 8.5V12M10 14.2v.1',
  chev:'M6 8l4 4 4-4'
@@ -459,7 +472,7 @@ const R={
   out:{crT:'Creators',creators:[['Priya N.','Austin food, 48k followers','Visited Dec 5','Video goes live Monday','good'],['Dev and Carla','Cheap eats, 64k followers','Visited Dec 5','2 posts live, 38k views','good'],['Tomás G.','BBQ and burgers, 22k followers','Visited Dec 5','Editing','acc'],['Hannah L.','Family outings, 31k followers','Invited for Dec 19','Waiting for reply','mute']],
    crNote:'',press:[['Weekend guide: best burgers under $10','Local city blog','Pitched Dec 2','Waiting','mute'],['New on East 6th','Neighborhood newsletter','Published Nov 21','41 orders traced','good']],
    draftT:'Creator invite, written in your voice',draft:'Hey Hannah! We’re Smash &amp; Co. on East 6th. Come by any Tuesday, burgers are on us, bring a friend. Post what you honestly think. No script.'},
-  autos:[['List cleanup','Moves anyone who has not opened in 90 days to do-not-send, after one last win-back email.','386 moved in November',1],['Monthly report','Texts and emails the numbers to owners and managers on the 1st.','Last sent Dec 1 to 3 people',1],['Photo sorting','Sorts and tags every uploaded photo: food, interior, exterior, team.','64 photos tagged from the Nov 18 shoot',1],['Weekly Smash Tuesday draft','Writes the Tuesday email and post every Sunday and waits for your OK.','Dec 8 draft is ready',1],['Ad budget watch','Flags ads whose cost per order climbs and suggests where to move the money.','1 suggestion waiting',1],['Birthday burger','Sends a free-burger code in each guest’s birthday week.','212 sent in November',1],['Win-back offer','Offers lapsed guests a reason to return after 60 days away.','2,236 guests in this group',1],['Review replies','Drafts replies to Google reviews in your voice for one-tap approval.','Off',0]],
+  autos:[['List cleanup','Moves anyone who has not opened in 90 days to do-not-send, after one last win-back email.','386 moved in November',1],['Local scout','Checks every morning for new photographers, creators, press, awards and events nearby.','4 new this week',1],['Monthly report','Texts and emails the numbers to owners and managers on the 1st.','Last sent Dec 1 to 3 people',1],['Photo sorting','Sorts and tags every uploaded photo: food, interior, exterior, team.','64 photos tagged from the Nov 18 shoot',1],['Weekly Smash Tuesday draft','Writes the Tuesday email and post every Sunday and waits for your OK.','Dec 8 draft is ready',1],['Ad budget watch','Flags ads whose cost per order climbs and suggests where to move the money.','1 suggestion waiting',1],['Birthday burger','Sends a free-burger code in each guest’s birthday week.','212 sent in November',1],['Win-back offer','Offers lapsed guests a reason to return after 60 days away.','2,236 guests in this group',1],['Review replies','Drafts replies to Google reviews in your voice for one-tap approval.','Off',0]],
   mgr:{hello:'<b>Good morning.</b> Three things today:<br>1. The Dec 8 Smash Tuesday email is ready for your OK.<br>2. Your Smash Tuesday ad brings orders at $1.88 each, the cheapest of the three. I suggest moving $150 a week to it.<br>3. I moved 12 more contacts to do-not-send overnight. Your inbox reputation is high.',
    brief:['The Dec 8 Smash Tuesday email is ready for your OK.','Smash Tuesday ads bring orders at $1.88 each. Move $150 a week to them.','12 contacts moved to do-not-send overnight. Inbox reputation is high.'],
    qa:[['How did we do last month?','November: 184,200 people reached and 1,928 orders from marketing, up 18% on October. That is about $41,452 in sales. Smash Tuesday was the best night, with 1,286 promo burgers. <a href="#reports">Open the report</a>'],['Who should get the next email?','Send Smash Tuesday to Regulars and Lunch crowd, 5,520 people. Skip Lapsed guests this time. They get their own win-back offer on Dec 18.'],['What should we post this week?','Three posts: Tuesday’s deal on Monday night, a behind-the-grill reel on Thursday from the Nov 18 shoot, and the game day bundle on Saturday morning.'],['Why did you remove contacts?','They had not opened an email in 90 days. Mailing people who never open tells Gmail your emails are unwanted, and then even your regulars stop seeing them. Each one got a last win-back email first. You can restore anyone in <a href="#audience">Audience</a>.']],
@@ -517,7 +530,7 @@ const R={
    crNote:'Fewer and better at this level: a few trusted writers, hosted quietly.',
    press:[['Chef profile','4 regional food editors','Pitch goes out Dec 9','Scheduled','acc'],['Winter menu','National food magazine','Drafting','Draft','mute'],['"A quiet room worth the wait"','City food magazine','Published Nov 14','88 covers traced','good']],
    draftT:'Press pitch, written in your voice',draft:'Dear Ms. Okafor, Chef Laurent’s winter menu opened on December 2: nine courses built around preserved summer produce. We would be glad to host you at the kitchen counter on the 18th. With regards, Maison Lumière'},
-  autos:[['List cleanup','Moves anyone who has not opened in 90 days to do-not-send, after one last note.','74 moved in November',1],['Monthly report','Texts and emails the numbers to the owner and general manager on the 1st.','Last sent Dec 1 to 2 people',1],['Photo sorting','Sorts and tags every uploaded photo: dishes, dining room, exterior, brigade.','88 photos tagged from the Nov 22 shoot',1],['Discount guard','Stops any draft that contains a discount, a countdown or an emoji.','2 drafts corrected in November',1],['Private list early access','Opens each new menu to the private list 48 hours before the public.','Next: spring menu',1],['Anniversary note','A quiet note two weeks before a guest’s anniversary. No offer.','38 sent in November',1],['OpenTable audit','Checks the profile, photos and experiences every Monday.','4 of 6 checks passed this week',1],['Ad frequency cap','Keeps any one person from seeing an ad too often.','Average 1.3 views per person',1]],
+  autos:[['List cleanup','Moves anyone who has not opened in 90 days to do-not-send, after one last note.','74 moved in November',1],['Local scout','Checks every morning for new photographers, press, awards and events nearby.','3 new this week',1],['Monthly report','Texts and emails the numbers to the owner and general manager on the 1st.','Last sent Dec 1 to 2 people',1],['Photo sorting','Sorts and tags every uploaded photo: dishes, dining room, exterior, brigade.','88 photos tagged from the Nov 22 shoot',1],['Discount guard','Stops any draft that contains a discount, a countdown or an emoji.','2 drafts corrected in November',1],['Private list early access','Opens each new menu to the private list 48 hours before the public.','Next: spring menu',1],['Anniversary note','A quiet note two weeks before a guest’s anniversary. No offer.','38 sent in November',1],['OpenTable audit','Checks the profile, photos and experiences every Monday.','4 of 6 checks passed this week',1],['Ad frequency cap','Keeps any one person from seeing an ad too often.','Average 1.3 views per person',1]],
   mgr:{hello:'<b>Good morning.</b> Three things today:<br>1. "Give an evening" is drafted for Dec 15 and waiting for your OK.<br>2. The winter menu email filled the first two weeks in 31 hours. I would hold the next email until Dec 12.<br>3. New Year’s Eve is not yet published on OpenTable. It takes one click.',
    brief:['"Give an evening" is drafted for Dec 15 and waiting for your OK.','The winter menu email filled two weeks in 31 hours. Hold the next send until Dec 12.','New Year’s Eve is not yet published on OpenTable.'],
    qa:[['How did we do last month?','November: 41,800 people reached and 412 covers from marketing, up 11%. At a $265 average check that is $109,180. The private list did most of the work: 214 covers from two emails. <a href="#reports">Open the report</a>'],['Who should get the next email?','Only the Private list and Wine pairing guests, 1,152 people, for the chef’s table. Sixteen seats do not need a wide send, and a small send keeps it special.'],['What should we post this week?','Two posts, no more. A still photo of the celeriac course on Wednesday and the chef portrait on Saturday. One line of caption each.'],['Why did you remove contacts?','74 people had not opened an email in 90 days. Mailing people who never open tells Gmail your emails are unwanted, and then even your best guests stop seeing them. You can restore anyone in <a href="#audience">Audience</a>.']],
@@ -546,7 +559,7 @@ const LESSONS=[
 const S={r:'smash'};
 try{S.r=localStorage.getItem('covers-r')||'smash'}catch(err){}
 if(!R[S.r])S.r='smash';
-function reset(){const r=R[S.r];Object.assign(S,{em:{p:0,s:0,ph:r.emails[0].ph,seg:0,dev:0},gx:{f:0,l:0,ph:r.gfx[0][2],head:r.gfx[0][0],sub:r.gfx[0][1]},mn:{fix:false,add:false,dev:0,made:[],cur:-1,log:[],file:null,draft:''},sm:{p:0},seo:{},inv:{},stk:{mail:0},tab:{},wb:{dev:0,ban:true,nye:false},ap:{},sel:null,fold:'all',aud:0,ads:false,ot:{},dns:{},chat:null,auto:{},rep:{sms:true,mail:true},out:false,rsOpen:false})}
+function reset(){const r=R[S.r];Object.assign(S,{em:{p:0,s:0,ph:r.emails[0].ph,seg:0,dev:0},gx:{f:0,l:0,ph:r.gfx[0][2],head:r.gfx[0][0],sub:r.gfx[0][1]},mn:{fix:false,add:false,dev:0,made:[],cur:-1,log:[],file:null,draft:''},sm:{p:0},seo:{},inv:{},stk:{mail:0},tab:{},rate:{},loc:{f:'all',done:{}},wb:{dev:0,ban:true,nye:false},ap:{},sel:null,fold:'all',aud:0,ads:false,ot:{},dns:{},chat:null,auto:{},rep:{sms:true,mail:true},out:false,rsOpen:false})}
 reset();S.tier=0;S.lesF='All';
 
 /* ================= drawings ================= */
@@ -599,13 +612,13 @@ function nyeModal(){
 }
 
 /* ================= sidebar ================= */
-const NAV=[['',[['home','Home'],['manager','Marketing manager'],['automations','Automations','auto']]],['Create',[['email','Emails'],['sms','Text messages'],['design','Graphics and posts'],['menu','Menus']]],['Grow',[['plan','Campaigns'],['audience','Audience'],['ads','Meta ads'],['seo','SEO'],['web','Website'],['bookings',''],['outreach','PR and influencers']]],['Results',[['reports','Reports']]],['Learn',[['learn','Education']]],['Brand',[['brand','Brand book'],['photos','Photo library']]]];
+const NAV=[['',[['home','Home'],['manager','Marketing manager'],['automations','Automations','auto'],['local','Local opportunities']]],['Create',[['email','Emails'],['sms','Text messages'],['design','Graphics and posts'],['menu','Menus']]],['Grow',[['plan','Campaigns'],['audience','Audience'],['ads','Meta ads'],['seo','SEO'],['web','Website'],['bookings',''],['outreach','PR and influencers']]],['Results',[['reports','Reports']]],['Learn',[['learn','Education']]],['Brand',[['brand','Brand book'],['photos','Photo library']]]];
 const GC={'':'#0071e3',Brand:'#7c5cd6',Create:'#c9366f',Grow:'#1f8a4c',Results:'#b85f00',Learn:'#0a7f90'},SEC={connections:['#6e6e73',''],stack:['#6e6e73',''],how:['#6e6e73','']};NAV.forEach(g=>g[1].forEach(i=>SEC[i[0]]=[GC[g[0]],g[0]]));
-const TITLES={stack:'Tech stack',sms:'Text messages',seo:'SEO',web:'Website',home:'Home',manager:'Marketing manager',automations:'Automations',brand:'Brand book',photos:'Photo library',email:'Emails',design:'Graphics and posts',menu:'Menus',plan:'Campaigns',audience:'Audience',ads:'Meta ads',bookings:'',outreach:'PR and influencers',reports:'Reports',learn:'Education',connections:'Connections',how:'How we work'};
+const TITLES={local:'Local opportunities',stack:'Tech stack',sms:'Text messages',seo:'SEO',web:'Website',home:'Home',manager:'Marketing manager',automations:'Automations',brand:'Brand book',photos:'Photo library',email:'Emails',design:'Graphics and posts',menu:'Menus',plan:'Campaigns',audience:'Audience',ads:'Meta ads',bookings:'',outreach:'PR and influencers',reports:'Reports',learn:'Education',connections:'Connections',how:'How we work'};
 function avatar(r){return `<span class="av" style="background:${r.c.ink};color:${r.tier===3?r.c.paper:r.c.b};font-family:${r.font}">${r.short}</span>`}
 function renderSide(){
- const r=R[S.r],n=pending(r);
- const item=(id,label,ic)=>`<a class="ni${S.v===id?' on':''}" style="--c:${SEC[id][0]}" href="#${id}"${S.v===id?' aria-current="page"':''}><span class="ic">${ico(ic||id)}</span><span>${id==='bookings'?r.book.nav:label}</span>${id==='home'&&n?`<b class="bd">${n}</b>`:''}</a>`;
+ const r=R[S.r],n=pending(r),ln=X2[S.r].loc.opp.filter((o,i)=>o[5]&&!S.loc.done[i]).length;
+ const item=(id,label,ic)=>`<a class="ni${S.v===id?' on':''}" style="--c:${SEC[id][0]}" href="#${id}"${S.v===id?' aria-current="page"':''}><span class="ic">${ico(ic||id)}</span><span>${id==='bookings'?r.book.nav:label}</span>${id==='home'&&n?`<b class="bd">${n}</b>`:''}${id==='local'&&ln?`<b class="bd" style="background:var(--good)">${ln}</b>`:''}</a>`;
  $('#side').innerHTML=`<a class="logo" href="#home"><i></i>Covers</a>
  <button class="rs" data-act="rsmenu" aria-expanded="${S.rsOpen}">${avatar(r)}<span class="rsn"><b>${x(r.name)}</b><small>${r.tierName}</small></span>${ico('chev')}</button>
  ${S.rsOpen?`<div class="rsm">${Object.values(R).map(q=>`<button data-act="pick" data-r="${q.id}">${avatar(q)}<span class="rsn"><b>${x(q.name)}</b><small>${q.tierName}</small></span>${q.id===S.r?`<span class="tick">${ico('check')}</span>`:''}</button>`).join('')}</div>`:''}
@@ -678,14 +691,20 @@ function renderBrand(){
 }
 
 function renderPhotos(){
- const r=R[S.r],total=r.folders.reduce((a,f)=>a+f[2],0);
- const tabs=[['all','All',total],...r.folders];
+ const r=R[S.r],total=r.folders.reduce((a,f)=>a+f[2],0),d=X2[S.r].loc;
+ const fl=[['all','All',total],...r.folders];
  const list=r.photos.map((p,i)=>[p,i]).filter(v=>S.fold==='all'||v[0][2]===S.fold);
- return head('Photo library','Photographers upload by link. Every photo is sorted and tagged.',`<button class="btn" data-act="uplink">Send upload link</button>`)+`
- <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="color:var(--good)">${ico('auto')}</span><span style="flex:1;min-width:200px"><b>${r.shoot}: ${r.shootN} photos sorted automatically</b><br><span class="small">No one had to rename or file anything. Emails and graphics pick from here.</span></span>${AI('Tagged by AI')}</div>
- <div class="mt"><div class="seg" role="group" aria-label="Folder">${tabs.map(t=>`<button data-act="fold" data-k="${t[0]}" aria-pressed="${S.fold===t[0]}">${t[1]} <span class="mute">${t[2]}</span></button>`).join('')}</div></div>
+ return head('Photo library','Photographers upload by link. Every photo is sorted and tagged.',`<button class="btn" data-act="uplink">Send upload link</button>`)+tabs(['Library','Photographers near you','People you’ve used'])+tabv(`
+ <div class="card mt" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="color:var(--good)">${ico('auto')}</span><span style="flex:1;min-width:200px"><b>${r.shoot}: ${r.shootN} photos sorted automatically</b></span>${AI('Tagged by AI')}</div>
+ <div class="mt"><div class="seg" role="group" aria-label="Folder">${fl.map(t=>`<button data-act="fold" data-k="${t[0]}" aria-pressed="${S.fold===t[0]}">${t[1]} <span class="mute">${t[2]}</span></button>`).join('')}</div></div>
  <div class="pgrid">${list.map(v=>`<button class="pt" data-act="photo" data-i="${v[1]}" aria-label="Open photo"><span class="im">${pic(r,v[1])}</span><span class="ptm"><b>${folderName(r,v[0][2])}</b><span class="chips">${v[0][3].map(t=>`<span>${t}</span>`).join('')}</span></span></button>`).join('')}</div>
- <p class="small mt">Showing the newest photos in this folder.</p>`;
+ <p class="small mt">Showing the newest photos in this folder.</p>`,
+ `<div class="card mt"><div class="ch"><h3>Food photographers near ${r.city.split(',')[0]}</h3>${AI('Found by AI')}</div>
+  ${d.ph.map((c,i)=>`<div class="rowi apr"><span class="inf" style="--c:${PAL[i%6]}">${c[0][0]}</span><span class="tx"><b>${c[0]} ${c[4]?nw():''}</b><span>${c[1]}</span></span><a class="ct" href="mailto:${c[2]}">${c[2]}</a><span class="ct">${c[3]}</span><button class="btn sec sm" data-act="folio" data-i="${i}">Portfolio</button><button class="btn sm" data-act="sendlink" data-i="${i}">Send upload link</button></div>`).join('')}
+  ${upd()}</div>`,
+ `<div class="card mt"><div class="ch"><h3>People you’ve used</h3><span class="small">Your ratings stay private</span></div>
+  ${d.used.map((c,i)=>{const v=S.rate[i]??c[2];return `<div class="rowi apr"><span class="inf" style="--c:${RATE[v][1]}">${c[0][0]}</span><span class="tx"><b>${c[0]}</b><span>${c[1]}</span></span><span class="rate" role="group" aria-label="Rate ${x(c[0])}">${RATE.map((q,k)=>`<button style="--c:${q[1]}" data-act="rate" data-i="${i}" data-k="${k}" aria-pressed="${k===v}">${q[0]}</button>`).join('')}</span></div>`}).join('')}
+  <button class="btn sec sm" data-act="addvendor" style="margin-top:12px">+ Add someone</button></div>`);
 }
 
 function emailHTML(r,pr,ph){
@@ -863,17 +882,23 @@ function renderBookings(){
 }
 
 function renderOutreach(){
- const r=R[S.r],o=r.out,f=X2[S.r].inf,row=v=>`<div class="rowi"><span class="tx"><b>${v[0]}</b><span>${v[1]} · ${v[2]}</span></span>${st(v[3],v[4])}</div>`,pr=/press/i.test(o.draftT);
+ const r=R[S.r],o=r.out,f=X2[S.r].inf,L=X2[S.r].loc,row=v=>`<div class="rowi"><span class="tx"><b>${v[0]}</b><span>${v[1]} · ${v[2]}</span></span>${st(v[3],v[4])}</div>`,pr=/press/i.test(o.draftT);
  const draft=`<div class="card mt"><div class="ch"><h3>${o.draftT}</h3>${AI('Drafted by AI')}</div>
   <div class="rowi" style="margin-top:0;align-items:flex-start"><span style="flex:1;font-size:15px">${o.draft}</span></div>
   <div class="acts" style="margin-top:12px">${S.out?st('Approved','good'):`<button class="btn" data-act="outok">Approve and send</button><button class="btn sec" data-act="outre">Write another</button>`}</div></div>`;
- return head('PR and influencers','Creators and press, in one place.',st(r.tierName,'acc'))+tabs(['Paid creators','Micro-influencers',o.crT==='Creators'?'Creator visits':o.crT,'Press'])+tabv(
+ return head('PR and influencers','Creators and press, in one place.',st(r.tierName,'acc'))+tabs(['Paid creators','Micro-influencers',o.crT==='Creators'?'Creator visits':o.crT,'Press','Local press and awards'])+tabv(
  `<div class="card mt"><div class="ch"><h3>Popular in your area</h3>${AI('Suggested by AI')}</div>
-   ${f.paid.map((c,i)=>`<div class="rowi apr"><span class="inf" style="--c:${PAL[i%6]}">${c[0][0]}</span><span class="tx"><b>${c[0]}${i?'':' is popular in your area'}</b><span>${c[1]}</span></span><span class="hid">${st(c[2])}</span><span class="fee">$${fmt(c[3])}</span>${S.inv['p'+i]?st('Invited','good'):`<button class="btn sm" data-act="invite" data-k="p${i}">Invite</button>`}</div>`).join('')}</div>`,
+   ${f.paid.map((c,i)=>`<div class="rowi apr"><span class="inf" style="--c:${PAL[i%6]}">${c[0][0]}</span><span class="tx"><b>${c[0]}${i?'':' is popular in your area'}</b><span>${c[1]}</span></span><span class="hid">${st(c[2])}</span><span class="fee">$${fmt(c[3])}</span>${S.inv['p'+i]?st('Invited','good'):`<button class="btn sm" data-act="invite" data-k="p${i}">Invite</button>`}</div>`).join('')}${upd()}</div>`,
  `<div class="card mt"><div class="ch"><h3>Micro-influencers, comped</h3>${st('No fee','good')}</div><p class="small" style="margin-bottom:4px">${f.comp}.</p>
-   ${f.micro.map((c,i)=>`<div class="rowi apr"><span class="inf" style="--c:${PAL[(i+2)%6]}">${c[0].replace('@','')[0].toUpperCase()}</span><span class="tx"><b>${c[0]}</b><span>${c[1]}</span></span>${S.inv['m'+i]?st('Invited','good'):`<button class="btn sm" data-act="invite" data-k="m${i}">Invite</button>`}</div>`).join('')}</div>`,
+   ${f.micro.map((c,i)=>`<div class="rowi apr"><span class="inf" style="--c:${PAL[(i+2)%6]}">${c[0].replace('@','')[0].toUpperCase()}</span><span class="tx"><b>${c[0]}</b><span>${c[1]}</span></span>${S.inv['m'+i]?st('Invited','good'):`<button class="btn sm" data-act="invite" data-k="m${i}">Invite</button>`}</div>`).join('')}${upd()}</div>`,
  `<div class="card mt"><h3>${o.crT}</h3>${o.crNote?`<p class="small" style="margin:4px 0">${o.crNote}</p>`:''}${o.creators.map(row).join('')}</div>${pr?'':draft}`,
- `<div class="card mt"><h3>Press</h3>${o.press.map(row).join('')}</div>${pr?draft:''}`);
+ `<div class="card mt"><h3>Press</h3>${o.press.map(row).join('')}</div>${pr?draft:''}`,
+ `<div class="grid g2 mt" style="align-items:start">
+  <div class="card"><div class="ch"><h3>Local press</h3>${AI('Found by AI')}</div>
+   ${L.press.map((c,i)=>`<div class="rowi apr"><span class="tx"><b>${c[0]} ${c[3]?nw():''}</b><span>${c[1].split(' · ')[0]} · ${c[2]}</span></span>${S.inv['l'+i]?st('Pitch drafted','good'):`<button class="btn sm" data-act="invite" data-k="l${i}">Pitch</button>`}</div>`).join('')}</div>
+  <div class="card"><div class="ch"><h3>Awards you can enter</h3>${AI('Found by AI')}</div>
+   ${L.awards.map((c,i)=>`<div class="rowi apr"><span class="tx"><b>${c[0]} ${c[2]?nw():''}</b><span>${c[1]}</span></span>${S.inv['a'+i]?st('Entry started','good'):`<button class="btn sm" data-act="invite" data-k="a${i}">Start entry</button>`}</div>`).join('')}</div>
+ </div>${upd()}`);
 }
 
 function daily(r){
@@ -1110,7 +1135,35 @@ function renderStack(){
  <p class="small mt">In this demo the connections are simulated. Which integrations ship first is still a decision to make.</p>`;
 }
 
-const ROUTES={stack:renderStack,sms:renderSms,seo:renderSeo,web:renderWeb,home:renderHome,manager:renderManager,automations:renderAutomations,brand:renderBrand,photos:renderPhotos,email:renderEmail,design:renderDesign,menu:renderMenu,plan:renderPlan,audience:renderAudience,ads:renderAds,bookings:renderBookings,outreach:renderOutreach,reports:renderReports,learn:renderLearn,connections:renderConnections,how:renderHow};
+/* ================= Local: photographers, vendors, press, awards, opportunities ================= */
+X2.smash.loc={
+ ph:[['Dana Whitfield','Burgers and street food · 2 miles · from $450','dana@whitfieldphoto.demo','(512) 555-0116',1],['Marco Reyes','Fast casual, video too · 4 miles · from $600','marco@reyesframes.demo','(512) 555-0171'],['June Park','Bright daylight style · 5 miles · from $380','june@juneparkstudio.demo','(512) 555-0129'],['Otis Bell','Drinks and shakes · 7 miles · from $500','otis@belllens.demo','(512) 555-0188']],
+ used:[['Lena Ortiz','Photographer · Nov 18 shoot, 64 photos',0],['Brightline Print Co.','Menu printing · fall menus, September',1],['Dev and Carla','Creators · visited Dec 5',0],['Sam Kruger','Videographer · opening reel, June',2]],
+ press:[['Austin Eats Weekly','Food newsletter · 22k readers','Holiday guide closes Dec 12',1],['South Congress Dispatch','Neighbourhood paper · 9k readers','Wants new openings and specials'],['ATX Morning Table','Local TV segment · Fridays','Booking January guests'],['The Lone Star Fork','Podcast · 6k listeners','Looking for owner stories']],
+ awards:[['Readers’ Choice: Best Burger','Voting opens Jan 6 · free',1],['Texas Casual Dining Awards','Entries close Dec 20 · $75'],['Best Late Night Eats list','Nominations close Jan 15 · free']],
+ opp:[['College football home game','52,000 fans within two miles','plan','Sat, Dec 13','Add a game day push',1],['South Congress Holiday Stroll','Street closed to cars, 8,000 expected','plan','Sat, Dec 20','Add to plan',1],['Three new offices opened nearby','Lunch catering for 600 people','email','Now','Draft intro email'],['“Best burgers in Austin” list is being updated','Local blog that ranks #2 on Google','seo','Closes Dec 18','Submit'],['Neighbourhood newsletter slot','14,000 readers in 78704 · $120 a week','ads','Weekly','Book a slot'],['City-wide burger week','40 restaurants took part last year','plan','Sign-up closes Jan 9','Sign up'],['School spirit night','A school 0.4 miles away asked for one','outreach','January','Reply']]};
+X2.maison.loc={
+ ph:[['Clara Voss','Fine dining, low light · 1 mile · from $1,400','clara@vossatelier.demo','(312) 555-0143',1],['Henri Abara','Plates and chef portraits · 3 miles · from $1,100','henri@abaraphoto.demo','(312) 555-0105'],['Mei Tanaka','Interiors and architecture · 3 miles · from $1,600','mei@tanakaimages.demo','(312) 555-0162']],
+ used:[['Julien Marchetti','Photographer · Nov 22 shoot, 88 photos',0],['Atelier Press','Menu printing · winter menus, December',0],['Northline Films','Videographer · chef portrait film, October',1],['Rowan Pike','Photographer · spring shoot, April',2]],
+ press:[['Chicago Table Quarterly','City food magazine · 40k readers','Winter issue closes Dec 15',1],['The Lakefront Review','Weekend paper · dining column','Reviewing new tasting menus'],['North Side Dining Letter','Newsletter · 12k readers','Wants New Year’s Eve menus'],['The Chef’s Counter','Podcast · 9k listeners','Booking chefs for February']],
+ awards:[['Midwest Fine Dining Awards','Entries close Jan 10 · $250',1],['Critics’ List: Best Tasting Menu','Nominations open Dec 15 · free'],['Wine List of the Year','Entries close Jan 31 · $150']],
+ opp:[['Symphony gala season','Three galas within a mile','plan','Dec 12 to 20','Add pre-theatre seating',1],['Hotel concierge lists refresh','Two luxury hotels update dining picks','outreach','By Dec 22','Send concierge kit',1],['Restaurant week, winter edition','Fine dining tier, prix fixe required','bookings','Sign-up closes Dec 19','Review terms'],['“Best tasting menus” guide is being updated','City magazine that ranks #1 on Google','seo','Closes Jan 5','Submit'],['Private dining searches are up 38%','Corporate holiday dinners nearby','ads','Now','Start a small ad'],['Charity wine auction','A donated dinner reaches 400 donors','outreach','Feb 7','Offer a dinner'],['Florist next door wants a shoot','Table settings for both brands','photos','January','Reply']]};
+const RATE=[['Great','#1f8a4c'],['Good','#0071e3'],['Bad','#c4314b']];
+const upd=t=>`<div class="upd"><i></i><span><b style="color:var(--ink)">Updated today, 7:00 AM.</b> ${t||'Checked every morning.'}</span></div>`;
+const nw=()=>st('New','acc');
+function renderLocal(){
+ const r=R[S.r],d=X2[S.r].loc,f=X2[S.r].inf,city=r.city.split(',')[0],secs=[...new Set(d.opp.map(o=>o[2]))],cur=S.loc.f;
+ const tile=(n,t,c,route,tab)=>`<button class="tile" style="--c:${c}" data-act="goto" data-r="${route}" data-t="${tab}"><b>${n}</b><span>${t}</span></button>`;
+ const name=k=>k==='bookings'?r.book.nav:TITLES[k];
+ return head('Local opportunities',`What is happening around ${city} that you can use.`)+`
+ <div class="tiles">${tile(d.ph.length,'Photographers near you',SEC.photos[0],'photos',1)}${tile(f.paid.length+f.micro.length,'Creators near you',SEC.outreach[0],'outreach',0)}${tile(d.press.length,'Local press',PAL[3],'outreach',4)}${tile(d.awards.length,'Awards open',PAL[4],'outreach',4)}</div>
+ ${upd('Checked every morning by the Local scout automation.')}
+ <div class="mbar" style="margin:18px 0 0"><div class="seg" role="group" aria-label="Section">${[['all','All'],...secs.map(k=>[k,name(k)])].map(k=>`<button data-act="locf" data-k="${k[0]}" aria-pressed="${cur===k[0]}">${k[1]}</button>`).join('')}</div></div>
+ <div class="card mt">${d.opp.map((o,i)=>[o,i]).filter(v=>cur==='all'||v[0][2]===cur).map(([o,i])=>`<div class="rowi apr"><span class="ic" style="--c:${SEC[o[2]][0]}">${ico(o[2])}</span><span class="tx"><b>${o[0]} ${o[5]&&!S.loc.done[i]?nw():''}</b><span>${o[1]} · ${o[3]}</span></span>${S.loc.done[i]?st('Added to '+name(o[2]),'good'):`<button class="btn sm" data-act="locdo" data-i="${i}">${o[4]}</button>`}</div>`).join('')}</div>
+ <p class="small mt">Sample data. Names, events and dates are made up for this demo.</p>`;
+}
+
+const ROUTES={local:renderLocal,stack:renderStack,sms:renderSms,seo:renderSeo,web:renderWeb,home:renderHome,manager:renderManager,automations:renderAutomations,brand:renderBrand,photos:renderPhotos,email:renderEmail,design:renderDesign,menu:renderMenu,plan:renderPlan,audience:renderAudience,ads:renderAds,bookings:renderBookings,outreach:renderOutreach,reports:renderReports,learn:renderLearn,connections:renderConnections,how:renderHow};
 function route(keep){
  const h=location.hash.slice(1),v=ROUTES[h]?h:'home',main=$('#main'),top=main.scrollTop;
  S.v=v;document.body.classList.toggle('landing',v==='how');
@@ -1140,6 +1193,13 @@ const ACT={
  close(){closeModal()},
  invite(d){S.inv[d.k]=1;toast('Invitation drafted for your OK',DEMO);re()},
  tab(d){S.tab[S.v]=+d.i;re()},
+ goto(d){S.tab[d.r]=+d.t;location.hash=d.r},
+ locf(d){S.loc.f=d.k;re()},
+ locdo(d){S.loc.done[d.i]=1;toast('Added. A draft is waiting for your OK',DEMO);re()},
+ rate(d){S.rate[d.i]=+d.k;re()},
+ folio(d){toast('The portfolio would open in a new tab','Demo only. This photographer is made up.')},
+ sendlink(d){toast('Upload link drafted for '+X2[S.r].loc.ph[d.i][0],DEMO)},
+ addvendor(){toast('You would add a name, role and rating here','Demo only.')},
  stkmail(d){S.stk.mail=+d.i;re()},
  smpick(d){S.sm.p=+d.i;re()},
  smtest(){toast('A test text would go to your phone now',DEMO)},
